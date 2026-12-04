@@ -13,7 +13,7 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
 h1{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}h2{font-size:15px;margin:0 0 10px;font-weight:600}h3{font-size:14px;color:var(--pri);margin:14px 0 8px}h2 small{font-weight:400;color:var(--mut)}
 .sub{color:var(--ink2);font-size:13px}
 .corte{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.corte label{font-size:12px;color:var(--ink2)}.corte input{border:0;background:transparent;font-weight:600}
-nav{display:flex;gap:2px;border-bottom:1px solid var(--line2);margin-bottom:18px;overflow-x:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line2);margin-bottom:18px}
 nav a{padding:10px 14px;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}nav a.on{color:var(--ink);border-bottom-color:var(--pri);font-weight:600}
 .count{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--line);border-radius:8px;padding:1px 6px;margin-left:4px}
 a{color:var(--pri)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
@@ -49,6 +49,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10
 dialog{border:1px solid var(--line);border-radius:12px;padding:20px;width:min(480px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}dialog.wide{width:min(960px,96vw)}dialog::backdrop{background:rgba(20,20,18,.45)}dialog textarea{width:100%}
 #drive{font-size:12px}#drive.bloqueado,#drive.error{background:#fff5dc}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;font-size:13px}#toast.on{opacity:1}
+div.kpi{display:flex;flex-direction:column;gap:2px;margin:0}div.kpi .num{text-align:left}
 @media print{nav,.corte,.noprint,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 input[type=checkbox]{flex:none}
 #acceso{max-width:380px;width:92%}#acceso form .field{margin-bottom:10px}#acceso::backdrop{background:var(--bg,#f5f4f0);opacity:1}
@@ -56,7 +57,7 @@ input[type=checkbox]{flex:none}
 <div class="wrap">
 <header><div><h1>Seguimiento ECICEP</h1><div class="sub">Gestión de usuarios, ingresos y controles · CESFAM Coltauco</div></div>
 <div class="row"><span class="muted" id="quien"></span><button id="drive">Conectando…</button><div class="corte" title="Fecha con la que se calculan edad y vencimientos. Puedes adelantarla para proyectar."><label for="corte">Fecha de corte</label><input type="date" id="corte"></div><button id="btnHoy">Hoy</button></div></header>
-<nav><a href="#panel">Resumen</a><a href="#pacientes">Listado <span class="count" id="cntList">0</span></a><a href="#ingreso">Nuevo ingreso</a><a href="#control">Registrar control</a><a href="#importar">Cargar datos</a><a href="#revision">Revisión de datos</a><a href="#reglas">Códigos y reglas</a><a href="#datos">Respaldo</a></nav>
+<nav><a href="#panel">Resumen</a><a href="#pacientes">Listado <span class="count" id="cntList">0</span></a><a href="#ingreso">Nuevo ingreso</a><a href="#control">Registrar control</a><a href="#controles">Controles por profesional</a><a href="#telefono">Seguimiento telefónico</a><a href="#caso">Gestión de caso</a><a href="#pci">PCI</a><a href="#programas">Programas</a><a href="#importar">Cargar datos</a><a href="#revision">Revisión de datos</a><a href="#reglas">Códigos y reglas</a><a href="#datos">Respaldo</a></nav>
 <main id="main"><div class="card empty">Cargando datos del equipo…</div></main>
 </div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script>
@@ -124,13 +125,13 @@ const COLS = [
  ['estrat','Estratificación (G1-G2-G3)','sel',['G0','G1','G2','G3']],['fingreso','Fecha de ingreso','date'],['profIngreso','Profesional que ingresó','text'],
  ['altaHosp','Alta Hospitalaria','text'],['kine','Kinesiólogo','text'],['enfermera','Enfermera','text'],['medico','Médico','text'],['psico','Psicólogo','text'],['nutri','Nutricionista','text'],
  ['empam','EMPAM/EMPA','text'],['pap','PAP','text'],['mamo','Mamografía','text'],['fondoOjo','Fondo de ojo','text'],['tamizajeSM','Tamizaje SM','text'],['pieDM','Pie DM','text'],
- ['hba1c','HBA1C','text'],['presion','Presión','text'],['glicemia','Glicemia','text'],['colesterol','Colesterol','text'],['padds','PADDS/CPU','text'],['gestionCaso','Gestión de caso','sel',SINO],
+ ['hba1c','HBA1C','text'],['presion','Presión','text'],['glicemia','Glicemia','text'],['colesterol','Colesterol','text'],['padds','PADDS/CPU','text'],['gestionCaso','Gestión de caso','sel',SINO],['pci','PCI (Plan de cuidado integral)','sel',SINO],
  ['activo','Usuario activo','sel',SINO],['cartola','Cartola familiar','text'],['patologias','Patologías','pat'],['hearts','Estrategia HEARTS','text'],['espiro','Espirometría','text'],['score','Score de asma/EPOC','text'],
  ['ara2','ARA 2','sel',SINO],['estatina','Estatina','sel',SINO],['insulina','Insulina','sel',SINO],['ieca','IECA','sel',SINO],['aspirina','Aspirina','sel',SINO],['rcv','Riesgo cardiovascular','sel',['Bajo','Moderado','Alto']],['plan','Plan de cuidado','long'],['freceta','Fecha última receta','date'],['vigencia','Vigencia receta','sel',['3 meses','6 meses','1 año']]
 ].map(([k, l, t, o]) => ({ k, l, t, o }));
 const COL = Object.fromEntries(COLS.map(c => [c.k, c]));
 // columnas extra calculadas por la app (cruce de datos)
-const EXTRA = [['vence','Vence receta','date'],['estadoRec','Estado de control','text'],['puntaje','Puntaje patologías','num'],['nControles','N° controles','num'],['ultControl','Último control','date'],['proxControl','Próximo control','date']].map(([k,l,t])=>({k,l,t}));
+const EXTRA = [['vence','Vence receta','date'],['estadoRec','Estado de control','text'],['puntaje','Puntaje patologías','num'],['nControles','N° controles','num'],['ultControl','Último control','date'],['proxControl','Próximo control','date'],['programas','Programas','text'],['casoFecha','Ingreso a gestión de caso','date'],['telUlt','Última llamada','date'],['planProx','Próximo control programado','date'],['enCaso','En gestión de caso','text'],['telSeg','Seguimiento telefónico','text'],['controlesProg','Controles por profesional','text']].map(([k,l,t])=>({k,l,t}));
 const ALLCOLS = COLS.concat(EXTRA); EXTRA.forEach(c => COL[c.k] = c);
 
 /* ===== Utilidades ===== */
@@ -268,6 +269,14 @@ const textoExamenes = (l, fecha) => (fecha ? `Exámenes del ${fdate(fecha)}\n` :
 
 /* ===== Cruce de datos ===== */
 const sortCtrls = p => (p.controles || []).slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+/* ----- Programas (planillas cruzadas por RUT) y controles programados ----- */
+const PROGRAMAS = ['Respiratorio', 'Salud mental', 'Cardiovascular'];
+let LISTAS = {}, PROG = {};
+function indexarProgramas(listas) {
+  LISTAS = listas || {}; PROG = {};
+  Object.keys(LISTAS).forEach(n => LISTAS[n].forEach(x => { const r = cleanRut(x.rut); if (r && !(PROG[r] || []).includes(n)) (PROG[r] = PROG[r] || []).push(n); }));
+}
+const proximoPlan = x => x.prox || (x.ultimo ? sumaMeses(x.ultimo, x.cada) : '');
 // Vista calculada de una persona: planilla + patologías + ingreso + controles
 function view(p) {
   const d = p.d || {}, v = { ...d };
@@ -280,6 +289,14 @@ function view(p) {
   v.estrat = d.estrat || v.calc;
   v.patologias = [...(p.pats || []), ...otras].join('; ');
   v.nControles = cs.length;
+  v.programas = (PROG[cleanRut(d.rut)] || []).join('; ');
+  v.casoFecha = p.caso && !p.caso.egreso ? p.caso.fecha : '';
+  v.telUlt = ((p.tel && p.tel.llamadas) || []).map(l => l.fecha).sort().pop() || '';
+  v.planProx = (p.plan || []).map(proximoPlan).filter(Boolean).sort()[0] || '';
+  // quien figura en la planilla con gestión de caso, pero aún no tiene su ingreso registrado
+  v.enCaso = p.caso ? (p.caso.egreso ? 'No (egresado)' : 'Sí') : d.gestionCaso === 'Sí' ? 'Sí (falta registrar ingreso)' : 'No';
+  v.telSeg = p.tel && p.tel.activo !== false ? 'Sí' : 'No';
+  v.controlesProg = (p.plan || []).map(x => `${x.prof} cada ${x.cada === 12 ? '1 año' : x.cada === 1 ? '1 mes' : x.cada + ' meses'}`).join('; ');
   v.ultControl = cs.length ? cs[cs.length - 1].fecha : '';
   // última fecha citada; deja de valer si ya hubo un control en esa fecha o después
   const cita = [p.ingreso, ...cs].filter(r => r && r.proxControl).pop();
@@ -578,7 +595,7 @@ const REGLAS = [
   ['altaHosp', /alta hosp/], ['kine', /^kine/], ['enfermera', /^enfermer/], ['medico', /^medic[oa]( a)?$/], ['psico', /^psicolog/], ['nutri', /^nutricion/],
   ['empam', /^empam?\b/], ['pap', /^pap\b/], ['mamo', /mamograf/], ['fondoOjo', /fondo( de)? ojo/], ['tamizajeSM', /tamizaje/], ['pieDM', /pie d(m|iab)/], ['hba1c', /hba1c|hemoglobina glic|hb glic/],
   ['presion', /^(pa|presion( arterial)?)$/], ['glicemia', /^glicemia/], ['colesterol', /^colesterol/], ['padds', /padds|^cpu$/], ['gestionCaso', /gestion( de)? caso/], ['activo', /activo|estado usuario/],
-  ['cartola', /cartola/], ['hearts', /hearts/], ['espiro', /espirometr/], ['score', /^score/], ['plan', /plan( de)? (cuidado|tratamiento)/]
+  ['cartola', /cartola/], ['hearts', /hearts/], ['espiro', /espirometr/], ['score', /^score/], ['pci', /(^| )pci( |$)|plan( de)? cuidado integral/], ['plan', /plan( de)? (cuidado|tratamiento)/]
 ];
 function guessCol(h) {
   const n = norm(h); if (!n) return '';
@@ -886,7 +903,7 @@ function prepararImport(sheets) {
   const util = s => { const h = headerRow(s.rows), m = mapear(s.rows, h).map; return (m.includes('rut') || m.includes('nombre')) && m.filter(Boolean).length >= 2 && s.rows.length > h + 1; };
   // las hojas de registros, resúmenes o copias de la propia app no son listados de usuarios
   const exportada = sheets.some(s => /^(planilla ecicep|planilla|usuarios)$/.test(norm(s.name)));
-  const auxiliar = s => /^(resumen|vencidos|buscar|controles|patologias|tarjeton|bitacora|base)$/.test(norm(s.name)) || (exportada && norm(s.name) === 'ingresos');
+  const auxiliar = s => /^(resumen|vencidos|buscar|controles|patologias|tarjeton|bitacora|base|programas|autorizados|controles programados|seguimiento telefonico|gestion de caso)$/.test(norm(s.name)) || (exportada && norm(s.name) === 'ingresos');
   const utiles = sheets.map((s, i) => util(s) && !auxiliar(s) ? i : -1).filter(i => i >= 0);
   // si hay varias hojas con usuarios, se leen todas
   let si = utiles.length > 1 ? -1 : utiles.length ? utiles[0] : n.indexOf(Math.max(...n)), hr, map, como, modo = 'actualizar', guardarOtros = false;
@@ -1353,6 +1370,378 @@ function activarAsistentes(form, p) {
 }
 
 
+/* ===== Controles programados, seguimiento telefónico, gestión de caso y programas ===== */
+const PROFESIONALES = ['Médico', 'Enfermera/o', 'Nutricionista', 'Kinesiólogo/a', 'Psicólogo/a', 'Asistente social', 'Matrona/ón', 'Químico farmacéutico', 'TENS', 'Odontólogo/a', 'Terapeuta ocupacional', 'Fonoaudiólogo/a', 'Podólogo/a'];
+const FRECUENCIAS = { 1: 'Cada 1 mes', 3: 'Cada 3 meses', 6: 'Cada 6 meses', 12: 'Cada 1 año' };
+const RESULTADOS_TEL = ['Contesta', 'No contesta', 'Número equivocado o fuera de servicio', 'Contesta familiar o cuidador', 'Se deja recado'];
+const TIPOS_SEG = ['Llamada telefónica', 'Visita domiciliaria', 'Atención en el centro', 'Reunión de equipo', 'Coordinación con la red', 'Otro'];
+const RIESGOS_CASO = ['Patologías descompensadas o mal control', 'Polifarmacia', 'Baja adherencia al tratamiento', 'Inasistencia reiterada a controles', 'Consultas reiteradas en urgencia', 'Hospitalizaciones reiteradas o alta reciente', 'Dependencia severa o postración', 'Riesgo de caídas', 'Sobrecarga del cuidador', 'Vive sola/o o sin red de apoyo', 'Vulnerabilidad social o económica', 'Salud mental descompensada', 'Riesgo suicida', 'Violencia intrafamiliar o maltrato', 'Consumo problemático de alcohol o drogas', 'Cuidados paliativos'];
+
+const personaPorId = id => P.find(x => x.id === id);
+// guarda un cambio sobre la versión más reciente de la ficha
+async function cambiarPersona(id, fn, aviso) {
+  const q = structuredClone(personaPorId(id)); fn(q);
+  try { await savePatients([q]); } catch (x) { toast('⚠ ' + x.message); return false; }
+  $('#dlg').close(); render(); if (aviso) toast(aviso);
+  return true;
+}
+const estadoFecha = f => !f ? 'Sin fecha' : f < corte() ? 'Atrasado' : f <= sumaDias(corte(), 30) ? 'Próximos 30 días' : 'Al día';
+const CLASE_FECHA = { 'Atrasado': 'b-atr', 'Próximos 30 días': 'b-rep', 'Al día': 'b-vig', 'Sin fecha': '' };
+const marcaFecha = f => `<span class="badge ${CLASE_FECHA[estadoFecha(f)]}">${estadoFecha(f)}</span>`;
+const quien = p => { const v = view(p); return `<a href="#persona/${p.id}">${esc(v.nombre || '(sin nombre)')}</a><br><span class="muted">${esc([fmtRut(v.rut), v.sector && 'Sector ' + v.sector].filter(Boolean).join(' · '))}</span>${p.d.activo === 'No' ? ' <span class="badge">Inactivo</span>' : ''}`; };
+const coincide = (p, q) => !q || norm(`${p.d.nombre} ${p.d.rut}`).includes(norm(q)) || (cleanRut(q).length > 3 && cleanRut(p.d.rut).includes(cleanRut(q)));
+const porNombre = (a, b) => String(a.d.nombre || '').localeCompare(String(b.d.nombre || ''), 'es');
+const planTexto = p => (p.plan || []).map(x => `${x.prof}: ${FRECUENCIAS[x.cada].toLowerCase()}${proximoPlan(x) ? ' (próx. ' + fdate(proximoPlan(x)) + ')' : ''}`);
+const ultimaDe = l => (l || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha)).pop();
+const listaProf = `<datalist id="listaProf">${PROFESIONALES.map(x => `<option value="${x}">`).join('')}</datalist>`;
+const tabla0 = (cab, filas, vacio) => filas.length ? `<div class="scroll card"><table><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>${filas.join('')}</table></div>` : `<div class="card empty">${vacio}</div>`;
+const fichas = (n, t) => `<div class="card kpi"><span class="lab">${t}</span><span class="num">${n}</span></div>`;
+const enviarForm = (d, fn) => { $('form', d).onsubmit = e => { e.preventDefault(); fn(e.target.elements, t => { $('.error', d).textContent = t; }); }; };
+const pieForm = (extra = '') => `<p class="error"></p><div class="row end">${extra}<button type="button" data-close>Cancelar</button><button class="primary">Guardar</button></div>`;
+
+/* ----- Elegir a quién agregar: de la base o persona nueva ----- */
+function elegirPersona(titulo, yaEsta, alElegir) {
+  const d = modal(`<h2>${esc(titulo)}</h2><label class="field full"><span>Buscar en la base por nombre o RUT</span><input id="busca" autocomplete="off" placeholder="Escribe al menos 3 caracteres"></label><div id="res"></div>
+    <details><summary>No está en la base: ingresar persona nueva</summary><form novalidate><div class="fields">
+    <label class="field"><span>Nombre completo *</span><input name="nombre"></label><label class="field"><span>RUT *</span><input name="rut"></label>
+    <label class="field"><span>Sector</span><input name="sector"></label><label class="field"><span>Teléfono</span><input name="telefono"></label></div>
+    <p class="error"></p><div class="row end"><button class="primary">Crear y agregar</button></div></form></details>
+    <div class="row end"><button type="button" data-close>Cerrar</button></div>`, true);
+  $('#busca', d).oninput = e => {
+    const q = e.target.value.trim();
+    const l = q.length < 3 ? [] : P.filter(p => coincide(p, q)).sort(porNombre).slice(0, 12);
+    $('#res', d).innerHTML = q.length < 3 ? '' : l.length ? `<table>${l.map(p => `<tr><td>${esc(p.d.nombre)} <span class="muted">${esc(fmtRut(p.d.rut))}${p.d.sector ? ' · Sector ' + esc(p.d.sector) : ''}</span></td><td class="num">${yaEsta(p) ? '<span class="muted">Ya está</span>' : `<button type="button" data-p="${p.id}">Agregar</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">No se encontró.</p>';
+    $$('[data-p]', d).forEach(b => b.onclick = () => alElegir(personaPorId(b.dataset.p)));
+  };
+  enviarForm(d, async (f, error) => {
+    const nombre = f.nombre.value.trim(), rut = f.rut.value.trim();
+    if (!nombre || !rut) return error('Completa nombre y RUT.');
+    if (!rutOK(rut)) return error('El RUT no es válido (revisa el dígito verificador).');
+    if (duplicado(rut)) return error('Ese RUT ya está en la base. Búscalo arriba.');
+    const p = newPatient(); p.d = { ...p.d, nombre, rut: fmtRut(rut), sector: f.sector.value.trim(), telefono: f.telefono.value.trim() };
+    try { await savePatients([p]); } catch (x) { return error(x.message); }
+    alElegir(personaPorId(p.id));
+  });
+}
+
+/* ----- Controles programados por profesional ----- */
+function editarPlan(p) {
+  const fila = x => `<tr data-id="${esc(x.id || '')}"><td><input name="prof" list="listaProf" value="${esc(x.prof || '')}" placeholder="Médico, Kinesiólogo…" aria-label="Profesional"></td>
+    <td><select name="cada" aria-label="Frecuencia">${Object.entries(FRECUENCIAS).map(([k, t]) => `<option value="${k}"${+k === +x.cada ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
+    <td><input type="date" name="ultimo" value="${esc(x.ultimo || '')}" aria-label="Último control"></td><td><input type="date" name="prox" value="${esc(x.prox || '')}" aria-label="Próximo control"></td>
+    <td><button type="button" class="link" data-quitar>Quitar</button></td></tr>`;
+  const d = modal(`<h2>Controles de ${esc(p.d.nombre)}</h2><p class="muted">Una línea por profesional. Si dejas "Próximo" vacío, se calcula con el último control más la frecuencia.</p>${listaProf}
+    <form novalidate><div class="scroll"><table id="tplan"><tr><th>Profesional</th><th>Frecuencia</th><th>Último control</th><th>Próximo (opcional)</th><th></th></tr>${((p.plan || []).length ? p.plan : [{ cada: 3 }]).map(fila).join('')}</table></div>
+    <p><button type="button" id="mas">+ Otro profesional</button></p>${pieForm()}</form>`, true);
+  const quitar = () => $$('[data-quitar]', d).forEach(b => b.onclick = () => b.closest('tr').remove());
+  quitar();
+  $('#mas', d).onclick = () => { $('#tplan', d).insertAdjacentHTML('beforeend', fila({ cada: 3 })); quitar(); };
+  enviarForm(d, (f, error) => {
+    const antes = Object.fromEntries((p.plan || []).map(x => [x.id, x]));
+    const plan = $$('#tplan tr[data-id]', d).map(tr => ({ ...antes[tr.dataset.id], id: tr.dataset.id || uid(), prof: $('[name=prof]', tr).value.trim(), cada: +$('[name=cada]', tr).value, ultimo: $('[name=ultimo]', tr).value, prox: $('[name=prox]', tr).value })).filter(x => x.prof);
+    if (new Set(plan.map(x => norm(x.prof))).size < plan.length) return error('Hay un profesional repetido.');
+    cambiarPersona(p.id, q => q.plan = plan, 'Controles guardados');
+  });
+}
+function marcarRealizado(p, item) {
+  const d = modal(`<h2>Control realizado</h2><p>${esc(p.d.nombre)} — ${esc(item.prof)}, ${FRECUENCIAS[item.cada].toLowerCase()}</p><form novalidate><label class="field"><span>Fecha en que se hizo</span><input type="date" name="fecha" value="${hoy()}"></label>${pieForm()}</form>`);
+  enviarForm(d, (f, error) => {
+    const fecha = f.fecha.value;
+    if (!fecha || fecha > hoy()) return error('Indica una fecha de hoy o anterior.');
+    cambiarPersona(p.id, q => { const x = q.plan.find(y => y.id === item.id); x.hechos = [...new Set([...(x.hechos || []), fecha])].sort(); if (!x.ultimo || fecha >= x.ultimo) { x.ultimo = fecha; x.prox = ''; } }, `Registrado. Próximo: ${fdate(sumaMeses(fecha, item.cada))}`);
+  });
+}
+let FCtl = { q: '', prof: '', cada: '', estado: '', sector: '' };
+const filasControl = () => P.filter(p => p.d.activo !== 'No').flatMap(p => (p.plan || []).map(x => ({ p, x, prox: proximoPlan(x) })))
+  .filter(({ p, x, prox }) => coincide(p, FCtl.q) && (!FCtl.prof || x.prof === FCtl.prof) && (!FCtl.cada || x.cada === +FCtl.cada) && (!FCtl.estado || estadoFecha(prox) === FCtl.estado) && (!FCtl.sector || view(p).sector === FCtl.sector))
+  .sort((a, b) => (a.prox || '9999').localeCompare(b.prox || '9999') || porNombre(a.p, b.p));
+// barra de filtros; vuelve a dibujar solo los resultados para no perder lo que se escribe
+function filtrosDe(m, estado, selects, dibujar) {
+  $('#filtros', m).innerHTML = `<label>Buscar<input data-f="q" value="${esc(estado.q)}" placeholder="Nombre o RUT"></label>${selects.map(([k, t, o]) => `<label>${t}<select data-f="${k}">${o.map(([v, n]) => `<option value="${esc(v)}"${v === estado[k] ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}`;
+  $$('[data-f]', m).forEach(i => i.oninput = () => { estado[i.dataset.f] = i.value; dibujar(); });
+  dibujar();
+}
+const todos = (t, l) => [['', t], ...l.map(x => [x, x])];
+function vControles(m) {
+  const items = P.filter(p => p.d.activo !== 'No').flatMap(p => (p.plan || []).map(x => ({ p, x })));
+  m.innerHTML = `<div class="row between"><h1>Controles por profesional</h1><div class="row"><button class="primary" id="add">+ Programar controles</button><button id="xls">Descargar Excel</button></div></div>
+    <div class="tiles">${fichas(new Set(items.map(i => i.p.id)).size, 'Personas con controles programados')}${['Atrasado', 'Próximos 30 días', 'Al día'].map(e => fichas(items.filter(i => estadoFecha(proximoPlan(i.x)) === e).length, 'Controles: ' + e.toLowerCase())).join('')}</div>
+    <div class="card filtros" id="filtros"></div><div id="lista"></div>`;
+  const dibujar = () => {
+    const l = filasControl();
+    $('#lista', m).innerHTML = `<p class="muted">${l.length} controles</p>` + tabla0(['Persona', 'Profesional', 'Frecuencia', 'Último', 'Próximo', 'Estado', ''],
+      l.slice(0, 300).map(({ p, x, prox }) => `<tr><td>${quien(p)}</td><td>${esc(x.prof)}</td><td>${FRECUENCIAS[x.cada]}</td><td>${fdate(x.ultimo) || '—'}</td><td>${fdate(prox) || '—'}</td><td>${marcaFecha(prox)}</td><td><button data-ok="${p.id}|${x.id}">Realizado</button> <button class="link" data-ed="${p.id}">Editar</button></td></tr>`),
+      items.length ? 'Nada coincide con el filtro.' : 'Todavía no hay controles programados. Usa «Programar controles».') + (l.length > 300 ? '<p class="muted">Se muestran los primeros 300; filtra para ver el resto o descarga el Excel.</p>' : '');
+    $$('[data-ok]', m).forEach(b => b.onclick = () => { const [id, x] = b.dataset.ok.split('|'), p = personaPorId(id); marcarRealizado(p, p.plan.find(y => y.id === x)); });
+    $$('[data-ed]', m).forEach(b => b.onclick = () => editarPlan(personaPorId(b.dataset.ed)));
+  };
+  filtrosDe(m, FCtl, [
+    ['prof', 'Profesional', todos('Todos', [...new Set([...PROFESIONALES, ...items.map(i => i.x.prof)])])],
+    ['cada', 'Frecuencia', [['', 'Todas'], ...Object.entries(FRECUENCIAS)]],
+    ['estado', 'Estado', todos('Todos', ['Atrasado', 'Próximos 30 días', 'Al día', 'Sin fecha'])],
+    ['sector', 'Sector', todos('Todos', uniq('sector'))]], dibujar);
+  $('#add', m).onclick = () => elegirPersona('Programar controles', () => false, editarPlan);
+  $('#xls', m).onclick = () => descargarHoja('Controles programados', ['RUT', 'Nombre', 'Sector', 'Teléfono', 'Profesional', 'Frecuencia', 'Último control', 'Próximo control', 'Estado'],
+    filasControl().map(({ p, x, prox }) => [fmtRut(p.d.rut), p.d.nombre || '', view(p).sector || '', p.d.telefono || '', x.prof, FRECUENCIAS[x.cada], x.ultimo || '', prox, estadoFecha(prox)]));
+}
+async function descargarHoja(nombre, cab, filas) {
+  if (await download(writeXlsx([{ name: nombre, rows: [cab, ...filas] }]), `${nombre.replace(/ /g, '_')}_${hoy()}.xlsx`)) toast(`Exportadas ${filas.length} filas`);
+}
+
+/* ----- Seguimiento telefónico ECICEP ----- */
+const enTelefono = p => !!p.tel && p.tel.activo !== false;
+const agregarTelefono = p => cambiarPersona(p.id, q => q.tel = { llamadas: [], ...q.tel, activo: true, desde: hoy() }, `${p.d.nombre} quedó en seguimiento telefónico`);
+const proximaLlamada = p => ultimaDe(p.tel?.llamadas)?.proxima || '';
+function registrarLlamada(p) {
+  const hist = (p.tel?.llamadas || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const d = modal(`<h2>Llamada a ${esc(p.d.nombre)}</h2><p class="muted">Teléfono: ${esc(p.d.telefono || 'sin registrar')}${(p.plan || []).length ? ' · Controles: ' + esc(planTexto(p).join(' · ')) : ''}</p>${listaProf}
+    <form novalidate><div class="fields"><label class="field"><span>Fecha *</span><input type="date" name="fecha" value="${hoy()}"></label><label class="field"><span>Quién llama *</span><input name="profesional" list="listaProf"></label>
+    <label class="field"><span>Resultado</span><select name="resultado">${opts(RESULTADOS_TEL, 'Contesta')}</select></label><label class="field"><span>Próxima llamada</span><input type="date" name="proxima"></label>
+    <label class="field full"><span>Qué se conversó o acordó</span><textarea name="nota" rows="3"></textarea></label></div>${pieForm()}</form>
+    ${hist.length ? `<h3>Llamadas anteriores</h3><ul class="hist">${hist.map(l => `<li><b>${fdate(l.fecha)}</b> — ${esc(l.profesional)} · ${esc(l.resultado)}${l.nota ? ' · ' + esc(l.nota) : ''}</li>`).join('')}</ul>` : ''}`, true);
+  enviarForm(d, (f, error) => {
+    const l = { id: uid(), fecha: f.fecha.value, profesional: f.profesional.value.trim(), resultado: f.resultado.value, nota: f.nota.value.trim(), proxima: f.proxima.value };
+    if (!l.fecha || !l.profesional) return error('Completa fecha y quién llama.');
+    cambiarPersona(p.id, q => { q.tel = { activo: true, ...q.tel }; q.tel.llamadas = [...(q.tel.llamadas || []), l]; }, 'Llamada registrada');
+  });
+}
+let FTel = { q: '', estado: '', sector: '' };
+function vTelefono(m) {
+  const base = P.filter(enTelefono);
+  const filtrar = () => base.filter(p => coincide(p, FTel.q) && (!FTel.sector || view(p).sector === FTel.sector) && (!FTel.estado || (FTel.estado === 'Sin llamadas' ? !p.tel.llamadas?.length : estadoFecha(proximaLlamada(p)) === FTel.estado)))
+    .sort((a, b) => (proximaLlamada(a) || '9999').localeCompare(proximaLlamada(b) || '9999') || porNombre(a, b));
+  m.innerHTML = `<div class="row between"><h1>Seguimiento telefónico ECICEP</h1><div class="row"><button class="primary" id="add">+ Agregar persona</button><button id="xls">Descargar Excel</button></div></div>
+    <div class="tiles">${fichas(base.length, 'En seguimiento')}${fichas(base.filter(p => !p.tel.llamadas?.length).length, 'Sin llamadas todavía')}${fichas(base.filter(p => estadoFecha(proximaLlamada(p)) === 'Atrasado').length, 'Llamada atrasada')}${fichas(base.filter(p => estadoFecha(proximaLlamada(p)) === 'Próximos 30 días').length, 'Llamar en 30 días')}</div>
+    <div class="card filtros" id="filtros"></div><div id="lista"></div>`;
+  const dibujar = () => {
+    const l = filtrar();
+    $('#lista', m).innerHTML = tabla0(['Persona', 'Teléfono', 'Última llamada', 'Próxima llamada', 'Controles programados', ''], l.slice(0, 300).map(p => {
+      const u = ultimaDe(p.tel.llamadas);
+      return `<tr><td>${quien(p)}</td><td>${esc(p.d.telefono || '—')}</td><td>${u ? `${fdate(u.fecha)}<br><span class="muted">${esc(u.resultado)}</span>` : '—'}</td><td>${fdate(u?.proxima) || '—'} ${u?.proxima ? marcaFecha(u.proxima) : ''}</td>
+        <td>${planTexto(p).map(esc).join('<br>') || '<span class="muted">Sin programar</span>'}</td><td><button data-ll="${p.id}">Registrar llamada</button> <button data-pl="${p.id}">Controles</button> <button class="link" data-no="${p.id}">Quitar</button></td></tr>`;
+    }), base.length ? 'Nada coincide con el filtro.' : 'La lista está vacía. Usa «Agregar persona».');
+    $$('[data-ll]', m).forEach(b => b.onclick = () => registrarLlamada(personaPorId(b.dataset.ll)));
+    $$('[data-pl]', m).forEach(b => b.onclick = () => editarPlan(personaPorId(b.dataset.pl)));
+    $$('[data-no]', m).forEach(b => b.onclick = () => { const p = personaPorId(b.dataset.no); confirmar(`${p.d.nombre} saldrá de la lista de seguimiento telefónico. Sus llamadas registradas se conservan.`, 'Quitar de la lista', () => cambiarPersona(p.id, q => q.tel.activo = false)); });
+  };
+  filtrosDe(m, FTel, [['estado', 'Llamada', todos('Todas', ['Sin llamadas', 'Atrasado', 'Próximos 30 días', 'Al día', 'Sin fecha'])], ['sector', 'Sector', todos('Todos', uniq('sector'))]], dibujar);
+  $('#add', m).onclick = () => elegirPersona('Agregar a seguimiento telefónico', enTelefono, agregarTelefono);
+  $('#xls', m).onclick = () => descargarHoja('Seguimiento telefónico', ['RUT', 'Nombre', 'Sector', 'Teléfono', 'Última llamada', 'Quién llamó', 'Resultado', 'Nota', 'Próxima llamada', 'Controles programados'],
+    filtrar().map(p => { const u = ultimaDe(p.tel.llamadas) || {}; return [fmtRut(p.d.rut), p.d.nombre || '', view(p).sector || '', p.d.telefono || '', u.fecha || '', u.profesional || '', u.resultado || '', u.nota || '', u.proxima || '', planTexto(p).join('; ')]; }));
+}
+
+/* ----- Gestión de caso ----- */
+const casoActivo = p => !!p.caso && !p.caso.egreso;
+const riesgosDe = c => c?.riesgos || [];
+// la lista propuesta más los riesgos que el equipo ya agregó en otros casos
+const todosRiesgos = () => [...new Set([...RIESGOS_CASO, ...P.flatMap(p => [p.caso, ...(p.casosPrevios || [])].flatMap(riesgosDe))])];
+const casillaRiesgo = (r, marcada) => `<label><input type="checkbox" name="riesgo" value="${esc(r)}"${marcada ? ' checked' : ''}> ${esc(r)}</label>`;
+function editarCaso(p) {
+  const c = p.caso && !p.caso.egreso ? p.caso : {};
+  const d = modal(`<h2>${c.fecha ? 'Gestión de caso' : 'Ingreso a gestión de caso'}: ${esc(p.d.nombre)}</h2>${listaProf}<form novalidate><div class="fields">
+    <label class="field"><span>Fecha de ingreso a gestión de caso *</span><input type="date" name="fecha" value="${esc(c.fecha || hoy())}"></label>
+    <label class="field"><span>Gestor/a de caso</span><input name="responsable" list="listaProf" value="${esc(c.responsable || '')}" placeholder="Nombre o profesión"></label>
+    <label class="field"><span>Presentación en reunión de sector (fecha)</span><input type="date" name="reunion" value="${esc(c.reunion || '')}"></label>
+    <label class="field full"><span>Acuerdos de la reunión de sector</span><textarea name="acuerdos" rows="2">${esc(c.acuerdos || '')}</textarea></label>
+    <div class="field full"><span>Riesgos por los que ingresa *</span><div class="checks" id="riesgos">${todosRiesgos().map(r => casillaRiesgo(r, riesgosDe(c).includes(r))).join('')}</div></div>
+    <div class="field full"><span>Agregar otro riesgo</span><div class="row"><input id="otroRiesgo" maxlength="120" placeholder="Escribe el riesgo y presiona Agregar"><button type="button" id="masRiesgo">Agregar</button></div></div></div>
+    ${pieForm(c.fecha ? '<button type="button" class="danger" id="egresar">Egresar del caso…</button>' : '')}</form>`, true);
+  const agregarRiesgo = () => {
+    const campo = $('#otroRiesgo', d), r = campo.value.trim();
+    if (!r) return;
+    const ya = $$('[name=riesgo]', d).find(i => norm(i.value) === norm(r));
+    if (ya) ya.checked = true; else $('#riesgos', d).insertAdjacentHTML('beforeend', casillaRiesgo(r, true));
+    campo.value = '';
+  };
+  $('#masRiesgo', d).onclick = agregarRiesgo;
+  $('#otroRiesgo', d).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); agregarRiesgo(); } };
+  enviarForm(d, (f, error) => {
+    agregarRiesgo(); // lo escrito y no agregado también cuenta
+    const nuevo = { fecha: f.fecha.value, responsable: f.responsable.value.trim(), reunion: f.reunion.value, acuerdos: f.acuerdos.value.trim(), riesgos: $$('[name=riesgo]:checked', d).map(i => i.value) };
+    if (!nuevo.fecha) return error('Indica la fecha de ingreso.');
+    if (!riesgosDe(nuevo).length) return error('Marca al menos un riesgo o escríbelo.');
+    cambiarPersona(p.id, q => {
+      // si vuelve a ingresar, el caso anterior queda guardado
+      if (q.caso?.egreso) q.casosPrevios = [...(q.casosPrevios || []), q.caso];
+      q.caso = { seguimientos: [], ...(q.caso?.egreso ? {} : q.caso), ...nuevo };
+      q.d.gestionCaso = 'Sí';
+    }, 'Gestión de caso guardada');
+  });
+  if ($('#egresar', d)) $('#egresar', d).onclick = () => egresarCaso(p);
+}
+function egresarCaso(p) {
+  const d = modal(`<h2>Egreso de gestión de caso: ${esc(p.d.nombre)}</h2><form novalidate><div class="fields"><label class="field"><span>Fecha de egreso *</span><input type="date" name="egreso" value="${hoy()}"></label><label class="field full"><span>Motivo *</span><input name="motivo" placeholder="Objetivos logrados, traslado, rechazo, fallecimiento…"></label></div>${pieForm()}</form>`);
+  enviarForm(d, (f, error) => {
+    if (!f.egreso.value || !f.motivo.value.trim()) return error('Completa fecha y motivo.');
+    cambiarPersona(p.id, q => { Object.assign(q.caso, { egreso: f.egreso.value, motivoEgreso: f.motivo.value.trim() }); q.d.gestionCaso = 'No'; }, 'Egresado de gestión de caso');
+  });
+}
+function seguimientoCaso(p) {
+  const hist = (p.caso.seguimientos || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const d = modal(`<h2>Seguimiento de caso: ${esc(p.d.nombre)}</h2><p class="muted">Riesgos: ${esc(riesgosDe(p.caso).join(' · '))}</p>${listaProf}
+    ${p.caso.egreso ? `<div class="warn">Egresado el ${fdate(p.caso.egreso)}: ${esc(p.caso.motivoEgreso)}</div>` : `<form novalidate><div class="fields"><label class="field"><span>Fecha *</span><input type="date" name="fecha" value="${hoy()}"></label><label class="field"><span>Profesional *</span><input name="profesional" list="listaProf"></label>
+    <label class="field"><span>Tipo</span><select name="tipo">${opts(TIPOS_SEG, TIPOS_SEG[0])}</select></label><label class="field"><span>Próximo seguimiento</span><input type="date" name="proximo"></label>
+    <label class="field full"><span>Evolución, acciones y acuerdos *</span><textarea name="nota" rows="3"></textarea></label></div>${pieForm()}</form>`}
+    <h3>Seguimientos registrados (${hist.length})</h3>${hist.length ? `<ul class="hist">${hist.map(s => `<li><b>${fdate(s.fecha)}</b> — ${esc(s.profesional)} · ${esc(s.tipo)}<br>${esc(s.nota)}</li>`).join('')}</ul>` : '<p class="muted">Ninguno todavía.</p>'}
+    ${p.caso.egreso ? '<div class="row end"><button type="button" data-close>Cerrar</button></div>' : ''}`, true);
+  if (!p.caso.egreso) enviarForm(d, (f, error) => {
+    const s = { id: uid(), fecha: f.fecha.value, profesional: f.profesional.value.trim(), tipo: f.tipo.value, nota: f.nota.value.trim(), proximo: f.proximo.value };
+    if (!s.fecha || !s.profesional || !s.nota) return error('Completa fecha, profesional y la evolución.');
+    cambiarPersona(p.id, q => q.caso.seguimientos = [...(q.caso.seguimientos || []), s], 'Seguimiento registrado');
+  });
+}
+const proximoSeg = p => ultimaDe(p.caso?.seguimientos)?.proximo || '';
+let FCaso = { q: '', ver: 'activos', riesgo: '', sector: '' };
+function vCaso(m) {
+  const base = P.filter(p => p.caso), activos = base.filter(casoActivo);
+  const filtrar = () => base.filter(p => (FCaso.ver === 'activos' ? casoActivo(p) : !casoActivo(p)) && coincide(p, FCaso.q) && (!FCaso.riesgo || riesgosDe(p.caso).includes(FCaso.riesgo)) && (!FCaso.sector || view(p).sector === FCaso.sector))
+    .sort((a, b) => (proximoSeg(a) || '9999').localeCompare(proximoSeg(b) || '9999') || porNombre(a, b));
+  m.innerHTML = `<div class="row between"><h1>Gestión de caso</h1><div class="row"><button class="primary" id="add">+ Ingresar a gestión de caso</button><button id="xls">Descargar Excel</button></div></div>
+    <div class="tiles">${fichas(activos.length, 'Casos activos')}${fichas(activos.filter(p => !p.caso.reunion).length, 'Sin presentar en reunión de sector')}${fichas(activos.filter(p => estadoFecha(proximoSeg(p)) === 'Atrasado').length, 'Seguimiento atrasado')}${fichas(base.length - activos.length, 'Egresados')}</div>
+    <div class="card filtros" id="filtros"></div><div id="lista"></div>`;
+  const dibujar = () => {
+    const l = filtrar();
+    $('#lista', m).innerHTML = tabla0(['Persona', 'Ingreso al caso', 'Reunión de sector', 'Riesgos', 'PCI', 'Seguimientos', 'Próximo', ''], l.slice(0, 300).map(p => {
+      const c = p.caso, u = ultimaDe(c.seguimientos);
+      return `<tr><td>${quien(p)}</td><td>${fdate(c.fecha)}${c.responsable ? `<br><span class="muted">${esc(c.responsable)}</span>` : ''}${c.egreso ? `<br><span class="badge">Egreso ${fdate(c.egreso)}</span>` : ''}</td>
+        <td>${c.reunion ? fdate(c.reunion) : '<span class="badge b-rep">Pendiente</span>'}</td><td>${riesgosDe(c).map(r => `<span class="chip">${esc(r)}</span>`).join(' ')}</td>
+        <td>${marcaPci(p)}</td><td>${(c.seguimientos || []).length}${u ? `<br><span class="muted">último ${fdate(u.fecha)}</span>` : ''}</td><td>${c.egreso ? '—' : fdate(u?.proximo) || '—'} ${!c.egreso && u?.proximo ? marcaFecha(u.proximo) : ''}</td>
+        <td><button data-sg="${p.id}">Seguimiento</button> ${c.egreso ? `<button class="link" data-ed="${p.id}">Reingresar</button>` : `<button class="link" data-ed="${p.id}">Editar</button>`}</td></tr>`;
+    }), base.length ? 'Nada coincide con el filtro.' : 'Todavía no hay casos. Usa «Ingresar a gestión de caso».');
+    $$('[data-sg]', m).forEach(b => b.onclick = () => seguimientoCaso(personaPorId(b.dataset.sg)));
+    $$('[data-ed]', m).forEach(b => b.onclick = () => editarCaso(personaPorId(b.dataset.ed)));
+  };
+  filtrosDe(m, FCaso, [['ver', 'Ver', [['activos', 'Casos activos'], ['egresados', 'Egresados']]], ['riesgo', 'Riesgo', todos('Todos', todosRiesgos())], ['sector', 'Sector', todos('Todos', uniq('sector'))]], dibujar);
+  $('#add', m).onclick = () => elegirPersona('Ingresar a gestión de caso', casoActivo, editarCaso);
+  $('#xls', m).onclick = () => descargarHoja('Gestión de caso', ['RUT', 'Nombre', 'Sector', 'Ingreso al caso', 'Gestor/a', 'Reunión de sector', 'Acuerdos', 'Riesgos', 'N° seguimientos', 'Último seguimiento', 'Evolución', 'Próximo seguimiento', 'Egreso', 'Motivo de egreso'],
+    filtrar().map(p => { const c = p.caso, u = ultimaDe(c.seguimientos) || {}; return [fmtRut(p.d.rut), p.d.nombre || '', view(p).sector || '', c.fecha, c.responsable || '', c.reunion || '', c.acuerdos || '', riesgosDe(c).join('; '), (c.seguimientos || []).length, u.fecha || '', u.nota || '', u.proximo || '', c.egreso || '', c.motivoEgreso || '']; }));
+}
+
+/* ----- Resumen en la ficha de cada persona ----- */
+function tarjetasFicha(p) {
+  const llam = ultimaDe(p.tel?.llamadas), c = p.caso;
+  return `<div class="card"><div class="row between"><h2>PCI — Plan de cuidado integral</h2><label class="row">¿Tiene PCI? ${selectorPci(p)}</label></div></div>
+  <div class="card"><div class="row between"><h2>Controles por profesional</h2><button data-fp="plan">Programar</button></div>
+    ${(p.plan || []).length ? `<table><tr><th>Profesional</th><th>Frecuencia</th><th>Último</th><th>Próximo</th><th></th></tr>${p.plan.map(x => `<tr><td>${esc(x.prof)}</td><td>${FRECUENCIAS[x.cada]}</td><td>${fdate(x.ultimo) || '—'}</td><td>${fdate(proximoPlan(x)) || '—'} ${marcaFecha(proximoPlan(x))}</td><td><button data-hecho="${x.id}">Realizado</button></td></tr>`).join('')}</table>` : '<p class="muted">Sin controles programados.</p>'}</div>
+  <div class="card"><div class="row between"><h2>Seguimiento telefónico</h2><div class="row">${enTelefono(p) ? '<button data-fp="llamar">Registrar llamada</button>' : '<button data-fp="tel">Agregar a la lista</button>'}</div></div>
+    <p class="muted">${enTelefono(p) ? (llam ? `Última llamada ${fdate(llam.fecha)}: ${esc(llam.resultado)}${llam.proxima ? ' · próxima ' + fdate(llam.proxima) : ''}` : 'En la lista, sin llamadas todavía.') : 'No está en la lista.'}</p></div>
+  <div class="card"><div class="row between"><h2>Gestión de caso</h2><div class="row">${casoActivo(p) ? '<button data-fp="seg">Seguimiento</button><button data-fp="caso">Editar</button>' : `<button data-fp="caso">${c ? 'Reingresar' : 'Ingresar'}</button>${c ? '<button data-fp="seg">Ver historial</button>' : ''}`}</div></div>
+    ${c ? `<p>Ingreso ${fdate(c.fecha)} · Reunión de sector: ${fdate(c.reunion) || 'pendiente'}${c.egreso ? ' · Egreso ' + fdate(c.egreso) : ''}</p><p>${riesgosDe(c).map(r => `<span class="chip">${esc(r)}</span>`).join(' ')}</p><p class="muted">${(c.seguimientos || []).length} seguimientos</p>` : '<p class="muted">No está en gestión de caso.</p>'}</div>`;
+}
+function activarFicha(m, p) {
+  const acciones = { plan: editarPlan, tel: agregarTelefono, llamar: registrarLlamada, caso: editarCaso, seg: seguimientoCaso };
+  activarPci(m, () => { render(); });
+  $$('[data-fp]', m).forEach(b => b.onclick = () => acciones[b.dataset.fp](personaPorId(p.id)));
+  $$('[data-hecho]', m).forEach(b => b.onclick = () => { const q = personaPorId(p.id); marcarRealizado(q, q.plan.find(x => x.id === b.dataset.hecho)); });
+}
+
+/* ----- PCI: plan de cuidado integral ----- */
+const pciDe = p => p.d.pci === 'Sí' || p.d.pci === 'No' ? p.d.pci : '';
+const marcaPci = p => `<span class="badge ${pciDe(p) === 'Sí' ? 'b-vig' : pciDe(p) === 'No' ? 'b-atr' : ''}">${pciDe(p) || 'Sin dato'}</span>`;
+const selectorPci = p => `<select data-pci="${p.id}" aria-label="Tiene PCI: ${esc(p.d.nombre)}">${[['', 'Sin dato'], ['Sí', 'Sí'], ['No', 'No']].map(([v, t]) => `<option value="${v}"${v === pciDe(p) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+async function marcarPci(ids, valor) {
+  const lista = ids.map(personaPorId).filter(p => p && pciDe(p) !== valor).map(p => { const q = structuredClone(p); q.d.pci = valor; return q; });
+  if (!lista.length) return toast('No había nada que cambiar');
+  try { await savePatients(lista); } catch (x) { toast('⚠ ' + x.message); return; }
+  toast(lista.length === 1 ? `PCI de ${lista[0].d.nombre}: ${valor || 'Sin dato'}` : `${lista.length} personas quedaron con PCI: ${valor || 'Sin dato'}`);
+}
+// cambio de a una persona
+function activarPci(m, despues) {
+  $$('[data-pci]', m).forEach(s => s.onchange = async () => { s.disabled = true; await marcarPci([s.dataset.pci], s.value); despues(); });
+}
+let FPci = { q: '', sector: '', estrat: '', pci: '' }, pagPci = 0, selPci = new Set();
+function vPci(m) {
+  m.innerHTML = `<h1>PCI — Plan de cuidado integral</h1><div class="tiles" id="cuenta"></div>
+    <div class="card"><p>Cambia <b>de a una</b> persona en la columna «¿Tiene PCI?», o marca varias con las casillas. Para marcar <b>a todas</b>, filtra (por ejemplo, un sector) y usa la casilla del encabezado.</p></div>
+    <div class="card filtros" id="filtros"></div><div id="lista"></div>`;
+  const filtrar = () => P.filter(p => p.d.activo !== 'No' && coincide(p, FPci.q) && (!FPci.sector || view(p).sector === FPci.sector) && (!FPci.estrat || view(p).estrat === FPci.estrat) && (!FPci.pci || (pciDe(p) || 'Sin dato') === FPci.pci)).sort(porNombre);
+  const dibujar = () => {
+    const base = P.filter(p => p.d.activo !== 'No'), l = filtrar(), por = 100, pags = Math.max(1, Math.ceil(l.length / por));
+    pagPci = Math.min(pagPci, pags - 1);
+    // lo que sale del filtro deja de estar marcado
+    selPci = new Set(l.filter(p => selPci.has(p.id)).map(p => p.id));
+    $('#cuenta', m).innerHTML = fichas(base.filter(p => pciDe(p) === 'Sí').length, 'Con PCI') + fichas(base.filter(p => pciDe(p) === 'No').length, 'Sin PCI') + fichas(base.filter(p => !pciDe(p)).length, 'Sin dato');
+    $('#lista', m).innerHTML = `<div class="row between"><p class="muted">${l.length} personas · ${selPci.size} marcadas</p><div class="row"><button data-marcar="Sí" class="primary"${selPci.size ? '' : ' disabled'}>Marcadas: tienen PCI</button><button data-marcar="No"${selPci.size ? '' : ' disabled'}>Marcadas: no tienen</button><button data-marcar=""${selPci.size ? '' : ' disabled'}>Marcadas: sin dato</button></div></div>` +
+      tabla0([`<input type="checkbox" id="todas" aria-label="Marcar todas las filtradas"${l.length && selPci.size === l.length ? ' checked' : ''}>`, 'Persona', 'Estratificación', '¿Tiene PCI?'],
+        l.slice(pagPci * por, (pagPci + 1) * por).map(p => `<tr><td><input type="checkbox" data-sel="${p.id}" aria-label="Marcar ${esc(p.d.nombre)}"${selPci.has(p.id) ? ' checked' : ''}></td><td>${quien(p)}</td><td>${badge(view(p).estrat)}</td><td>${selectorPci(p)}</td></tr>`), 'Nada coincide con el filtro.') +
+      (pags > 1 ? `<div class="row"><button id="ant"${pagPci ? '' : ' disabled'}>‹ Anterior</button><span>Página ${pagPci + 1} de ${pags}</span><button id="sig"${pagPci < pags - 1 ? '' : ' disabled'}>Siguiente ›</button></div>` : '');
+    if ($('#todas', m)) $('#todas', m).onchange = e => { selPci = new Set(e.target.checked ? l.map(p => p.id) : []); dibujar(); };
+    $$('[data-sel]', m).forEach(c => c.onchange = () => { c.checked ? selPci.add(c.dataset.sel) : selPci.delete(c.dataset.sel); dibujar(); });
+    $$('[data-marcar]', m).forEach(b => b.onclick = () => {
+      const valor = b.dataset.marcar, ids = [...selPci];
+      confirmar(`Se marcará a ${ids.length} persona${ids.length === 1 ? '' : 's'} como PCI: ${valor || 'Sin dato'}.`, 'Marcar', async () => { $('#dlg').close(); await marcarPci(ids, valor); selPci.clear(); dibujar(); });
+    });
+    activarPci(m, dibujar);
+    if ($('#ant', m)) { $('#ant', m).onclick = () => { pagPci--; dibujar(); }; $('#sig', m).onclick = () => { pagPci++; dibujar(); }; }
+  };
+  filtrosDe(m, FPci, [['pci', '¿Tiene PCI?', todos('Todos', ['Sí', 'No', 'Sin dato'])], ['sector', 'Sector', todos('Todos', uniq('sector'))], ['estrat', 'Estratificación', todos('Todas', ['G0', 'G1', 'G2', 'G3'])]], () => { pagPci = 0; dibujar(); });
+}
+
+/* ----- Cruce con planillas de programas ----- */
+// personas con RUT válido de cualquier hoja del libro
+function leerPrograma(sheets) {
+  const vistos = new Map(); let sinRut = 0;
+  sheets.forEach(s => {
+    const hr = headerRow(s.rows), { map } = mapear(s.rows, hr);
+    s.rows.slice(hr + 1).forEach(row => {
+      if (!row.some(x => String(x ?? '').trim())) return;
+      const { rec } = leerFila(row, map);
+      const suelto = row.map(x => String(x ?? '').trim()).find(x => reRut.test(x) && rutOK(x.match(reRut)[0]));
+      const rut = rec.rut && rutOK(rec.rut) ? rec.rut : suelto ? suelto.match(reRut)[0] : '';
+      if (!rut) { sinRut++; return; }
+      if (!vistos.has(cleanRut(rut))) vistos.set(cleanRut(rut), { rut: fmtRut(rut), nombre: rec.nombre || '', sector: rec.sector || '' });
+    });
+  });
+  return { personas: [...vistos.values()], sinRut };
+}
+let FProg = { q: '', prog: '', ver: '', sector: '' };
+const porRut = () => new Map(P.filter(p => cleanRut(p.d.rut)).map(p => [cleanRut(p.d.rut), p]));
+function cruce(nombre) {
+  const base = porRut();
+  return (LISTAS[nombre] || []).map(x => { const p = base.get(cleanRut(x.rut)); return { rut: x.rut, nombre: p?.d.nombre || x.nombre, sector: p ? view(p).sector || '' : x.sector, p }; });
+}
+function vProgramas(m) {
+  const nombres = [...new Set([...PROGRAMAS, ...Object.keys(LISTAS)])];
+  if (!LISTAS[FProg.prog]) FProg.prog = Object.keys(LISTAS)[0] || '';
+  m.innerHTML = `<h1>Cruce con programas</h1><div class="card"><p>Sube la planilla de un programa. Se cruza por <b>RUT</b> con la base ECICEP y muestra quiénes ya son ECICEP y quiénes no. Subir de nuevo el mismo programa <b>reemplaza</b> su lista; las fichas no se modifican.</p>
+    <div class="row"><label>Programa<input id="prog" list="progs" value="${esc(nombres[0])}"></label><datalist id="progs">${nombres.map(n => `<option value="${esc(n)}">`).join('')}</datalist><label>Planilla (Excel o CSV)<input type="file" id="fprog" accept=".xlsx,.xlsm,.xls,.csv"></label></div><div id="previa"></div></div>
+    ${Object.keys(LISTAS).length ? `<div class="card scroll"><table><tr><th>Programa</th><th class="num">En la planilla</th><th class="num">Son ECICEP</th><th class="num">No son ECICEP</th><th></th></tr>${Object.keys(LISTAS).map(n => { const l = cruce(n), si = l.filter(x => x.p).length; return `<tr><td>${esc(n)}</td><td class="num">${l.length}</td><td class="num">${si}</td><td class="num">${l.length - si}</td><td><button class="link" data-quitar="${esc(n)}">Quitar lista</button></td></tr>`; }).join('')}</table></div>
+    <div class="card filtros" id="filtros"></div><div class="row end"><button id="xls">Descargar Excel</button></div><div id="lista"></div>` : '<div id="filtros" hidden></div>'}`;
+  $('#fprog', m).onchange = async e => {
+    const file = e.target.files[0], nombre = $('#prog', m).value.trim(), box = $('#previa', m);
+    e.target.value = '';
+    if (!file) return;
+    if (!nombre) return box.innerHTML = '<p class="error">Escribe el nombre del programa.</p>';
+    try {
+      const buf = await file.arrayBuffer();
+      const sheets = (/\.csv$/i.test(file.name) ? readCsv(buf) : /\.xls$/i.test(file.name) ? readXls(buf) : await readXlsx(buf));
+      const { personas, sinRut } = leerPrograma(sheets);
+      if (!personas.length) throw new Error('No se encontraron RUT válidos en la planilla.');
+      const base = porRut(), si = personas.filter(x => base.has(cleanRut(x.rut))).length;
+      box.innerHTML = `<div class="warn"><b>${esc(nombre)}</b>: ${personas.length} personas con RUT válido — ${si} son ECICEP y ${personas.length - si} no.${sinRut ? ` Se omiten ${sinRut} filas sin RUT válido.` : ''}${LISTAS[nombre] ? ` Reemplaza la lista anterior de ${LISTAS[nombre].length}.` : ''}</div><button class="primary" id="ok">Guardar cruce</button>`;
+      $('#ok', box).onclick = async b => {
+        b.target.disabled = true;
+        try { await guardarPrograma(nombre, personas); } catch (x) { b.target.disabled = false; return toast('⚠ ' + x.message); }
+        FProg.prog = nombre; render(); toast('Cruce guardado');
+      };
+    } catch (x) { box.innerHTML = `<p class="error">No se pudo leer: ${esc(x.message)}</p>`; }
+  };
+  $$('[data-quitar]', m).forEach(b => b.onclick = () => confirmar(`Se quitará la lista del programa ${b.dataset.quitar}. Las fichas no se modifican.`, 'Quitar lista', async () => { try { await guardarPrograma(b.dataset.quitar, []); } catch (x) { return toast('⚠ ' + x.message); } render(); }));
+  if (!Object.keys(LISTAS).length) return;
+  // ECICEP que no aparece en la planilla del programa
+  const fuera = n => { const en = new Set((LISTAS[n] || []).map(x => cleanRut(x.rut))); return P.filter(p => p.d.activo !== 'No' && !en.has(cleanRut(p.d.rut))).map(p => ({ rut: fmtRut(p.d.rut), nombre: p.d.nombre, sector: view(p).sector || '', p, fuera: true })); };
+  const filtrar = () => (FProg.ver === 'fuera' ? fuera(FProg.prog) : cruce(FProg.prog).filter(x => !FProg.ver || (FProg.ver === 'si') === !!x.p))
+    .filter(x => (!FProg.q || norm(`${x.nombre} ${x.rut}`).includes(norm(FProg.q)) || (cleanRut(FProg.q).length > 3 && cleanRut(x.rut).includes(cleanRut(FProg.q)))) && (!FProg.sector || x.sector === FProg.sector))
+    .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+  const estadoDe = x => x.fuera ? 'ECICEP, no está en la planilla' : x.p ? (x.p.d.activo === 'No' ? 'ECICEP inactivo' : 'ECICEP') : 'No es ECICEP';
+  const dibujar = () => {
+    const l = filtrar();
+    $('#lista', m).innerHTML = `<p class="muted">${l.length} personas</p>` + tabla0(['Nombre', 'RUT', 'Sector', 'Situación'], l.slice(0, 300).map(x => `<tr><td>${x.p ? `<a href="#persona/${x.p.id}">${esc(x.nombre || '(sin nombre)')}</a>` : esc(x.nombre || '(sin nombre)')}</td><td>${esc(x.rut || '—')}</td><td>${esc(x.sector || '—')}</td><td><span class="badge ${x.fuera ? 'b-rep' : x.p ? 'b-vig' : 'b-atr'}">${estadoDe(x)}</span></td></tr>`), 'Nada coincide con el filtro.') + (l.length > 300 ? '<p class="muted">Se muestran las primeras 300; filtra o descarga el Excel.</p>' : '');
+  };
+  filtrosDe(m, FProg, [['prog', 'Programa', Object.keys(LISTAS).map(x => [x, x])], ['ver', 'Mostrar', [['', 'Toda la planilla'], ['si', 'Son ECICEP'], ['no', 'No son ECICEP'], ['fuera', 'ECICEP que no están en la planilla']]], ['sector', 'Sector', todos('Todos', [...new Set([...uniq('sector'), ...Object.values(LISTAS).flat().map(x => x.sector).filter(Boolean)])])]], dibujar);
+  $('#xls', m).onclick = () => descargarHoja('Cruce ' + FProg.prog.replace(/[\\/?*[\]:]/g, ' ').slice(0, 24), ['RUT', 'Nombre', 'Sector', 'Situación'], filtrar().map(x => [x.rut, x.nombre || '', x.sector || '', estadoDe(x)]));
+}
+
 /* ===== Datos compartidos en Google Drive (a través de Apps Script) ===== */
 let P = [], meta = {}, rev = null, vers = {};
 /* ----- Acceso con código al correo (la hoja se consulta por la API de Apps Script) ----- */
@@ -1431,14 +1820,15 @@ const ahora = () => new Date().toTimeString().slice(0, 5);
 async function cargar() {
   const r = JSON.parse(await srv('apiCargar'));
   P = r.pacientes.map(x => x.p); vers = Object.fromEntries(r.pacientes.map(x => [x.p.id, x.ver])); rev = r.rev;
+  indexarProgramas(r.programas);
   $('#quien').textContent = r.usuario;
   estado(`✓ Guardado en Drive ${ahora()}`);
 }
 async function openDB() {
-  try { meta.cols = JSON.parse(localStorage.getItem('ecicep-cols')) || undefined; } catch { /* sin preferencia */ }
+  try { meta.cols = JSON.parse(localStorage.getItem('ecicep-cols-2')) || undefined; } catch { /* sin preferencia */ }
   await cargar();
 }
-async function saveMeta() { try { localStorage.setItem('ecicep-cols', JSON.stringify(meta.cols || null)); } catch { /* sin preferencia */ } }
+async function saveMeta() { try { localStorage.setItem('ecicep-cols-2', JSON.stringify(meta.cols || null)); } catch { /* sin preferencia */ } }
 // las escrituras se hacen de a una
 let cola = Promise.resolve();
 const enCola = fn => { const r = cola.then(fn); cola = r.catch(() => {}); return r; };
@@ -1462,6 +1852,12 @@ const removePatients = ids => enCola(async () => {
   catch (e) { toast('⚠ ' + e.message); await cargar(); throw e; }
   await cargar();
 });
+const guardarPrograma = (nombre, personas) => enCola(async () => {
+  estado('Guardando…');
+  try { await srv('apiPrograma', JSON.stringify({ programa: nombre, personas })); }
+  catch (e) { estado('⚠ No se guardó', 'error', e.message); throw e; }
+  await cargar();
+});
 // trae lo que registraron los demás
 const actualizar = () => enCola(async () => {
   try {
@@ -1471,7 +1867,7 @@ const actualizar = () => enCola(async () => {
     const r = ruta.split('/')[0];
     $('#cntList').textContent = P.length;
     if (dirty || $('#dlg').open) return;
-    if (r === 'pacientes') tabla(); else if (['', 'panel', 'revision', 'persona'].includes(r)) render();
+    if (r === 'pacientes') tabla(); else if (['', 'panel', 'revision', 'persona', 'controles', 'telefono', 'caso', 'programas', 'pci'].includes(r)) render();
   } catch (e) { estado('⚠ Sin conexión', 'error', e.message); }
 });
 const tarjetaDrive = () => '<div class="card"><h2>Datos en Google Drive</h2><p>Cada registro se guarda automáticamente en la hoja de cálculo del equipo. La pestaña <b>Planilla</b> de esa hoja muestra los datos en columnas y <b>Bitácora</b> registra quién cambió cada ficha.</p></div>';
@@ -1519,7 +1915,7 @@ function render() {
   const tab = r === 'persona' ? 'pacientes' : r === 'form' ? (b === 'control' ? 'control' : 'ingreso') : r;
   $$('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + tab));
   $('#cntList').textContent = P.length;
-  ({ panel: vPanel, pacientes: vLista, persona: vPersona, form: vForm, ingreso: vNuevoIngreso, control: vBuscarControl, importar: vImportar, revision: vRevision, reglas: vReglas, datos: vDatos }[r] || vPanel)(m, a, b);
+  ({ panel: vPanel, pacientes: vLista, persona: vPersona, form: vForm, ingreso: vNuevoIngreso, control: vBuscarControl, importar: vImportar, revision: vRevision, reglas: vReglas, datos: vDatos, controles: vControles, telefono: vTelefono, caso: vCaso, programas: vProgramas, pci: vPci }[r] || vPanel)(m, a, b);
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const x = e.target.closest('a[href^="#"]'); if (x) { e.preventDefault(); go(x.getAttribute('href')); } });
@@ -1592,7 +1988,7 @@ function vReglas(m) {
 }
 
 /* ===== Lista y filtros ===== */
-const BASE_COLS = ['nombre', 'rut', 'edad', 'sector', 'mesIngreso', 'estrat', 'estadoRec', 'vence', 'vigencia', 'telefono', 'patologias'];
+const BASE_COLS = ['nombre', 'rut', 'edad', 'sector', 'mesIngreso', 'estrat', 'pci', 'enCaso', 'telSeg', 'controlesProg', 'programas', 'estadoRec', 'vence', 'vigencia', 'telefono', 'patologias'];
 const visibles = () => meta.cols?.length ? meta.cols : BASE_COLS;
 const OPS = { contiene: 'contiene', igual: 'es igual a', distinto: 'es distinto de', vacio: 'está vacío', dato: 'tiene dato', mayor: 'mayor o posterior a', menor: 'menor o anterior a' };
 function cumple(v, c) {
@@ -1676,7 +2072,15 @@ function vLista(m) {
 }
 const ECLASE = { 'Vencido': 'b-atr', 'Por vencer': 'b-rep', 'Al día': 'b-vig', 'Sin receta': 'b-sin', 'Inactivo': '' };
 const estadoBadge = e => `<span class="badge ${ECLASE[e] || ''}">${esc(e)}</span>`;
-const celda = (v, k) => k === 'estadoRec' ? estadoBadge(v[k]) : k === 'estrat' ? badge(v[k]) : k === 'rut' ? esc(fmtRut(v[k])) : esc(fdate(v[k]));
+// columnas de seguimiento: sí o no, con la fecha que importa
+const siNo = (texto, detalle = '') => `<span class="badge ${texto.startsWith('Sí') ? 'b-vig' : ''}">${esc(texto)}</span>${detalle ? ` <span class="muted">${esc(detalle)}</span>` : ''}`;
+const CELDAS = {
+  enCaso: v => siNo(v.enCaso, v.casoFecha && 'desde ' + fdate(v.casoFecha)),
+  telSeg: v => siNo(v.telSeg, v.telSeg === 'Sí' ? (v.telUlt ? 'última ' + fdate(v.telUlt) : 'sin llamadas') : ''),
+  controlesProg: v => v.controlesProg ? `${esc(v.controlesProg)}${v.planProx ? `<br><span class="muted">próximo ${fdate(v.planProx)}</span> ${marcaFecha(v.planProx)}` : ''}` : '<span class="badge">No</span>',
+  programas: v => v.programas ? esc(v.programas) : '<span class="badge">No</span>'
+};
+const celda = (v, k) => CELDAS[k] ? CELDAS[k](v) : k === 'pci' ? marcaPci({ d: v }) : k === 'estadoRec' ? estadoBadge(v[k]) : k === 'estrat' ? badge(v[k]) : k === 'rut' ? esc(fmtRut(v[k])) : esc(fdate(v[k]));
 function tabla() {
   const box = $('#res'); if (!box) return;
   const rows = filtrados(), per = 100, pages = Math.max(1, Math.ceil(rows.length / per));
@@ -1720,17 +2124,19 @@ function vPersona(m, id) {
   m.innerHTML = `<p><a href="#pacientes">‹ Volver a la lista</a></p>
   <div class="row between"><h1>${esc(v.nombre || '(sin nombre)')} ${badge(v.estrat)} ${estadoBadge(v.estadoRec)}</h1><div class="row noprint">
     <a class="btn" href="#form/${p.id}/ingreso">${p.ingreso ? 'Ver / editar ingreso' : 'Registrar ingreso'}</a><a class="btn primary" href="#form/${p.id}/control">+ Nuevo control</a><button id="edit">Editar datos</button>${EN_CLAUDE ? '' : '<button id="print">Imprimir</button>'}</div></div>
-  <p class="muted">${esc([fmtRut(v.rut), v.edad !== '' ? v.edad + ' años' : '', v.sector && 'Sector ' + v.sector, v.telefono, v.ficha && 'Ficha ' + v.ficha].filter(Boolean).join(' · '))}</p>
+  <p class="muted">${esc([fmtRut(v.rut), v.edad !== '' ? v.edad + ' años' : '', v.sector && 'Sector ' + v.sector, v.telefono, v.ficha && 'Ficha ' + v.ficha, v.programas && 'Programas: ' + v.programas].filter(Boolean).join(' · '))}</p>
   ${al.length ? `<div class="warn"><b>Por revisar:</b> ${al.map(esc).join(' · ')}</div>` : ''}
   <div class="card"><h2>Patologías <small>puntaje ${v.puntaje} → ${v.calc || 'sin calcular'}</small></h2>
     <p>${patTags(p.pats, p.otras) || '<span class="muted">Sin patologías registradas.</span>'}</p><p class="muted">${leyendaPats}</p></div>
   <div class="card"><h2>Datos de la planilla</h2><dl>${COLS.filter(c => c.k !== 'patologias').map(c => `<div><dt>${esc(c.l)}</dt><dd>${celda(v, c.k) || '<span class="muted">—</span>'}</dd></div>`).join('')}</dl></div>
+  ${tarjetasFicha(p)}
   <div class="card"><h2>Atenciones</h2>${!p.ingreso && !cs.length ? '<p class="muted">Sin ingreso ni controles registrados.</p>' : ''}<ul class="hist">
     ${cs.slice().reverse().map(c => `<li><b>Control</b> ${esc(fdate(c.fecha))} — ${esc(c.profesional || '')} <a href="#form/${p.id}/control/${c.id}">Abrir</a></li>`).join('')}
     ${p.ingreso ? `<li><b>Ingreso integral</b> ${esc(fdate(p.ingreso.fecha))} — ${esc(p.ingreso.profesional || '')} <a href="#form/${p.id}/ingreso">Abrir</a></li>` : ''}</ul></div>
   ${filas.length ? `<div class="card"><h2>Tarjetón</h2><div class="scroll"><table class="tarj"><tr><th>Fecha control</th>${cs.map(c => `<th>${esc(fdate(c.fecha))}</th>`).join('')}</tr><tr><th>Profesional</th>${cs.map(c => `<td>${esc(c.profesional)}</td>`).join('')}</tr>${filas.map(f => `<tr><th>${esc(f.l)}</th>${cs.map(c => `<td>${esc(c[f.k])}</td>`).join('')}</tr>`).join('')}</table></div></div>` : ''}
   <div class="row noprint"><button class="danger" id="del">Eliminar persona</button></div>`;
   $('#edit', m).onclick = () => editarDatos(p);
+  activarFicha(m, p);
   if ($('#print', m)) $('#print', m).onclick = () => print();
   $('#del', m).onclick = () => confirmar(`Se eliminará a ${v.nombre || 'esta persona'} con su ingreso y controles. No se puede deshacer. Si solo dejó la estrategia, cambia "Usuario activo" a No.`, 'Eliminar', async () => { await removePatients([p.id]); go('#pacientes'); });
 }
