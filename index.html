@@ -1,23 +1,1966 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Seguimiento ECICEP · CESFAM Coltauco</title>
+<meta name="referrer" content="no-referrer">
+<script>window.ECICEP_API='https://script.google.com/macros/s/AKfycbyJxYUReMuj0t-8KXt5dPiFHvYBdFhLrOLs-zfl4b5RXGHo6SOj9-8p4D_sLOOl5Frgmg/exec';</script>
+<title>Gestión ECICEP</title>
 <style>
-  :root { --bg:#f5f4f0; --ink:#1d1d1b; --ink2:#55554f; --line:#e1e0d9; --accent:#2f5d62; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif; }
-  .bar { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: #fff; border-bottom: 1px solid var(--line); font-weight: 700; }
-  .logo { height: 28px; padding: 0 7px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 11px; }
-  .bar small { display: block; font-weight: 400; color: var(--ink2); font-size: 12px; margin-top: -2px; }
-  iframe { display: block; width: 100%; height: calc(100% - 52px); border: 0; }
-  @media (max-width: 640px) { .bar small { display: none; } }
-</style>
-</head>
-<body>
-  <div class="bar"><div class="logo">ECICEP</div><div>Seguimiento ECICEP<small>CESFAM Coltauco y red</small></div></div>
-  <iframe title="Seguimiento ECICEP" allow="clipboard-write" src="https://script.google.com/a/macros/coltauco.cl/s/AKfycbyJxYUReMuj0t-8KXt5dPiFHvYBdFhLrOLs-zfl4b5RXGHo6SOj9-8p4D_sLOOl5Frgmg/exec"></iframe>
-</body>
-</html>
+:root{--bg:#f5f4f0;--card:#fcfcfb;--ink:#1d1d1b;--ink2:#55554f;--mut:#86857d;--line:#e1e0d9;--line2:#c3c2b7;--pri:#2f5d62;--soft:#e3ecea;--vig:#0ca30c;--rep:#fab219;--atr:#d03b3b;--sin:#ec835a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 22px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}h2{font-size:15px;margin:0 0 10px;font-weight:600}h3{font-size:14px;color:var(--pri);margin:14px 0 8px}h2 small{font-weight:400;color:var(--mut)}
+.sub{color:var(--ink2);font-size:13px}
+.corte{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.corte label{font-size:12px;color:var(--ink2)}.corte input{border:0;background:transparent;font-weight:600}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--line2);margin-bottom:18px;overflow-x:auto}
+nav a{padding:10px 14px;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}nav a.on{color:var(--ink);border-bottom-color:var(--pri);font-weight:600}
+.count{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--line);border-radius:8px;padding:1px 6px;margin-left:4px}
+a{color:var(--pri)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#f0efea}.primary,.primary:hover{background:var(--pri);color:#fff;border-color:var(--pri)}.danger{color:#9e2323;border-color:#efbcbc}button:disabled{opacity:.5;cursor:default}
+.link{border:0;background:none;color:var(--pri);text-decoration:underline;padding:0 4px}
+input,select,textarea{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 10px;max-width:100%;min-width:0}input[type=checkbox]{width:auto}
+:focus-visible{outline:2px solid var(--rep);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.end{justify-content:flex-end;margin-top:10px}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end}.filtros label,.row>label{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);min-width:0}.row>label.row{flex-direction:row}
+.filtros .grow{grid-column:span 2}.filtros>div{grid-column:1/-1}.cond{margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chip{border-radius:999px;padding:4px 10px;font-size:12.5px}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 12px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field>span{font-size:12px;color:var(--ink2)}.full{grid-column:1/-1}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:4px 14px}.checks label{display:flex;gap:6px;align-items:flex-start}.checks label[hidden]{display:none}.pats{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.pats em{color:var(--mut);font-size:11px;white-space:nowrap}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow:auto}.tall{max-height:70vh;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--ink2);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.tall td{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tall th{position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}.tarj td,.tarj th{border:1px solid var(--line)}td.late{color:var(--atr);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+button.kpi{display:flex;flex-direction:column;text-align:left;margin:0;padding:14px 14px 12px}.kpi .lab{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px;font-weight:400}.kpi .num{font-size:28px;font-weight:700;text-align:left}.kpi .pct{font-size:12px;color:var(--mut);font-weight:400}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:8px}.legend span{display:inline-flex;gap:6px;align-items:center}
+.barrow{display:grid;grid-template-columns:minmax(80px,200px) 1fr 50px;gap:10px;align-items:center;padding:5px 0}.stack{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px}.stack button{border:0;border-radius:0;padding:0;min-width:3px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:0 12px;align-items:start}
+.badge{display:inline-flex;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);vertical-align:middle}
+.b-vig{color:#0a6b0a;background:#e8f6e8;border-color:#bfe3bf}.b-rep{color:#7a5300;background:#fff5dc;border-color:#f5d993}.b-atr{color:#9e2323;background:#fbe9e9;border-color:#efbcbc}.b-sin{color:#9a4422;background:#fdeee7;border-color:#f3c6b2}
+.g{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;background:#eeede7;vertical-align:middle}.g.G1{background:#e8f6e8;color:#0a6b0a}.g.G2{background:#fff5dc;color:#7a5300}.g.G3{background:#fbe9e9;color:#9e2323}.g.px{background:#eeede7;color:#555;border:1px dashed #bbb}.herr{gap:6px;margin-top:5px}.herr button{font-size:12.5px;padding:4px 10px}.preg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}@media(max-width:600px){.preg{grid-template-columns:1fr}}.smart{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px}.obj{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.obj>div{flex:1}.obj textarea{width:100%}.comp{display:flex;gap:8px;align-items:flex-start;margin:6px 0 6px 18px}.comp>div{flex:1}.comp b{font-size:12.5px}.comp textarea{width:100%}.bpst{margin:10px 0 2px;font-weight:600;color:var(--muted)}.pchips{display:flex;flex-wrap:wrap;gap:4px}.pchips .g{font-size:12px;font-weight:600;padding:2px 8px}.tall td.cp{white-space:normal;min-width:260px;max-width:420px}
+.chip b{font-family:"IBM Plex Mono",monospace;font-size:11px}span.chip{display:inline-block;background:var(--soft);margin:0 6px 6px 0;border:0}span.warnchip{background:#fff5dc}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0}dt{font-size:12px;color:var(--ink2)}dd{margin:0;overflow-wrap:anywhere}
+.warn{background:#fff5dc;border:1px solid #f5d993;color:#6b4a00;border-radius:8px;padding:9px 12px;margin-bottom:12px}.error{color:#9e2323;font-weight:600}.muted{color:var(--mut)}.empty{padding:40px;text-align:center;color:var(--ink2)}
+.drop{display:block;border:2px dashed var(--line2);border-radius:10px;padding:26px;text-align:center;cursor:pointer}.drop.over{border-color:var(--pri);background:var(--soft)}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}.hist li{margin-bottom:5px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;width:min(480px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}dialog.wide{width:min(960px,96vw)}dialog::backdrop{background:rgba(20,20,18,.45)}dialog textarea{width:100%}
+#drive{font-size:12px}#drive.bloqueado,#drive.error{background:#fff5dc}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;font-size:13px}#toast.on{opacity:1}
+@media print{nav,.corte,.noprint,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+input[type=checkbox]{flex:none}
+#acceso{max-width:380px;width:92%}#acceso form .field{margin-bottom:10px}#acceso::backdrop{background:var(--bg,#f5f4f0);opacity:1}
+</style></head><body>
+<div class="wrap">
+<header><div><h1>Seguimiento ECICEP</h1><div class="sub">Gestión de usuarios, ingresos y controles · CESFAM Coltauco</div></div>
+<div class="row"><span class="muted" id="quien"></span><button id="drive">Conectando…</button><div class="corte" title="Fecha con la que se calculan edad y vencimientos. Puedes adelantarla para proyectar."><label for="corte">Fecha de corte</label><input type="date" id="corte"></div><button id="btnHoy">Hoy</button></div></header>
+<nav><a href="#panel">Resumen</a><a href="#pacientes">Listado <span class="count" id="cntList">0</span></a><a href="#ingreso">Nuevo ingreso</a><a href="#control">Registrar control</a><a href="#importar">Cargar datos</a><a href="#revision">Revisión de datos</a><a href="#reglas">Códigos y reglas</a><a href="#datos">Respaldo</a></nav>
+<main id="main"><div class="card empty">Cargando datos del equipo…</div></main>
+</div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ===== Catálogos ===== */
+const PAT = `1|Consumo perjudicial o dependiente de alcohol
+1|Tabaquismo
+1|Consumo perjudicial o dependiente de droga como sustancia principal o policonsumo
+1|Anemia crónica
+1|Trastornos alimentarios
+1|Artritis reumatoidea
+1|Artrosis de cadera, rodilla u otro tipo
+1|Asma
+1|Catarata/retinopatía
+1|Ceguera
+2|Demencia
+1|Depresión leve o moderada
+2|Depresión grave, grave con ideación suicida, refractaria y con psicosis
+2|Diabetes Mellitus
+1|Dificultades socioeconómicas o psicosociales
+1|Dislipidemias
+2|Enfermedad cerebrovascular/ ACV/ AVE
+1|Isquemia cerebral transitoria (TIA)
+1|Enfermedad hepática
+1|Enfermedad pulmonar obstructiva crónica (EPOC)
+1|Enfermedad renal crónica
+2|Enfermedad renal crónica avanzada
+2|Enfermedades cardiovasculares/ IAM/ cardiopatía isquémica
+1|Enteritis crónica/ colitis ulcerosa/ Crohn
+1|Epilepsia
+1|Esclerosis múltiple
+2|Esquizofrenia
+1|Fibrilación auricular/flutter
+2|Función limitada/ discapacidad/ dependencia
+1|Glaucoma
+1|Hiperuricemia
+1|Hipertensión arterial
+1|Hipertrofia prostática benigna
+1|Trastornos tiroideos
+1|Infección por VIH/SIDA
+1|Insuficiencia cardíaca
+1|Lupus
+1|Malignidad/neoplasia/ Tumor maligno/ Cáncer no especificado
+1|Maltrato físico/ psicológico/ violencia intrafamiliar/ abuso sexual/ ideación e intento suicida
+1|Dolor neuropático/fibromialgia
+1|Obesidad
+1|Parkinsonismo
+1|Presbiacusia/hipoacusia/sordera
+1|Trastorno de la coagulación
+1|Retraso Mental
+1|Arritmia cardíaca/taquicardia paroxística
+1|Trastorno Ansioso
+1|Trastorno de la personalidad
+1|Trastornos del sueño
+1|Otros trastornos de salud mental
+1|Tuberculosis
+1|Úlcera crónica de la piel`.split('\n').map(l => { const [p, n] = l.split('|'); return { n, p: +p }; });
+const PESO = Object.fromEntries(PAT.map(x => [x.n, x.p]));
+
+const SINO = ['Sí', 'No'];
+// [clave, encabezado de la planilla, tipo, opciones]
+const COLS = [
+ ['nombre','Nombre','text'],['sexo','Sexo','sel',['F','M','Otro']],['mesIngreso','Mes de ingreso','text'],['ficha','N° Ficha','text'],
+ ['rut','RUT','text'],['edad','Edad','num'],['fnac','Fecha de nacimiento','date'],['sector','Sector','text'],['telefono','Teléfono','text'],
+ ['estrat','Estratificación (G1-G2-G3)','sel',['G0','G1','G2','G3']],['fingreso','Fecha de ingreso','date'],['profIngreso','Profesional que ingresó','text'],
+ ['altaHosp','Alta Hospitalaria','text'],['kine','Kinesiólogo','text'],['enfermera','Enfermera','text'],['medico','Médico','text'],['psico','Psicólogo','text'],['nutri','Nutricionista','text'],
+ ['empam','EMPAM/EMPA','text'],['pap','PAP','text'],['mamo','Mamografía','text'],['fondoOjo','Fondo de ojo','text'],['tamizajeSM','Tamizaje SM','text'],['pieDM','Pie DM','text'],
+ ['hba1c','HBA1C','text'],['presion','Presión','text'],['glicemia','Glicemia','text'],['colesterol','Colesterol','text'],['padds','PADDS/CPU','text'],['gestionCaso','Gestión de caso','sel',SINO],
+ ['activo','Usuario activo','sel',SINO],['cartola','Cartola familiar','text'],['patologias','Patologías','pat'],['hearts','Estrategia HEARTS','text'],['espiro','Espirometría','text'],['score','Score de asma/EPOC','text'],
+ ['ara2','ARA 2','sel',SINO],['estatina','Estatina','sel',SINO],['insulina','Insulina','sel',SINO],['ieca','IECA','sel',SINO],['aspirina','Aspirina','sel',SINO],['rcv','Riesgo cardiovascular','sel',['Bajo','Moderado','Alto']],['plan','Plan de cuidado','long'],['freceta','Fecha última receta','date'],['vigencia','Vigencia receta','sel',['3 meses','6 meses','1 año']]
+].map(([k, l, t, o]) => ({ k, l, t, o }));
+const COL = Object.fromEntries(COLS.map(c => [c.k, c]));
+// columnas extra calculadas por la app (cruce de datos)
+const EXTRA = [['vence','Vence receta','date'],['estadoRec','Estado de control','text'],['puntaje','Puntaje patologías','num'],['nControles','N° controles','num'],['ultControl','Último control','date'],['proxControl','Próximo control','date']].map(([k,l,t])=>({k,l,t}));
+const ALLCOLS = COLS.concat(EXTRA); EXTRA.forEach(c => COL[c.k] = c);
+
+/* ===== Utilidades ===== */
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const isISO = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+const fdate = s => isISO(s) ? s.split('-').reverse().join('-') : (s ?? '');
+const MES_NUM = { ene: 1, enero: 1, feb: 2, febrero: 2, mar: 3, marzo: 3, abr: 4, abril: 4, may: 5, mayo: 5, jun: 6, junio: 6, jul: 7, julio: 7, ago: 8, agosto: 8, sep: 9, sept: 9, septiembre: 9, set: 9, setiembre: 9, oct: 10, octubre: 10, nov: 11, noviembre: 11, dic: 12, diciembre: 12 };
+const anio4 = y => y.length === 2 ? (+y > new Date().getFullYear() % 100 ? '19' : '20') + y : y;
+function parseDate(v) {
+  // se ignora la hora y se aceptan meses escritos ("3 de abril de 2026", "03-abr-26")
+  const s = String(v ?? '').trim().toLowerCase().replace(/[ t]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?\s*([ap]\.?\s?m\.?)?z?$/, ''); let m, y, mo, d;
+  if (!s) return '';
+  if ((m = s.match(/^(\d{4})[\-\/.](\d{1,2})[\-\/.](\d{1,2})$/))) [, y, mo, d] = m;
+  else if ((m = s.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{2}|\d{4})$/))) {
+    [, d, mo, y] = m; y = anio4(y);
+    if (+mo > 12 && +d <= 12) [d, mo] = [mo, d];
+  } else if ((m = s.match(/^(\d{1,2})(?:\s+de\s+|[\s\-\/.]+)([a-z]+)\.?(?:\s+del?\s+|[\s\-\/.]+)(\d{2}|\d{4})$/)) && MES_NUM[m[2]]) { d = m[1]; mo = MES_NUM[m[2]]; y = anio4(m[3]); }
+  else if (/^\d{5}(\.\d+)?$/.test(s)) return serialToISO(+s);
+  else return null;
+  const dt = new Date(Date.UTC(+y, mo - 1, +d));
+  if (dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== +d) return null;
+  return `${y}-${pad(+mo)}-${pad(+d)}`;
+}
+const serialToISO = n => new Date(Math.round((n - 25569) * 86400000)).toISOString().slice(0, 10);
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+const cleanRut = r => String(r ?? '').toUpperCase().replace(/[^0-9K]/g, '').replace(/^0+/, '');
+function rutDV(body) { let s = 0, m = 2; for (let i = body.length - 1; i >= 0; i--) { s += +body[i] * m; m = m === 7 ? 2 : m + 1; } const r = 11 - s % 11; return r === 11 ? '0' : r === 10 ? 'K' : String(r); }
+function rutOK(r) { const c = cleanRut(r); return /^\d{6,8}[0-9K]$/.test(c) && rutDV(c.slice(0, -1)) === c.slice(-1); }
+function fmtRut(r) { const c = cleanRut(r); return /^\d{6,8}[0-9K]$/.test(c) ? c.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + c.slice(-1) : String(r ?? '').trim(); }
+
+function edadDe(fnac, ref = hoy()) { if (!isISO(fnac)) return ''; let a = +ref.slice(0, 4) - +fnac.slice(0, 4); if (ref.slice(5) < fnac.slice(5)) a--; return a >= 0 && a < 130 ? a : ''; }
+
+const VIG = { '3 meses': 3, '6 meses': 6, '1 año': 12 };
+const ESTADOS = ['Vencido', 'Por vencer', 'Al día', 'Sin receta'];
+let CORTE = '';
+const corte = () => CORTE || hoy();
+function sumaMeses(f, m) { const [y, mo, d] = f.split('-').map(Number), ult = new Date(Date.UTC(y, mo - 1 + m + 1, 0)); return `${ult.getUTCFullYear()}-${pad(ult.getUTCMonth() + 1)}-${pad(Math.min(d, ult.getUTCDate()))}`; }
+const sumaDias = (f, n) => new Date(Date.parse(f) + n * 86400000).toISOString().slice(0, 10);
+const leeVigencia = v => { const s = norm(v).replace(/^(receta )?((por|x|cada|c) )?/, ''); return ({ '3': '3 meses', '3 meses': '3 meses', '3m': '3 meses', 'trimestral': '3 meses', '6': '6 meses', '6 meses': '6 meses', '6m': '6 meses', 'semestral': '6 meses', '12': '1 año', '12 meses': '1 año', '12m': '1 año', '1 ano': '1 año', '1': '1 año', 'anual': '1 año' }[s] || ''); };
+
+/* ===== Estratificación: conteo ponderado ===== */
+const puntaje = pats => [...new Set(pats || [])].reduce((s, n) => s + (PESO[n] || 0), 0);
+const grupo = p => p === 0 ? 'G0' : p === 1 ? 'G1' : p <= 4 ? 'G2' : 'G3';
+
+/* ===== Registros clínicos (según documentos del CESFAM) ===== */
+const F = (k, l, t = 'text', o) => ({ k, l, t, o });
+const CARTOLAS = ['CESFAM CF-1', 'CESFAM CF-2', 'CESFAM CF-3', 'POSTA RDA PARRAL PRP-2', 'POSTA RDA IDAHUE PRI-3', 'ESTACIÓN MÉDICA RURAL IDAHUE EMR-CF', 'POSTA LO DE CUEVAS CF1-PLC'];
+const CRISIS = F('crisisN','Crisis normativa','checks',['Familia con integrante en etapa de menopausia y climaterio','Etapa de la familia con hijos adolescentes','Persona mayor que vive sola con o sin redes de apoyo familiar']);
+const CRISISNN = F('crisisNN','Crisis no normativa','checks',['Familia con integrante con consumo perjudicial de alcohol y drogas','Manejo del duelo complicado','Familia con integrante con depresión post parto','Manejo integral de víctimas de violencia intrafamiliar en el ciclo vital']);
+const SN = ['No', 'Sí'];
+const O = (k, l, o) => F(k, l, 'opc', o);   // alternativas + detalle libre
+const VACUNA = ['Al día', 'Pendiente', 'Rechaza', 'No corresponde'];
+const PERSONALES = [O('alergias','Alergias o RAM',SN),O('hosp','Hospitalizaciones recientes (12 meses)',SN),O('descomp','Descompensaciones recientes (12 meses)',SN),F('morbidos','Antecedentes mórbidos','long'),F('quirurgicos','Antecedentes quirúrgicos','long'),O('vacInfluenza','Vacuna influenza',VACUNA),O('vacCovid','Vacuna COVID-19',VACUNA),O('vacNeumo','Vacuna neumocócica',VACUNA),F('vacunas','Otras vacunas u observaciones'),O('caidas','Caídas recientes',SN),O('ayudas','Uso de ayudas técnicas',['Ninguna','Bastón','Andador','Silla de ruedas','Audífono','Varias','Otra']),F('rcvReg','Registro de riesgo cardiovascular','sel',['Bajo','Moderado','Alto']),O('participacion','Participación social',SN),F('frp','Factores de riesgo personal','checks',['Tabaco','Alcohol','Drogas','Estado nutricional alterado','Abandono','Sedentarismo','Ninguno']),F('factores','Detalle de factores de riesgo','long'),F('creencias','Creencias culturales')];
+const ESTADO_EX = ['Vigente', 'Atrasado', 'Pendiente', 'No corresponde', 'Rechaza'];
+const PREVENTIVOS = ['Exámenes preventivos', [O('papR','PAP',ESTADO_EX),O('mamoR','Mamografía',ESTADO_EX),O('empamR','EMPAM',ESTADO_EX),O('empR','EMP',ESTADO_EX),O('fondoOjoR','Fondo de ojo',ESTADO_EX),O('tamizajeR','Tamizaje salud mental',ESTADO_EX)]];
+const EXAMEN = [F('anamnesis','Anamnesis','long'),F('farmacos','Fármacos','long'),F('examenFisico','Examen físico','long')];
+const RIESGO_PIE = ['Riesgo bajo','Riesgo moderado','Riesgo alto','Riesgo máximo','No corresponde'];
+const PAUTAS = [O('empPauta','EMP (15 a 64 años)',['Sin alteraciones','Con alteraciones','No corresponde']),O('empamPauta','EMPAM (65 años y más)',['Autovalente sin riesgo','Autovalente con riesgo','Riesgo de dependencia','No corresponde']),F('calidadVida','Calidad de vida (instrumento y resultado)'),O('evPie','Evaluación de pie DM',RIESGO_PIE),O('barthel','Barthel',['Independiente','Dependencia leve','Dependencia moderada','Dependencia severa','Dependencia total','No corresponde']),O('yesavage','Yesavage',['Normal','Depresión leve','Depresión establecida','No corresponde']),O('mmse','MMSE',['Normal','Alterado','No corresponde']),O('cat','CAT (EPOC)',['Impacto bajo','Impacto medio','Impacto alto','Impacto muy alto','No corresponde']),F('calidadAsma','Encuesta de calidad de vida de asma'),O('phq9','PHQ-9',['Mínima o sin depresión','Leve','Moderada','Moderadamente grave','Grave','No corresponde']),O('columbia','Columbia',['Sin riesgo','Riesgo bajo','Riesgo medio','Riesgo alto','No corresponde']),F('scoreResp','Score de control respiratorio (asma y EPOC)'),F('nivelControl','Nivel de control','sel',['Controlado','Mal controlado','No controlado'])];
+const INDIC = F('indicaciones','Indicaciones de tratamiento','checks',['Alimentación saludable','Hábitos saludables','Solicitud de exámenes','Actividad física','Refuerzo farmacológico','Medidas de autocuidado','Refuerzo hidratación','Derivación a QF por polifarmacia','Derivación cartola familiar','Derivación a exámenes preventivos','Derivación a inmunización','Derivación a convenio: Más Adultos Mayores Autovalentes (>60 años)','Derivación a convenio: Elige Vida Sana (2 a 64 años)','Derivación a convenio: Espacio Amigable (10 a 19 años)','Derivación a talleres educativos (respiratorio, salud mental, cardiovascular, mujer, odontológico, rehabilitación comunitaria)','Derivación al intersector (junta de vecinos, club de adulto mayor, iglesia, club deportivo, etc.)','Derivación a profesional no médico según condición crónica','Derivación a consejería individual o familiar','Receta integral','Derivación a programa de salud dental','Solicitud de visita domiciliaria integral']);
+
+const INGRESO = [
+ { t: 'Anamnesis y examen físico', g: [
+   ['Antecedentes familiares', [F('acompanante','Nombre del acompañante'),F('viveCon','Con quién vive'),F('dxFam','Diagnósticos de familiares de primer grado','long'),F('frFamL','Factores de riesgo familiares','checks',['Tabaco','Alcohol (OH)','Drogas','Sedentarismo','Malnutrición por exceso','Malnutrición por déficit','Violencia intrafamiliar','Ninguno']),F('frFam','Otros factores de riesgo familiares'),O('redes','Redes de apoyo',SN)]],
+   ['Antecedentes personales', [O('escolaridad','Escolaridad',['Sin escolaridad','Básica incompleta','Básica completa','Media incompleta','Media completa','Superior']), ...PERSONALES]],
+   ['Crisis y cartola familiar', [CRISIS, CRISISNN, F('cartolaCod','Cartola familiar: establecimiento','sel',CARTOLAS),O('cartolaEst','Estado de la cartola',['Realizada','Pendiente','No corresponde']),F('cartolaDet','Detalle de la cartola familiar','long'),O('riesgoBPS','Clasificación de riesgo biopsicosocial',['Bajo','Medio','Alto']),F('fechaAct','Fecha de actualización','date')]],
+   ['Anamnesis, fármacos y examen físico', EXAMEN]]},
+ { t: 'Estudios complementarios', g: [PREVENTIVOS, ['', [F('preventivos','Observaciones de exámenes preventivos','long'),F('laboratorio','Exámenes de laboratorio e imagen','long')]]]},
+ { t: 'Hipótesis diagnóstica', g: [['Pautas de evaluación', PAUTAS]]},
+ { t: 'Plan de tratamiento', g: [['Plan de cuidado (Anexo 6)', [F('problemas','Problemas identificados','long'),F('priorizacion','Priorización de problemas','long'),F('planDet','Plan de cuidado de los problemas priorizados','long')]]]},
+ { t: 'Indicaciones', g: [['', [INDIC, F('indicOtras','Otras indicaciones','long'), F('proxControl','Fecha de próximo control ECICEP','date')]]]}
+];
+
+const TARJETON = [F('peso','Peso (kg)','num'),F('talla','Talla (cm)','num'),F('imc','IMC','num'),F('cc','CC (cm)','num'),F('pulso','Pulso','num'),F('pas','P. arterial sistólica','num'),F('pad','P. arterial diastólica','num'),F('rcvReg','Riesgo cardiovascular','sel',['Bajo','Moderado','Alto']),F('hearts','Estrategia HEARTS (paso)'),F('hgt','HGT'),F('glicemia','Glicemia'),F('hba1c','HbA1c'),F('ct','Colesterol total'),F('tgl','Triglicéridos'),F('hdl','HDL'),F('ldl','LDL'),F('crea','Creatinina'),F('vfg','VFG'),F('rac','RAC'),F('tsh','TSH / T4L'),F('ekg','EKG','opc',['Normal','Alterado','Pendiente']),F('hipogli','Hipoglicemia R.','opc',['No','Sí']),F('pieDM','Pie DM','opc',['Riesgo bajo','Riesgo moderado','Riesgo alto','Riesgo máximo','No corresponde']),F('tabaco','Tabaco','opc',['No fuma','Fumador','Ex fumador']),F('eventos','ACV - IAM - ERC','opc',['No','Sí']),F('espiro','Espirometría','opc',['Vigente','Atrasado','Pendiente','No corresponde']),F('scoreResp','Score asma/EPOC y nivel (C-MC-NC)')];
+
+const CONTROL = [
+ { t: 'Anamnesis y examen físico', g: [
+   ['Antecedentes familiares', [F('acompanante','Nombre del acompañante'),F('antFam','Antecedentes familiares','long'),F('dinamica','Dinámica y composición familiar (si hay cambios, derivar a asistente social)','long'),F('frfp','Factores de riesgo y protectores','long'),F('viveSolo','Vive solo/a','sel',SINO),F('cartolaCod','Cartola familiar: establecimiento','sel',CARTOLAS),O('riesgoBPS','Clasificación de riesgo biopsicosocial',['Bajo','Medio','Alto']),F('fechaAct','Fecha de actualización','date')]],
+   ['Antecedentes personales', PERSONALES.filter(f => f.k !== 'rcvReg')],
+   ['Crisis', [CRISIS, CRISISNN]],
+   ['Anamnesis, fármacos y examen físico', [EXAMEN[0], F('farmacos','Fármacos (revisar vigencia de última receta)','long'), EXAMEN[2]]]]},
+ { t: 'Tarjetón de control', g: [['Mediciones y exámenes', TARJETON]]},
+ { t: 'Estudios complementarios', g: [PREVENTIVOS, ['', [F('preventivos','Observaciones de exámenes preventivos','long'),F('laboratorio','Vigencia de exámenes y exámenes alterados','long')]]]},
+ { t: 'Hipótesis diagnóstica', g: [['Pautas de evaluación', PAUTAS.filter(f => f.k !== 'scoreResp')]]},
+ { t: 'Plan de tratamiento', g: [['', [F('avances','Avances de problemas del control o ingreso anterior','long'),F('problemas','Nuevos problemas identificados (solo si existen)','long'),F('priorizacion','Priorización de problemas','long'),F('planDet','Plan de cuidado de los problemas priorizados','long')]]]},
+ { t: 'Indicaciones', g: [['', [INDIC, F('indicOtras','Otras indicaciones','long'), F('proxControl','Fecha de próximo control ECICEP','date')]]]}
+];
+
+const RECETA = ['Receta', [F('freceta', 'Fecha de la receta', 'date'), F('vigencia', 'Vigencia de la receta (define el vencimiento del control)', 'sel', ['3 meses', '6 meses', '1 año'])]];
+INGRESO[0].g.unshift(RECETA); CONTROL[0].g.unshift(RECETA);
+
+const sinTildes = s => [...String(s).normalize('NFC')].map(c => c.normalize('NFD')[0].toLowerCase()).join('');
+/* ----- Exámenes de laboratorio ----- */
+// [nombre, campo del tarjetón, formas de escribirlo]
+const EXAMENES = [
+  ['HbA1c', 'hba1c', 'hemoglobina glicosilada a1c|hemoglobina glicosilada|hemoglobina glicada|hb glicosilada|hba1c|hb a1c|a1c'], ['Glicemia', 'glicemia', 'glicemia en ayunas|glicemia basal|glicemia|glucosa en ayunas|glucosa basal'],
+  ['Colesterol HDL', 'hdl', 'colesterol hdl|hdl colesterol|col hdl|hdl'], ['Colesterol LDL', 'ldl', 'colesterol ldl|ldl colesterol|col ldl|ldl'], ['VLDL', '', 'colesterol vldl|vldl'], ['Colesterol total', 'ct', 'colesterol total|col total|colesterol'],
+  ['Triglicéridos', 'tgl', 'trigliceridos|tgl|tg'], ['RAC', 'rac', 'relacion albumina creatinina|relacion albuminuria creatininuria|albumina creatinina|microalbuminuria|rac'], ['Creatininuria', '', 'creatininuria|creatinina en orina'], ['Creatinina', 'crea', 'creatinina serica|creatinina plasmatica|creatininemia|creatinina|crea'],
+  ['VFG', 'vfg', 'velocidad de filtracion glomerular|filtracion glomerular|vfg|vfge|tfg|egfr'], ['TSH', 'tsh', 'hormona tiroestimulante|tsh'], ['T4 libre', '', 't4 libre|t4l'], ['Hemoglobina', '', 'hemoglobina'], ['Hematocrito', '', 'hematocrito'], ['Leucocitos', '', 'leucocitos|recuento de blancos'], ['Plaquetas', '', 'recuento de plaquetas|plaquetas'],
+  ['Sodio', '', 'sodio'], ['Potasio', '', 'potasio'], ['Cloro', '', 'cloro'], ['BUN', '', 'nitrogeno ureico|bun'], ['Uremia', '', 'uremia|urea'], ['Ácido úrico', '', 'acido urico|uricemia'], ['GOT/AST', '', 'got/ast|got|ast'], ['GPT/ALT', '', 'gpt/alt|gpt|alt'], ['Fosfatasa alcalina', '', 'fosfatasas alcalinas|fosfatasa alcalina'], ['GGT', '', 'ggt|gamma glutamil transferasa'], ['Bilirrubina total', '', 'bilirrubina total|bilirrubina'],
+  ['Vitamina B12', '', 'vitamina b12'], ['Vitamina D', '', 'vitamina d|25 oh vitamina d'], ['PSA', '', 'antigeno prostatico|psa'], ['VHS', '', 'vhs'], ['PCR', '', 'proteina c reactiva|pcr'], ['INR', '', 'inr']
+];
+const FORMAS = EXAMENES.flatMap(([n, k, f]) => f.split('|').map(x => ({ x, n, k }))).sort((a, b) => b.x.length - a.x.length);
+const RE_EXAMEN = new RegExp('(?<![a-z0-9])(' + FORMAS.map(f => f.x.replace(/ /g, '[\\s\\-.:/()]*(?:de\\s+)?')).join('|') + ')(?![a-z0-9])', 'g');
+const RE_UNIDAD = /^\s*(%|mg\/dl|g\/dl|mg\/g|mg\/l|ml\/min(\/1[.,]73\s?m2)?|meq\/l|mmol\/l|u\/l|ui\/l|uui\/ml|µui\/ml|ng\/ml|ng\/dl|pg\/ml|mm\/h|x?10\^?3\/[uµ]l|\/mm3|mil\/mm3|mmhg)/;
+const formaDe = t => { const c = t.replace(/[\s\-.:()]+|\bde\b/g, ''); return FORMAS.find(f => f.x.replace(/[\s\-.:()]+|\bde\b/g, '') === c) || FORMAS.find(f => f.x.replace(/[\s/\-.:()]+|\bde\b/g, '') === c.replace(/\//g, '')); };
+
+function leerExamenes(texto) {
+  const lista = [], vistos = new Set();
+  String(texto || '').split(/\r?\n|;/).forEach(linea => {
+    // los índices (colesterol total/HDL, LDL/HDL) no son un resultado de HDL
+    const plano = sinTildes(linea).replace(/(colesterol total|col\.? total|colesterol|ldl)\s*\/\s*hdl/g, x => ' '.repeat(x.length)), hits = [...plano.matchAll(RE_EXAMEN)];
+    hits.forEach((m, i) => {
+      const f = formaDe(m[1]); if (!f || vistos.has(f.n)) return;
+      // el resultado es el primer número después del nombre y antes del examen siguiente
+      const desde = m.index + m[0].length, hasta = hits[i + 1]?.index ?? plano.length;
+      const trozo = plano.slice(desde, hasta).replace(/\([^)]*\)/g, x => ' '.repeat(x.length));
+      const v = trozo.match(/^[^0-9<>]{0,40}?([<>]=?\s?)?(\d{1,6}([.,]\d{1,3})?)(?![\d\/\-])/);
+      if (!v) return;
+      const u = trozo.slice(v[0].length).match(RE_UNIDAD);
+      const unidad = u ? linea.slice(desde + v[0].length + u[0].indexOf(u[1]), desde + v[0].length + u[0].length) : '';
+      vistos.add(f.n);
+      lista.push({ nombre: f.n, campo: f.k, valor: (v[1] || '').replace(/\s/g, '') + v[2], unidad });
+    });
+  });
+  const fecha = String(texto || '').match(/fecha[^\n\d]{0,30}(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})/i);
+  const orden = EXAMENES.map(e => e[0]);
+  return { lista: lista.sort((a, b) => orden.indexOf(a.nombre) - orden.indexOf(b.nombre)), fecha: fecha ? parseDate(fecha[1]) || '' : '' };
+}
+const textoExamenes = (l, fecha) => (fecha ? `Exámenes del ${fdate(fecha)}\n` : '') + l.map(e => `• ${e.nombre}: ${e.valor}${e.unidad ? ' ' + e.unidad : ''}`).join('\n');
+
+/* ===== Cruce de datos ===== */
+const sortCtrls = p => (p.controles || []).slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+// Vista calculada de una persona: planilla + patologías + ingreso + controles
+function view(p) {
+  const d = p.d || {}, v = { ...d };
+  const cs = sortCtrls(p);
+  v.edad = isISO(d.fnac) ? edadDe(d.fnac, corte()) : (d.edad ?? '');
+  v.mesIngreso = isISO(d.fingreso) ? `${MESES[+d.fingreso.slice(5, 7) - 1]} ${d.fingreso.slice(0, 4)}` : (d.mesIngreso ?? '');
+  const otras = p.otras || [];
+  v.puntaje = puntaje(p.pats);
+  v.calc = (p.pats || []).length ? grupo(v.puntaje) : '';
+  v.estrat = d.estrat || v.calc;
+  v.patologias = [...(p.pats || []), ...otras].join('; ');
+  v.nControles = cs.length;
+  v.ultControl = cs.length ? cs[cs.length - 1].fecha : '';
+  // última fecha citada; deja de valer si ya hubo un control en esa fecha o después
+  const cita = [p.ingreso, ...cs].filter(r => r && r.proxControl).pop();
+  v.proxControl = cita && !(cita !== cs[cs.length - 1] && v.ultControl && v.ultControl >= cita.proxControl) ? cita.proxControl : '';
+  v.vence = isISO(d.freceta) && VIG[d.vigencia] ? sumaMeses(d.freceta, VIG[d.vigencia]) : '';
+  v.estadoRec = d.activo === 'No' ? 'Inactivo' : !v.vence ? 'Sin receta' : v.vence < corte() ? 'Vencido' : v.vence <= sumaDias(corte(), 30) ? 'Por vencer' : 'Al día';
+  return v;
+}
+// Lleva los datos de ingreso/control a las columnas de la planilla.
+// Se llama solo con el registro más reciente, para no pisar datos nuevos con antiguos.
+function aplicarRegistro(p, r) {
+  const d = p.d, set = (k, val) => { if (val !== undefined && val !== null && String(val).trim() !== '') d[k] = String(val).trim(); };
+  if (r.pas && r.pad) set('presion', `${r.pas}/${r.pad} (${fdate(r.fecha)})`);
+  const conFecha = (k, val) => { if (val) set(k, `${val} (${fdate(r.fecha)})`); };
+  conFecha('hba1c', r.hba1c); conFecha('glicemia', r.glicemia); conFecha('colesterol', r.ct);
+  conFecha('pieDM', r.pieDM || r.evPie); conFecha('espiro', r.espiro); conFecha('score', r.scoreResp || r.nivelControl);
+  set('hearts', r.hearts); set('rcv', r.rcvReg);
+  set('plan', r.planDet); set('freceta', r.freceta); set('vigencia', r.vigencia);
+  set('cartola', [r.cartolaCod, r.cartolaEst, r.cartolaDet].filter(Boolean).join(' — '));
+  // en el ingreso no hay tarjetón: los resultados se toman del campo de exámenes
+  leerExamenes(r.laboratorio).lista.forEach(e => { const k = { hba1c: 'hba1c', glicemia: 'glicemia', ct: 'colesterol' }[e.campo]; if (k && !r[e.campo]) set(k, `${e.valor} (${fdate(r.fecha)})`); });
+  set('pap', r.papR); set('mamo', r.mamoR); set('fondoOjo', r.fondoOjoR); set('tamizajeSM', r.tamizajeR);
+  set('empam', [['EMPAM', r.empamR, r.empamPauta], ['EMP', r.empR, r.empPauta]].map(([n, a, b]) => (a || b) && `${n}: ${[a, b].filter(Boolean).join(' — ')}`).filter(Boolean).join(' · '));
+}
+
+/* ===== Alertas de cruce ===== */
+function alertas(p, v = view(p)) {
+  const a = [], has = n => (p.pats || []).includes(n);
+  if (!v.rut) a.push('Sin RUT'); else if (!rutOK(v.rut)) a.push('RUT con dígito verificador inválido');
+  if (!v.sector) a.push('Sin sector');
+  if (!isISO(v.fnac)) a.push('Sin fecha de nacimiento');
+  if (!(p.pats || []).length) a.push('Sin patologías registradas');
+  if ((p.otras || []).length) a.push('Patologías no reconocidas: ' + p.otras.join(', '));
+  if (v.calc && p.d.estrat && p.d.estrat !== v.calc) a.push(`Estratificación registrada ${p.d.estrat} distinta de la calculada ${v.calc}`);
+  if (v.activo !== 'No') {
+    if (v.proxControl && v.proxControl < corte()) a.push('Control ECICEP atrasado');
+    if (v.estadoRec === 'Vencido') a.push('Control vencido según receta');
+    if (!v.plan) a.push('Sin plan de cuidado');
+    if (has('Diabetes Mellitus')) { if (!v.hba1c) a.push('Diabetes sin HbA1c'); if (!v.fondoOjo) a.push('Diabetes sin fondo de ojo'); if (!v.pieDM) a.push('Diabetes sin evaluación de pie'); }
+    if (has('Hipertensión arterial') && !v.presion) a.push('Hipertensión sin presión registrada');
+    if (has('Asma') || has('Enfermedad pulmonar obstructiva crónica (EPOC)')) { if (!v.espiro) a.push('Asma/EPOC sin espirometría'); if (!v.score) a.push('Asma/EPOC sin score'); }
+  }
+  return a;
+}
+
+/* ===== Lectura y escritura de .xlsx / .csv sin librerías ===== */
+async function unzip(buf) {
+  const u = new Uint8Array(buf), dv = new DataView(buf);
+  let e = u.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('El archivo no es un .xlsx válido (si es .xls antiguo o tiene clave, guárdalo como .xlsx).');
+  const n = dv.getUint16(e + 10, true); let o = dv.getUint32(e + 16, true); const files = {}; let total = 0;
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(o + 10, true), csize = dv.getUint32(o + 20, true), usize = dv.getUint32(o + 24, true), nl = dv.getUint16(o + 28, true), el = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lo = dv.getUint32(o + 42, true);
+    const name = new TextDecoder().decode(u.subarray(o + 46, o + 46 + nl));
+    if (/\.(xml|rels)$/.test(name)) {
+      total += usize; if (total > 150e6) throw new Error('La planilla es demasiado grande.');
+      const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+      let data = u.subarray(start, start + csize);
+      if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      files[name] = new TextDecoder().decode(data);
+    }
+    o += 46 + nl + el + cl;
+  }
+  return files;
+}
+const xml = s => new DOMParser().parseFromString(s, 'application/xml');
+const tags = (node, name) => [...node.getElementsByTagNameNS('*', name)];
+
+async function readXlsx(buf) {
+  const f = await unzip(buf);
+  if (!f['xl/workbook.xml']) throw new Error('El archivo no es una planilla Excel.');
+  const shared = f['xl/sharedStrings.xml'] ? tags(xml(f['xl/sharedStrings.xml']), 'si').map(si => tags(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const dateStyles = new Set();
+  if (f['xl/styles.xml']) {
+    const st = xml(f['xl/styles.xml']), custom = {};
+    tags(st, 'numFmt').forEach(n => custom[n.getAttribute('numFmtId')] = n.getAttribute('formatCode'));
+    const xfs = tags(st, 'cellXfs')[0];
+    if (xfs) tags(xfs, 'xf').forEach((x, i) => {
+      const id = +x.getAttribute('numFmtId'), code = (custom[id] || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
+      if ((id >= 14 && id <= 17) || id === 22 || /[dy]/i.test(code)) dateStyles.add(i);
+    });
+  }
+  const rels = {};
+  tags(xml(f['xl/_rels/workbook.xml.rels']), 'Relationship').forEach(r => rels[r.getAttribute('Id')] = r.getAttribute('Target'));
+  const wb = xml(f['xl/workbook.xml']);
+  const date1904 = tags(wb, 'workbookPr').some(x => ['1', 'true'].includes(x.getAttribute('date1904')));
+  return tags(wb, 'sheet').map(s => {
+    const rid = s.getAttribute('r:id') || s.getAttributeNS('http:/'+'/schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let path = rels[rid] || ''; path = path.startsWith('/') ? path.slice(1) : 'xl/' + path;
+    const rows = [];
+    if (f[path]) tags(xml(f[path]), 'row').forEach((row, ri) => {
+      const r = +(row.getAttribute('r') || ri + 1) - 1, out = [];
+      tags(row, 'c').forEach((c, ci) => {
+        const ref = c.getAttribute('r');
+        let col = ci;
+        if (ref) col = [...ref.match(/^[A-Z]+/)[0]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+        const t = c.getAttribute('t'), vn = tags(c, 'v')[0];
+        let val = vn ? vn.textContent : '';
+        if (t === 's') val = shared[+val] ?? '';
+        else if (t === 'inlineStr') val = tags(c, 't').map(x => x.textContent).join('');
+        else if (t === 'b') val = val === '1' ? 'Sí' : 'No';
+        else if (t === 'e') val = '';
+        else if (val !== '' && t !== 'str' && dateStyles.has(+c.getAttribute('s')) && +val > 366) val = serialToISO(+val + (date1904 ? 1462 : 0));
+        out[col] = String(val).trim();
+      });
+      rows[r] = out;
+    });
+    // celdas combinadas hacia abajo: todas las filas llevan el mismo valor
+    if (f[path]) tags(xml(f[path]), 'mergeCell').forEach(m => {
+      const x = (m.getAttribute('ref') || '').match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);
+      if (!x || x[1] !== x[3]) return;
+      const col = [...x[1]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1, val = rows[x[2] - 1]?.[col];
+      if (val) for (let r = +x[2]; r < +x[4]; r++) (rows[r] ||= [])[col] = val;
+    });
+    return { name: s.getAttribute('name'), rows: Array.from(rows, r => Array.from(r || [], c => c ?? '')) };
+  });
+}
+
+function readCsv(buf) {
+  let text = new TextDecoder('utf-8').decode(buf);
+  if (text.includes(String.fromCharCode(0xfffd))) text = new TextDecoder('windows-1252').decode(buf);
+  text = text.replace(/^﻿/, '');
+  const first = text.split('\n')[0], sep = [';', '\t', ','].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"' && !cur) q = true;
+    else if (c === sep) { row.push(cur.trim()); cur = ''; }
+    else if (c === '\n') { row.push(cur.trim()); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur || row.length) { row.push(cur.trim()); rows.push(row); }
+  return [{ name: 'CSV', rows }];
+}
+
+const CRC = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc32 = u => { let c = 0xffffffff; for (const b of u) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const hdr = a => { const b = []; a.forEach(([v, n]) => { for (let i = 0; i < n; i++) b.push((v >>> (8 * i)) & 255); }); return new Uint8Array(b); };
+  for (const [name, content] of Object.entries(files)) {
+    const nm = enc.encode(name), data = enc.encode(content), crc = crc32(data);
+    const common = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [0x21, 2], [crc, 4], [data.length, 4], [data.length, 4], [nm.length, 2], [0, 2]];
+    const local = hdr([[0x04034b50, 4], ...common]);
+    parts.push(local, nm, data);
+    central.push(hdr([[0x02014b50, 4], [20, 2], ...common, [0, 2], [0, 2], [0, 2], [0, 4], [off, 4]]), nm);
+    off += local.length + nm.length + data.length;
+  }
+  const csize = central.reduce((s, c) => s + c.length, 0), n = Object.keys(files).length;
+  return new Blob([...parts, ...central, hdr([[0x06054b50, 4], [0, 2], [0, 2], [n, 2], [n, 2], [csize, 4], [off, 4], [0, 2]])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const colName = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+const xesc = s => esc(String(s ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''));
+// sheets: [{name, rows:[[...]]}] ; la primera fila es encabezado
+function writeXlsx(sheets) {
+  const ns = 'http:/'+'/schemas.openxmlformats.org/', files = {};
+  files['[Content_Types].xml'] = `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;
+  files['_rels/.rels'] = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  files['xl/workbook.xml'] = `<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`;
+  files['xl/_rels/workbook.xml.rels'] = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${ns}package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rIdS" Type="${ns}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  files['xl/styles.xml'] = `<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="${ns}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD7EBE8"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="14" applyNumberFormat="1"/></cellXfs></styleSheet>`;
+  sheets.forEach((s, i) => {
+    const rows = s.rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => {
+      const ref = colName(ci) + (ri + 1);
+      if (v === '' || v === null || v === undefined) return '';
+      if (ri && typeof v === 'number') return `<c r="${ref}"><v>${v}</v></c>`;
+      if (ri && isISO(v)) return `<c r="${ref}" s="2"><v>${Date.parse(v) / 86400000 + 25569}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"${ri ? '' : ' s="1"'}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+    }).join('')}</row>`).join('');
+    const w = (s.rows[0] || []).length;
+    files[`xl/worksheets/sheet${i + 1}.xml`] = `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="${ns}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${w ? `<cols><col min="1" max="${w}" width="20" customWidth="1"/></cols>` : ''}<sheetData>${rows}</sheetData>${w ? `<autoFilter ref="A1:${colName(w - 1)}${s.rows.length}"/>` : ''}</worksheet>`;
+  });
+  return zip(files);
+}
+
+/* ===== Reconocimiento de patologías escritas libremente ===== */
+const DIC = new Map();            // frase normalizada -> patología, '' (se ignora) o null (no se cuenta, se informa)
+const dic = (pat, frases) => frases.split('|').forEach(f => DIC.set(norm(f), pat));
+const P_ = inicio => PAT.find(x => x.n.startsWith(inicio)).n;
+dic(P_('Hipertensión'), 'hta|ht|hipertension|hipertenso|hipertensa|hipertension arterial|hipertension esencial|presion alta');
+['dm', 'diabetes', 'diabetes mellitus', 'diabetico', 'diabetica'].forEach(b => ['', '1', '2', 'i', 'ii', 'tipo 1', 'tipo 2', 'tipo i', 'tipo ii'].forEach(t => dic(P_('Diabetes'), `${b} ${t}`)));
+dic(P_('Diabetes'), 'dm1|dm2|dmii|dmid|dmnid');
+dic(P_('Dislipidemias'), 'dlp|dislipidemia|dislipemia|hipercolesterolemia|colesterol alto|hipertrigliceridemia');
+['erc', 'irc', 'enfermedad renal cronica', 'insuficiencia renal cronica', 'insuficiencia renal'].forEach(b => {
+  dic('Enfermedad renal crónica', b);
+  ['', 'etapa ', 'estadio ', 'grado ', 'en etapa ', 'g', 'etapa g'].forEach(e => {
+    ['1', '2', '3', '3a', '3b', 'i', 'ii', 'iii', 'iiia', 'iiib'].forEach(n => dic('Enfermedad renal crónica', `${b} ${e}${n}`));
+    ['4', '5', 'iv', 'v'].forEach(n => dic('Enfermedad renal crónica avanzada', `${b} ${e}${n}`));
+  });
+  ['avanzada', 'terminal', 'en dialisis'].forEach(t => dic('Enfermedad renal crónica avanzada', `${b} ${t}`));
+});
+dic(P_('Enfermedad pulmonar'), 'epoc|limitacion cronica al flujo aereo|lcfa|enfermedad pulmonar obstructiva cronica');
+dic('Asma', 'asma|asmatico|asmatica|asma bronquial');
+dic(P_('Enfermedad cerebrovascular'), 'acv|ave|accidente cerebrovascular|accidente vascular|infarto cerebral|secuela acv|secuela ave');
+dic(P_('Isquemia'), 'tia|ait|isquemia transitoria');
+dic(P_('Enfermedades cardiovasculares'), 'iam|infarto|infarto al miocardio|cardiopatia coronaria|cardiopatia isquemica|enfermedad coronaria|angina|ecv');
+dic(P_('Insuficiencia cardíaca'), 'icc|insuficiencia cardiaca|falla cardiaca');
+dic(P_('Fibrilación'), 'fa|acxfa|fibrilacion auricular|flutter');
+dic(P_('Arritmia'), 'arritmia|taquicardia|tpsv|taquicardia paroxistica');
+dic(P_('Artrosis'), 'artrosis|gonartrosis|coxartrosis|artrosis de cadera|artrosis de rodilla|artrosis rodilla|artrosis cadera|artrosis de manos|artrosis de columna|osteoartrosis');
+dic(P_('Artritis'), 'artritis reumatoide|artritis reumatoidea');
+dic(P_('Trastornos tiroideos'), 'hipotiroidismo|hipertiroidismo|hipot4|hipo t4|tiroides|tiroidea|patologia tiroidea');
+dic('Tabaquismo', 'tabaco|tabaquismo|tbq|fumador|fumadora|tabaquismo activo');
+dic(P_('Consumo perjudicial o dependiente de alcohol'), 'oh|alcoholismo|consumo de alcohol|consumo oh|dependencia oh|dependencia alcohol|consumo perjudicial de alcohol');
+dic(P_('Consumo perjudicial o dependiente de droga'), 'consumo de drogas|policonsumo|drogadiccion|consumo de sustancias');
+dic('Obesidad', 'obesidad|obeso|obesa|ob|obesidad morbida|obesidad severa');
+dic(P_('Anemia'), 'anemia|anemia cronica');
+dic(P_('Trastornos alimentarios'), 'trastorno alimentario|anorexia|bulimia|tca');
+dic(P_('Catarata'), 'catarata|cataratas|retinopatia|retinopatia diabetica');
+dic('Ceguera', 'ceguera|ciego|ciega');
+dic('Glaucoma', 'glaucoma');
+dic('Demencia', 'demencia|alzheimer|deterioro cognitivo severo');
+dic(P_('Depresión leve'), 'depresion leve|depresion moderada|depresion leve o moderada|trastorno depresivo leve|trastorno depresivo moderado');
+dic(P_('Depresión grave'), 'depresion grave|depresion severa|depresion refractaria|depresion psicotica');
+dic('Esquizofrenia', 'esquizofrenia|eqz');
+dic(P_('Enfermedad hepática'), 'dhc|cirrosis|higado graso|dano hepatico cronico|esteatosis hepatica');
+dic(P_('Enteritis'), 'colitis ulcerosa|crohn|enfermedad de crohn');
+dic('Epilepsia', 'epilepsia|epileptico|epileptica');
+dic(P_('Esclerosis'), 'esclerosis multiple');
+dic(P_('Función limitada'), 'discapacidad|dependencia|postrado|postrada|dependencia severa|dependiente severo|funcion limitada');
+dic('Hiperuricemia', 'hiperuricemia|gota|acido urico alto');
+dic(P_('Hipertrofia'), 'hpb|hbp|hiperplasia prostatica|hipertrofia prostatica');
+dic(P_('Infección por VIH'), 'vih|sida|vih sida');
+dic('Lupus', 'lupus|les');
+dic(P_('Malignidad'), 'cancer|ca|neoplasia|tumor maligno');
+dic(P_('Maltrato'), 'maltrato|vif|violencia intrafamiliar|abuso sexual|ideacion suicida|intento suicida');
+dic(P_('Dolor neuropático'), 'fibromialgia|dolor neuropatico');
+dic('Parkinsonismo', 'parkinson|enfermedad de parkinson|parkinsonismo');
+dic(P_('Presbiacusia'), 'hipoacusia|presbiacusia|sordera');
+dic(P_('Trastorno de la coagulación'), 'coagulopatia|trombofilia|trastorno de coagulacion|hemofilia');
+dic('Retraso Mental', 'retraso mental|discapacidad intelectual');
+dic('Trastorno Ansioso', 'ansiedad|trastorno ansioso|trastorno de ansiedad|crisis de panico');
+dic('Trastorno de la personalidad', 'trastorno de personalidad|trastorno de la personalidad');
+dic('Trastornos del sueño', 'insomnio|trastorno del sueno|apnea del sueno|sahos');
+dic('Tuberculosis', 'tuberculosis|tbc');
+dic(P_('Úlcera'), 'ulcera cronica|ulcera venosa|pie diabetico ulcerado');
+PAT.forEach(x => DIC.set(norm(x.n), x.n));
+dic('', 'ir|nir|insulino requirente|no insulino requirente|insulinorequirente|no insulinorequirente|compensado|compensada|descompensado|descompensada|en tratamiento|en tto|sin tratamiento|sin tto|controlado|controlada|no controlado|no controlada|no compensado|no compensada');
+dic(null, 'prediabetes|pre diabetes|resistencia a la insulina|resistencia insulina|rin|intolerancia a la glucosa|intolerancia glucosa|ig|prehipertension|pre hipertension|hipertension pulmonar|hipertension ocular|hipertension endocraneana|diabetes insipida|diabetes gestacional|ex fumador|ex fumadora|exfumador|ex tabaquismo|ex consumo oh|infarto antiguo descartado');
+const RELLENO = new Set('y e o de del la el los las en con por tipo cronica cronico tto tratamiento dg dx diagnostico antecedente antecedentes mas arterial mellitus usuario paciente leve'.split(' '));
+const NEGACION = new Set('sin no niega descartada descartado descarta sospecha obs observacion estudio madre padre hermano hermana familiar familiares abuelo abuela'.split(' '));
+const MAXF = Math.max(...[...DIC.keys()].map(k => k.split(' ').length));
+
+// equivalencias que la persona enseña al importar (término -> patología o '' para ignorar)
+let EQUIV = {};
+try { EQUIV = JSON.parse(localStorage.getItem('ecicep-equiv')) || {}; } catch { /* sin preferencias */ }
+function ensenar(term, pat) { if (pat === null) delete EQUIV[norm(term)]; else EQUIV[norm(term)] = pat; try { localStorage.setItem('ecicep-equiv', JSON.stringify(EQUIV)); } catch { /* solo esta sesión */ } }
+
+function parsePats(text) {
+  const found = [], other = [];
+  const informar = t => { const k = norm(t); if (!k) return; if (k in EQUIV) { if (EQUIV[k]) found.push(EQUIV[k]); } else other.push(t.trim()); };
+  // primero se retiran los nombres del listado que traen comas
+  let resto = String(text ?? '').normalize('NFC');
+  PAT.filter(x => x.n.includes(',')).forEach(x => {
+    const plano = [...resto].map(c => c.normalize('NFD')[0].toLowerCase()).join('');
+    const m = plano.match(new RegExp(norm(x.n).split(' ').join('[^a-z0-9]+')));
+    if (m && plano.length === resto.length) { found.push(x.n); resto = resto.slice(0, m.index) + ';' + resto.slice(m.index + m[0].length); }
+  });
+  resto.split(/[;,+\n|•*]|\s[-–]\s|\.\s/).forEach(seg => {
+    if (!norm(seg)) return;
+    if (norm(seg) in EQUIV || norm(seg) === 'ir') return informar(seg);
+    const words = seg.match(/[\p{L}\p{N}]+/gu) || [], keys = words.map(norm);
+    const hits = [], sueltas = []; let run = [];
+    const cerrar = () => { if (run.length) sueltas.push(run); run = []; };
+    for (let i = 0; i < words.length;) {
+      let n = Math.min(MAXF, words.length - i), frase;
+      for (; n > 0; n--) { frase = keys.slice(i, i + n).join(' '); if (DIC.has(frase)) break; }
+      if (n) { cerrar(); const pat = DIC.get(frase); if (pat === null) sueltas.push(words.slice(i, i + n)); else if (pat) hits.push(pat); i += n; }
+      else { run.push(words[i]); i++; }
+    }
+    cerrar();
+    // negado, en estudio, antecedente familiar o con signo de pregunta: no se cuenta
+    const completo = PAT.some(x => norm(x.n) === norm(seg));
+    if (!completo && (seg.includes('?') || sueltas.some(r => r.some(w => NEGACION.has(norm(w)))))) return informar(seg);
+    found.push(...hits);
+    sueltas.forEach(r => { if (r.some(w => !RELLENO.has(norm(w)) && !/^\d+$/.test(w))) informar(r.join(' ')); });
+  });
+  const unicas = [...new Set(found)];
+  // la ERC avanzada reemplaza a la ERC
+  return { found: unicas.filter(n => !(n === 'Enfermedad renal crónica' && unicas.includes('Enfermedad renal crónica avanzada'))), other: [...new Set(other)] };
+}
+
+/* ===== Reconocimiento de columnas ===== */
+const VIRTUALES = [['apPat', 'Apellido paterno (se une al nombre)'], ['apMat', 'Apellido materno (se une al nombre)'], ['apellidos', 'Apellidos (se unen al nombre)'], ['dv', 'Dígito verificador (se une al RUT)']];
+const MULTI = ['patologias', 'telefono'];
+const REGLAS = [
+  ['dv', /^(dv|digito verificador)$/], ['apPat', /apellido paterno|^paterno$|primer apellido/], ['apMat', /apellido materno|^materno$|segundo apellido/], ['apellidos', /^apellidos?$/],
+  ['nombre', /^(nombres?( completo| y apellidos?| paciente| usuario| del paciente| del usuario)?|paciente|usuario|apellidos? y nombres?|nombre social)$/],
+  ['rut', /^(rut|run|r u t|r u n)\b/], ['ficha', /\bficha\b/], ['fnac', /nacimiento|^f nac|fecha nac|^fnac/], ['edad', /^edad\b/], ['sexo', /^(sexo|genero)\b/], ['sector', /^sector/], ['telefono', /telefono|^fono|celular|^contacto/],
+  ['rcv', /riesgo cardio|^rcv|^r cv/], ['estrat', /estratific|categoriza|^categoria|riesgo ecicep|^g1 g2|^nivel de riesgo|^riesgo$/],
+  ['mesIngreso', /mes( de)? ingreso/], ['profIngreso', /^profesional/], ['fingreso', /fecha( de)? ingreso|^f ingreso|^ingreso( ecicep)?$|^fecha ecicep/],
+  ['patologias', /patolog|diagnostic|^dg\b|^dx\b|morbilidad|condiciones? cronic|^enfermedades/],
+  ['freceta', /fecha.*receta|receta.*fecha|ultima receta|^f receta/], ['vigencia', /vigencia|duracion.*receta|^receta$/],
+  ['altaHosp', /alta hosp/], ['kine', /^kine/], ['enfermera', /^enfermer/], ['medico', /^medic[oa]( a)?$/], ['psico', /^psicolog/], ['nutri', /^nutricion/],
+  ['empam', /^empam?\b/], ['pap', /^pap\b/], ['mamo', /mamograf/], ['fondoOjo', /fondo( de)? ojo/], ['tamizajeSM', /tamizaje/], ['pieDM', /pie d(m|iab)/], ['hba1c', /hba1c|hemoglobina glic|hb glic/],
+  ['presion', /^(pa|presion( arterial)?)$/], ['glicemia', /^glicemia/], ['colesterol', /^colesterol/], ['padds', /padds|^cpu$/], ['gestionCaso', /gestion( de)? caso/], ['activo', /activo|estado usuario/],
+  ['cartola', /cartola/], ['hearts', /hearts/], ['espiro', /espirometr/], ['score', /^score/], ['plan', /plan( de)? (cuidado|tratamiento)/]
+];
+function guessCol(h) {
+  const n = norm(h); if (!n) return '';
+  return COLS.find(c => norm(c.l) === n)?.k || REGLAS.find(([, re]) => re.test(n))?.[0] || '';
+}
+const VACIOS = /^(-+|–|s\/?i|n\/?a|sin info(rmacion)?|sin dato|no aplica|\.)$/i;
+const muestra = (rows, j) => rows.map(r => String(r[j] ?? '').trim()).filter(x => x && !VACIOS.test(x)).slice(0, 150);
+const parte = (l, fn) => l.length ? l.filter(fn).length / l.length : 0;
+// por el contenido, cuando el encabezado no dice nada
+function porContenido(v, sinTitulo) {
+  if (v.length < 2) return '';
+  if (parte(v, x => rutOK(x) && /\d{6}/.test(x.replace(/\./g, ''))) >= .7) return 'rut';
+  if (parte(v, x => /^(f|m|femenino|masculino|mujer|hombre)$/i.test(x)) >= .9) return 'sexo';
+  if (parte(v, x => /^g\s?[0-3]$/i.test(x)) >= .8) return 'estrat';
+  if (parte(v, x => /mes|a[nñ]o|trimestral|semestral|anual/i.test(x) && leeVigencia(x)) >= .8) return 'vigencia';
+  if (parte(v, x => /^(\+?56)?[\s-]?9[\s-]?\d{4}[\s-]?\d{4}$/.test(x)) >= .8) return 'telefono';
+  if (parte(v, x => parsePats(x).found.length) >= .6) return 'patologias';
+  if (sinTitulo) {
+    if (parte(v, x => { const d = parseDate(x); return d && d < '2008'; }) >= .8) return 'fnac';
+    if (parte(v, x => /^[\p{L}'´.]+([ ,]+[\p{L}'´.]+)+$/u.test(x)) >= .8) return 'nombre';
+  }
+  return '';
+}
+function mapear(rows, hr) {
+  const datos = rows.slice(hr + 1), ancho = Math.max(0, ...rows.slice(0, 200).map(r => r.length));
+  const map = [], como = [], usados = new Set();
+  const poner = (j, k, c) => { if (!k || (usados.has(k) && !MULTI.includes(k))) return; map[j] = k; como[j] = c; usados.add(k); };
+  for (let j = 0; j < ancho; j++) { map[j] = ''; como[j] = ''; }
+  const titulo = j => hr < 0 ? '' : String(rows[hr][j] ?? '');
+  for (let j = 0; j < ancho; j++) {
+    let k = guessCol(titulo(j));
+    const v = muestra(datos, j);
+    // "Receta" puede traer la fecha o la duración
+    if (k === 'vigencia' && v.length && parte(v, x => !leeVigencia(x) && parseDate(x)) > .6) k = 'freceta';
+    else if (k === 'freceta' && v.length && parte(v, x => leeVigencia(x)) > .6) k = 'vigencia';
+    poner(j, k, 'titulo');
+  }
+  for (let j = 0; j < ancho; j++) {
+    if (map[j]) continue;
+    const v = muestra(datos, j), h = titulo(j), r = h ? parsePats(h) : { found: [], other: [] };
+    // columna con nombre de patología y marcas tipo X / Sí
+    if (r.found.length === 1 && !r.other.length && !guessCol(h) && v.length && parte(v, x => /^(x|si|sí|no|1|0|✓|✔)$/i.test(x)) >= .9) { poner(j, 'marca:' + r.found[0], 'titulo'); continue; }
+    if (!guessCol(h)) poner(j, porContenido(v, !h), 'contenido');
+  }
+  return { map, como };
+}
+function headerRow(rows) {
+  let best = 0, score = 0;
+  rows.slice(0, 15).forEach((r, i) => { const s = r.filter(h => guessCol(h)).length; if (s > score) { score = s; best = i; } });
+  // sin encabezados: la primera fila ya trae datos
+  if (score < 2 && (rows[0] || []).some(x => /\d{6}/.test(String(x).replace(/\./g, '')) && rutOK(x))) return -1;
+  return best;
+}
+
+/* ===== Cada columna solo recibe lo que le corresponde ===== */
+const NO_NOMBRE = new Set('fallecido fallecida fallecio qepd pendiente traslado trasladado trasladada alta control ingreso contesta contactar llamar rechaza rechazo citado citada sector total subtotal receta paciente usuario nombre nombres apellido apellidos rut si no x sin dato datos informacion domicilio cambio egreso egresado inasistente nsp visita hospitalizado hospitalizada postrado postrada vive'.split(' '));
+const TRATO = /^(sr|sra|srta|don|dona)$/;
+const FARMACOS = { ara2: /losartan|valsartan|telmisartan|candesartan|irbesartan/, ieca: /enalapril|captopril|lisinopril|ramipril/, estatina: /statina/, insulina: /insulina|nph|glargina|cristalina|lispro|aspartica|degludec/, aspirina: /aspirina|^aas|acido acetilsalicilico/ };
+const reRut = /\b\d{1,2}\.?\d{3}\.?\d{3}\s?-\s?[\dkK]\b|\b\d{7,8}-?[\dkK]\b/;
+const reFono = /(\+?56[\s-]?)?\b9[\s-]?\d{4}[\s-]?\d{4}\b/;
+const reFecha = /\b\d{1,2}[\/.\-]\d{1,2}[\/.\-](\d{4}|\d{2})\b|\b\d{4}-\d{2}-\d{2}\b/;
+const esPatologia = v => { const r = parsePats(v); return r.found.length > 0 && !r.other.length; };
+
+// ¿a qué columna pertenece un dato que está fuera de lugar?
+function perteneceA(v) {
+  const t = norm(v);
+  if (reRut.test(v) && rutOK(v.match(reRut)[0])) return ['rut', v.match(reRut)[0]];
+  if (/^(femenino|masculino|mujer|hombre)$/.test(t)) return ['sexo', /^(femenino|mujer)$/.test(t) ? 'F' : 'M'];
+  if (/^g ?[0-3]$/.test(t)) return ['estrat', 'G' + t.slice(-1)];
+  if (/^(\+?56[\s-]?)?9[\s-]?\d{4}[\s-]?\d{4}$/.test(v)) return ['telefono', v];
+  if (/mes|ano|trimestral|semestral|anual/.test(t) && leeVigencia(v)) return ['vigencia', leeVigencia(v)];
+  if (/^sector /.test(t)) return ['sector', ordenarNombre(v.replace(/^sector\s*:?\s*/i, ''))];
+  if (/^(azul|verde|rojo|amarillo|naranjo|morado)$/.test(t) || P.some(p => p.d.sector && norm(p.d.sector) === t && /\p{L}/u.test(v))) return ['sector', ordenarNombre(v)];
+  if (/^(riesgo )?(bajo|moderado|alto)$/.test(t)) return ['rcv', revisar('rcv', v)];
+  if (/^2\d{8}$/.test(v.replace(/[\s-]/g, '')) && !v.includes('-')) return ['telefono', v];
+  if (esPatologia(v)) return ['patologias', v];
+  return null;
+}
+
+// "SECTOR 3", "Sector n°3", "3°" y "3.0" son el mismo sector
+const limpiarSector = v => String(v).trim().replace(/^sector(es)?\s*(n\s*[°º.]\s*)?[:#\-]?\s*/i, '').replace(/^(\d{1,2})(\.0+|\s*[°º])$/, '$1').trim();
+// "abril 2026", "abr-26", "04/2026" -> "Abril 2026"
+function leerMes(v) {
+  const t = norm(v).replace(/ de(l)? /g, ' ');
+  let m = t.match(/^([a-z]+) ?(\d{2}|\d{4})?$/);
+  if (m && MES_NUM[m[1]]) return MESES[MES_NUM[m[1]] - 1] + (m[2] ? ' ' + anio4(m[2]) : '');
+  m = t.match(/^(\d{1,2}) (\d{4})$/);
+  return m && +m[1] >= 1 && +m[1] <= 12 ? `${MESES[m[1] - 1]} ${m[2]}` : '';
+}
+
+// separa de un nombre lo que no es nombre
+function limpiarNombre(v, esApellido) {
+  const fuera = [];
+  let t = String(v).replace(/\(([^)]*)\)|\[([^\]]*)\]/g, (_, a, b) => { fuera.push(a ?? b); return ' '; });
+  [reRut, reFono, reFecha].forEach(re => { const m = t.match(re); if (m) { fuera.push(m[0]); t = t.replace(m[0], ' '); } });
+  const [antes, ...notas] = t.split(/\s[-–\/]\s|[;|:*]/);
+  fuera.push(...notas); t = antes.trim();
+  // un apellido puede coincidir con una enfermedad (p. ej. Gota): no se trata como tal
+  if (t && !esApellido && esPatologia(t)) return { nombre: '', fuera: [...fuera, t] };
+  const quedan = [];
+  t.split(/\s+/).filter(Boolean).forEach(w => {
+    const k = norm(w);
+    if (!k) { if (w === ',' && quedan.length) quedan[quedan.length - 1] += ','; return; }
+    if (TRATO.test(k)) return;
+    // palabras que nunca son nombre, números y siglas de patologías
+    if (NO_NOMBRE.has(k) || /\d/.test(w) || /^(hta|dm|dm1|dm2|dlp|epoc|erc|acv|iam|icc|tbq)$/.test(k) || !/\p{L}/u.test(w)) fuera.push(w);
+    else quedan.push(w);
+  });
+  t = quedan.join(' ').replace(/,$/, '');
+  if (!/\p{L}{2}/u.test(t)) { if (t) fuera.push(t); t = ''; }
+  return { nombre: t, fuera: fuera.map(x => x.trim()).filter(Boolean) };
+}
+
+// devuelve el dato corregido, o null si no corresponde a esa columna
+function revisar(k, v) {
+  const t = norm(v), c = COL[k];
+  switch (k) {
+    case 'rut': { const u = v.replace(/[–—]/g, '-').replace(/,/g, '.'), junto = u.replace(/\s/g, ''); if (/^\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]\.?$/.test(junto)) return junto.replace(/\.$/, ''); const m = u.replace(/\s*-\s*/g, '-').match(reRut); return m ? m[0] : /^\d{6}-?[\dkK]$/.test(v) ? v : null; }
+    case 'ficha': return /\d/.test(v) && v.length <= 15 && !reFecha.test(v) && !reRut.test(v) ? v : null;
+    case 'edad': { const m = t.match(/^(\d{1,3})( anos?)?$/); return m && +m[1] <= 120 ? m[1] : null; }
+    case 'sexo': return ({ f: 'F', femenino: 'F', fem: 'F', mujer: 'F', m: 'M', masculino: 'M', masc: 'M', hombre: 'M', otro: 'Otro' })[t] || null;
+    case 'sector': { const s = limpiarSector(v); return s && s.length <= 60 && !(/-\s?[\dkK]$/.test(s) && reRut.test(s)) && !reFecha.test(s) && !reFono.test(s) && !esPatologia(s) && !/^(si|no|x|femenino|masculino)$/.test(norm(s)) ? ordenarNombre(s) : null; }
+    case 'telefono': { const l = v.split(/\s\/\s|[;,]|\so\s/).map(x => x.replace(/[^\d+\s-]/g, '').trim()).filter(x => { const n = x.replace(/\D/g, '').length; return n >= 7 && n <= 12; }); return l.length && !reFecha.test(v) && !(/-\s?[\dkK]$|\./.test(v) && reRut.test(v)) ? l.join(' / ') : null; }
+    case 'estrat': { const m = t.match(/^(?:g|grupo|riesgo|riesgo g|grupo g)? ?([0-3])$/); return m ? 'G' + m[1] : null; }
+    case 'rcv': { const m = t.match(/\b(bajo|moderado|medio|alto)\b/); return m ? { bajo: 'Bajo', moderado: 'Moderado', medio: 'Moderado', alto: 'Alto' }[m[1]] : null; }
+    case 'vigencia': { const m = t.match(/\b(3|6|12) ?m(eses)?\b|\b1 ano\b|trimestral|semestral|anual/); return leeVigencia(v) || (m && !reFecha.test(v) ? leeVigencia(m[0]) : null) || null; }
+    case 'mesIngreso': { const d = parseDate(v); return d ? `${MESES[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : leerMes(v) || v; }
+    case 'profIngreso': return /\p{L}{2}/u.test(v) && !reRut.test(v) && !reFono.test(v) && !esPatologia(v) ? v : null;
+  }
+  if (c.t === 'date') {
+    const d = parseDate(v) || parseDate((v.match(reFecha) || [''])[0]);
+    if (!d) return null;
+    const min = k === 'fnac' ? '1900' : '1990', max = k === 'fnac' ? hoy() : sumaDias(hoy(), 730);
+    return d >= min && d <= max ? d : null;
+  }
+  if (c.o === SINO) {
+    const x = YN(v);
+    if (SINO.includes(x)) return x;
+    if (k === 'activo') return /fallec|egres|traslad/.test(t) ? 'No' : /vigente/.test(t) ? 'Sí' : null;
+    return FARMACOS[k] && FARMACOS[k].test(t) && !/suspend|sin |^no /.test(t) ? 'Sí' : null;
+  }
+  return v;
+}
+
+/* ===== Lectura de cada fila ===== */
+function ordenarNombre(s) {
+  let t = String(s || '').replace(/\s+/g, ' ').trim();
+  const c = t.split(',');
+  if (c.length === 2 && c[1].trim()) t = `${c[1].trim()} ${c[0].trim()}`;
+  if (t && (t === t.toUpperCase() || t === t.toLowerCase())) t = t.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y)(?= )/g, m => m.toLowerCase());
+  return t;
+}
+function leerFila(row, map) {
+  const rec = {}, extra = {}, marcas = [], notas = [], sueltos = [];
+  const titulo = k => COL[k]?.l || VIRTUALES.find(x => x[0] === k)?.[1].split(' (')[0] || k;
+  map.forEach((k, j) => {
+    const v = String(row[j] ?? '').trim(); if (!k || !v || VACIOS.test(v)) return;
+    if (k.startsWith('marca:')) { if (/^(x|si|sí|1|✓|✔)$/i.test(v)) marcas.push(k.slice(6)); else if (!/^(no|0)$/i.test(v)) notas.push({ col: 'Tiene: ' + k.slice(6), v, r: 'no es una marca (X o Sí)' }); }
+    else if (k === 'dv') extra.dv = v;
+    else if (['nombre', 'apPat', 'apMat', 'apellidos'].includes(k)) {
+      const { nombre, fuera } = limpiarNombre(v, k !== 'nombre');
+      if (k === 'nombre') rec.nombre = nombre; else extra[k] = nombre;
+      fuera.forEach(x => sueltos.push({ col: titulo(k), v: x }));
+    }
+    else if (MULTI.includes(k) && rec[k]) rec[k] += (k === 'telefono' ? ' / ' : '; ') + v;
+    else rec[k] = v;
+  });
+  if (extra.dv && rec.rut && !rec.rut.includes('-')) rec.rut += '-' + extra.dv;
+  const nombre = [rec.nombre, extra.apPat, extra.apMat, extra.apellidos].filter(Boolean).join(' ');
+  if (nombre) rec.nombre = ordenarNombre(nombre); else delete rec.nombre;
+
+  // revisa cada columna; lo que no corresponde se aparta
+  Object.keys(rec).forEach(k => {
+    if (k === 'nombre' || k === 'patologias') return;
+    const v = rec[k], ok = revisar(k, v);
+    // "10/09/2026 (6 meses)": la duración va a su propia columna
+    if (k === 'freceta' && !rec.vigencia) { const m = norm(v).match(/\b(3|6|12) meses\b|\b1 ano\b|trimestral|semestral|anual/); if (m) rec.vigencia = leeVigencia(m[0]); }
+    if (ok === null && k === 'fingreso' && leerMes(v)) { rec.mesIngreso = leerMes(v); delete rec[k]; notas.push({ col: titulo(k), v, r: 'no trae el día: se anotó solo el Mes de ingreso' }); return; }
+    if (ok === null) { sueltos.push({ col: titulo(k), v }); delete rec[k]; return; }
+    if (ok !== v) {
+      // los cambios de puro formato no se informan
+      if (norm(ok) !== norm(v) && !['date', 'sel'].includes(COL[k].t) && !['sector', 'edad', 'rut', 'telefono', 'mesIngreso'].includes(k)) notas.push({ col: titulo(k), v, r: `se dejó como "${ok}"` });
+      else if (COL[k].o === SINO && !/^(si|no|s|n|x|0|1|activo|inactivo)$/.test(norm(v))) notas.push({ col: titulo(k), v, r: `se dejó como "${ok}"` });
+      rec[k] = ok;
+    }
+  });
+  // dentro de patologías puede venir un RUT, un teléfono u otro dato
+  if (rec.patologias) rec.patologias = rec.patologias.split(/([;,+\n|])/).map(x => {
+    const t = x.trim(), d = t.length > 1 && perteneceA(t);
+    if (d && d[0] !== 'patologias') { sueltos.push({ col: titulo('patologias'), v: t }); return ''; }
+    return x;
+  }).join('').replace(/([;,+|])(\s*[;,+|])+/g, '$1').replace(/^[;,+\s|]+|[;,+\s|]+$/g, '');
+  if (!rec.patologias) delete rec.patologias;
+
+  // lo apartado va a su columna si está vacía; si no, no se pone
+  sueltos.forEach(({ col, v }) => {
+    const d = perteneceA(v);
+    let r = 'no se puso';
+    if (d && d[0] === 'patologias') { rec.patologias = [rec.patologias, d[1]].filter(Boolean).join('; '); r = 'pasó a Patologías'; }
+    else if (d && !rec[d[0]]) { rec[d[0]] = d[1]; r = `pasó a ${titulo(d[0])}`; }
+    else if (d && norm(rec[d[0]]) === norm(d[1])) r = `ya está en ${titulo(d[0])}`;
+    else if (/fallec|qepd/.test(norm(v)) && !rec.activo) { rec.activo = 'No'; r = 'se marcó Usuario activo: No'; }
+    notas.push({ col, v, r });
+  });
+  if (marcas.length) rec.patologias = [rec.patologias, ...marcas].filter(Boolean).join('; ');
+  return { rec, notas };
+}
+const YN = v => ({ si: 'Sí', s: 'Sí', x: 'Sí', '1': 'Sí', activo: 'Sí', no: 'No', n: 'No', '0': 'No', inactivo: 'No' }[norm(v)] || v);
+// una hoja lista para importar, con el sector que indiquen sus títulos
+function bloqueDe(s, hr, map) {
+  const nombreHoja = (s.name.match(/sector\s*[:n°º.\-]*\s*(.+)$/i) || [])[1];
+  const tituloSector = r => { const l = (r || []).map(x => String(x ?? '').trim()).filter(Boolean); const m = l.length && l.every(x => x === l[0]) && l[0].match(/^sector(es)?\b\s*(n\s*[°º.]\s*)?[:#\-]?\s*(.{1,30})$/i); return m ? limpiarSector(l[0]) : ''; };
+  let sector = nombreHoja ? limpiarSector(nombreHoja) : '';
+  s.rows.slice(0, Math.max(0, hr)).forEach(r => { sector = tituloSector(r) || sector; });
+  const filas = [];
+  s.rows.slice(hr + 1).forEach((row, i) => {
+    const t = tituloSector(row);
+    if (t) { sector = t; return; }
+    filas.push({ row, n: i + hr + 2, sector: sector ? ordenarNombre(sector) : '' });
+  });
+  return { hoja: s.name, map, filas };
+}
+const mismoNombre = (a, b) => { if (!a || !b) return true; const x = norm(a).split(' '), y = norm(b).split(' '); return x.filter(w => y.includes(w)).length >= Math.min(2, x.length, y.length); };
+function planImport(bloques, modo, guardarOtros) {
+  const byRut = new Map(), byFicha = new Map(), changed = new Map(), nuevos = new Set(), same = new Set(), avisos = [];
+  const sinRec = new Map(), conPats = new Map(), vista = [], notas = [], unidas = [], sectores = new Map(), vistos = new Map();
+  let leidas = 0;
+  const index = p => { if (cleanRut(p.d.rut)) byRut.set(cleanRut(p.d.rut), p); if (p.d.ficha) byFicha.set(norm(p.d.ficha), p); };
+  P.forEach(index);
+  let omitidas = 0;
+  bloques.forEach(({ hoja, map, filas }) => filas.forEach(({ row, n: fila, sector }) => {
+    const n = bloques.length > 1 ? `${hoja} ${fila}` : fila, { rec, notas: delaFila } = leerFila(row, map);
+    delaFila.forEach(x => notas.push({ fila: n, ...x }));
+    if (!Object.keys(rec).length) { if (delaFila.length) omitidas++; return; }
+    if (!rec.sector && sector && (rec.rut || rec.nombre || rec.ficha)) rec.sector = sector;
+    const rk = cleanRut(rec.rut), fk = norm(rec.ficha);
+    if (!rk && !fk && !rec.nombre) { omitidas++; avisos.push(`Fila ${n}: sin RUT, ficha ni nombre; se omite.`); return; }
+    let old = (rk && byRut.get(rk)) || (fk && byFicha.get(fk)) || null;
+    // el N° de ficha puede compartirse en una familia: con otro RUT u otro nombre es otra persona
+    if (old && !(rk && cleanRut(old.d.rut) === rk) && ((rk && cleanRut(old.d.rut)) || !mismoNombre(old.d.nombre, rec.nombre))) { avisos.push(`Fila ${n}: la ficha ${rec.ficha} la comparte con otra persona; se importa por separado.`); old = null; }
+    if (!old && !rk && rec.nombre) old = P.concat([...changed.values()]).find(p => norm(p.d.nombre) === norm(rec.nombre) && (!rec.fnac || p.d.fnac === rec.fnac) && (!fk || !p.d.ficha || norm(p.d.ficha) === fk) && (!rec.sector || !p.d.sector || norm(p.d.sector) === norm(rec.sector))) || null;
+    if (rec.rut && !rutOK(rec.rut)) avisos.push(`Fila ${n}: RUT ${rec.rut} con dígito verificador inválido (se importa igual).`);
+    const p = old ? structuredClone(changed.get(old.id) || old) : newPatient();
+    leidas++;
+    if (vistos.has(p.id)) unidas.push({ fila: n, con: vistos.get(p.id), quien: rec.nombre || fmtRut(rec.rut) || rec.ficha, por: rk && cleanRut(p.d.rut) === rk ? 'mismo RUT' : fk && norm(p.d.ficha) === fk ? 'misma ficha y nombre' : 'mismo nombre' });
+    else vistos.set(p.id, n);
+    const before = JSON.stringify([p.d, p.pats, p.otras]);
+    for (const [k, raw] of Object.entries(rec)) {
+      let v = raw;
+      if (k === 'patologias') {
+        const r = parsePats(v);
+        r.other.forEach(t => { const x = sinRec.get(norm(t)) || { t, filas: [] }; x.filas.push(n); sinRec.set(norm(t), x); });
+        // si la persona aparece en varias filas, se suman sus patologías
+        if (conPats.has(p.id)) { if (conPats.get(p.id)) { p.pats = [...new Set([...p.pats, ...r.found])]; if (guardarOtros) p.otras = [...new Set([...p.otras, ...r.other])]; } }
+        else {
+          const usar = modo === 'actualizar' || !(p.pats.length || p.otras.length);
+          conPats.set(p.id, usar);
+          if (usar) { if (r.found.length) { p.pats = r.found; p.otras = []; } if (guardarOtros) p.otras = r.other; }
+        }
+        continue;
+      }
+      if (k === 'rut') v = fmtRut(v);
+      if (modo === 'completar' && p.d[k] && !(k === 'activo' && !old)) continue;
+      p.d[k] = v;
+    }
+    // valores que la app calcula sola no se guardan como dato aparte
+    if (isISO(p.d.fnac)) delete p.d.edad;
+    if (isISO(p.d.fingreso)) delete p.d.mesIngreso;
+    if (p.pats.length && p.d.estrat === grupo(puntaje(p.pats))) delete p.d.estrat;
+    { const k = rec.sector || ''; const x = sectores.get(k) || { filas: 0, ids: new Set() }; x.filas++; x.ids.add(p.id); sectores.set(k, x); }
+    if (vista.length < 8) vista.push({ p, texto: rec.patologias || '' });
+    if (old && JSON.stringify([p.d, p.pats, p.otras]) === before) { if (!changed.has(p.id)) same.add(p.id); return; }
+    if (!old) nuevos.add(p.id);
+    same.delete(p.id); changed.set(p.id, p); index(p);
+  }));
+  return { leidas, personas: vistos.size, unidas, sectores: [...sectores].map(([s, x]) => ({ s, filas: x.filas, personas: x.ids.size })).sort((a, b) => a.s.localeCompare(b.s, 'es', { numeric: true })), cambios: [...changed.values()], nuevos: nuevos.size, actualizados: changed.size - nuevos.size, iguales: same.size, omitidas, avisos, notas, vista, sinRec: [...sinRec.values()].sort((a, b) => b.filas.length - a.filas.length) };
+}
+
+/* ===== Importar planillas ===== */
+function vImportar(m) {
+  m.innerHTML = `<h1>Subir planillas</h1><div class="card"><p>Sube tu <b>planilla ECICEP</b> u otra planilla con datos de usuarios, o el <b>listado de inscritos de Fonendo</b>. La app reconoce las columnas por su título o por su contenido, y las patologías aunque estén abreviadas (HTA, DM2, DLP…). Las personas se cruzan por <b>RUT</b> (si falta, por N° de ficha). Las celdas vacías nunca borran datos y antes de guardar verás el resultado.</p>
+  <label class="drop" id="drop">Arrastra la planilla aquí o haz clic para elegirla<input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" hidden></label>
+  <p><button id="tpl">Descargar plantilla vacía</button></p></div><div id="imp"></div>`;
+  const load = async file => {
+    if (!file) return;
+    try {
+      const buf = await file.arrayBuffer();
+      const sheets = (/\.csv$/i.test(file.name) ? readCsv(buf) : /\.xls$/i.test(file.name) ? readXls(buf) : await readXlsx(buf)).filter(s => s.rows.some(r => r.some(Boolean)));
+      if (!sheets.length) throw new Error('La planilla no tiene datos.');
+      const fon = sheets.map(leerFonendo).find(Boolean);
+      if (fon) cruzarFonendo(fon); else prepararImport(sheets);
+    } catch (e) { $('#imp').innerHTML = `<p class="error">No se pudo leer: ${esc(e.message)}</p>`; }
+  };
+  $('#file').onchange = e => load(e.target.files[0]);
+  const dr = $('#drop');
+  dr.ondragover = e => { e.preventDefault(); dr.classList.add('over'); };
+  dr.ondragleave = () => dr.classList.remove('over');
+  dr.ondrop = e => { e.preventDefault(); dr.classList.remove('over'); load(e.dataTransfer.files[0]); };
+  $('#tpl').onclick = () => download(writeXlsx([{ name: 'Planilla ECICEP', rows: [COLS.map(c => c.l)] }]), 'Plantilla_ECICEP.xlsx');
+}
+function prepararImport(sheets) {
+  const box = $('#imp');
+  const puntos = s => { const h = headerRow(s.rows); return mapear(s.rows, h).map.filter(Boolean).length; };
+  const n = sheets.map(puntos);
+  const util = s => { const h = headerRow(s.rows), m = mapear(s.rows, h).map; return (m.includes('rut') || m.includes('nombre')) && m.filter(Boolean).length >= 2 && s.rows.length > h + 1; };
+  // las hojas de registros, resúmenes o copias de la propia app no son listados de usuarios
+  const exportada = sheets.some(s => /^(planilla ecicep|planilla|usuarios)$/.test(norm(s.name)));
+  const auxiliar = s => /^(resumen|vencidos|buscar|controles|patologias|tarjeton|bitacora|base)$/.test(norm(s.name)) || (exportada && norm(s.name) === 'ingresos');
+  const utiles = sheets.map((s, i) => util(s) && !auxiliar(s) ? i : -1).filter(i => i >= 0);
+  // si hay varias hojas con usuarios, se leen todas
+  let si = utiles.length > 1 ? -1 : utiles.length ? utiles[0] : n.indexOf(Math.max(...n)), hr, map, como, modo = 'actualizar', guardarOtros = false;
+  const reset = () => { if (si < 0) return; hr = headerRow(sheets[si].rows); ({ map, como } = mapear(sheets[si].rows, hr)); };
+  const letra = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+  const draw = () => {
+    const todas = si < 0, rows = todas ? [] : sheets[si].rows;
+    if (todas) { map = []; como = []; }
+    const bloques = todas ? utiles.map(i => { const h = headerRow(sheets[i].rows); return bloqueDe(sheets[i], h, mapear(sheets[i].rows, h).map); }) : [bloqueDe(sheets[si], hr, map)];
+    const plan = planImport(bloques, modo, guardarOtros);
+    const opciones = i => `<option value="">(no importar)</option>${COLS.map(c => `<option value="${c.k}"${map[i] === c.k ? ' selected' : ''}>${esc(c.l)}</option>`).join('')}<optgroup label="Para unir datos">${VIRTUALES.map(([k, l]) => `<option value="${k}"${map[i] === k ? ' selected' : ''}>${l}</option>`).join('')}</optgroup><optgroup label="Marca de patología (X o Sí)">${PAT.map(x => `<option value="marca:${esc(x.n)}"${map[i] === 'marca:' + x.n ? ' selected' : ''}>Tiene: ${esc(x.n)}</option>`).join('')}</optgroup>`;
+    const conDatos = map.map((_, i) => i).filter(i => map[i] || muestra(rows.slice(hr + 1), i).length);
+    const sinUsar = map.map((_, i) => i).filter(i => !conDatos.includes(i));
+    const campoMapa = i => { const ej = muestra(rows.slice(hr + 1), i)[0] || ''; return `<label class="field"><span>${esc((hr >= 0 && rows[hr][i]) || 'Columna ' + letra(i))}${como[i] === 'contenido' ? ' <b class="late">· reconocida por su contenido, revísala</b>' : ''}</span><select class="map" data-i="${i}">${opciones(i)}</select>${ej ? `<small class="muted">Ej.: ${esc(ej.slice(0, 40))}</small>` : ''}</label>`; };
+    box.innerHTML = `<div class="card"><div class="row"><label>Hoja<select id="sh">${utiles.length > 1 ? `<option value="-1"${todas ? ' selected' : ''}>Todas las hojas con usuarios (${utiles.length})</option>` : ''}${sheets.map((s, i) => `<option value="${i}"${i === si ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+      <label${todas ? ' hidden' : ''}>Fila de títulos (0 = no tiene)<input type="number" id="hr" min="0" max="${rows.length}" value="${todas ? '' : hr + 1}"></label>
+      <label>Si la persona ya existe<select id="modo"><option value="actualizar">Actualizar con lo de la planilla</option><option value="completar">Solo completar campos vacíos</option></select></label></div>
+    ${todas ? `<h3>1. Hojas que se van a leer</h3><ul>${bloques.map(b => `<li><b>${esc(b.hoja)}</b>: ${b.map.filter(Boolean).map(k => esc(COL[k]?.l || VIRTUALES.find(x => x[0] === k)?.[1].split(' (')[0] || k.slice(6))).join(', ')}</li>`).join('')}</ul><p class="muted">Para cambiar dónde va una columna, elige esa hoja arriba e impórtala por separado.</p>` : '<h3>1. Dónde va cada columna</h3>'}<div class="fields">${conDatos.map(campoMapa).join('')}</div>
+    ${sinUsar.length ? `<details><summary>${sinUsar.length} columnas vacías o sin reconocer</summary><div class="fields">${sinUsar.map(campoMapa).join('')}</div></details>` : ''}
+    <h3>Comprueba que estén todos</h3><p><b>${plan.leidas}</b> filas con datos = <b>${plan.personas}</b> personas distintas${plan.unidas.length ? ` (${plan.unidas.length} filas repetidas se unieron)` : ''}.</p>
+    <div class="scroll"><table id="sectab"><tr><th>Sector</th><th class="num">Filas en la planilla</th><th class="num">Personas</th></tr>${plan.sectores.map(x => `<tr><td>${esc(x.s || 'Sin sector')}</td><td class="num">${x.filas}</td><td class="num">${x.personas}</td></tr>`).join('')}</table></div>
+    ${plan.unidas.length ? `<details><summary>Ver las ${plan.unidas.length} filas unidas</summary><ul>${plan.unidas.slice(0, 500).map(u => `<li>Fila ${esc(u.fila)} con fila ${esc(u.con)}: ${esc(u.quien)} (${u.por})</li>`).join('')}</ul></details>` : ''}
+    ${plan.sinRec.length ? `<h3>2. Textos de patologías que no se reconocieron (${plan.sinRec.length})</h3><p class="muted">Indica a qué corresponde cada uno y se aplicará a todas las filas. Lo que dejes sin asignar <b>no se pone</b> en la columna de patologías.</p>
+      <p><label class="row"><input type="checkbox" id="otros"${guardarOtros ? ' checked' : ''}> Guardar igualmente esos textos en la ficha, como "no reconocidos"</label></p>
+      <div class="scroll tall"><table><tr><th>Texto en la planilla</th><th class="num">Filas</th><th>Corresponde a</th></tr>${plan.sinRec.slice(0, 100).map(x => `<tr><td>${esc(x.t)}</td><td class="num">${x.filas.length}</td><td><select class="eq" data-t="${esc(x.t)}"><option value="?">Dejar sin asignar</option><option value="">No es una patología (ignorar)</option>${PAT.map(q => `<option value="${esc(q.n)}">${esc(q.n)}</option>`).join('')}</select></td></tr>`).join('')}</table></div>` : ''}
+    ${plan.notas.length ? `<h3>Datos que no correspondían a su columna (${plan.notas.length})</h3><div class="scroll tall"><table id="notas"><tr><th class="num">Fila</th><th>Columna</th><th>Decía</th><th>Qué se hizo</th></tr>${plan.notas.slice(0, 300).map(x => `<tr><td class="num">${esc(x.fila)}</td><td>${esc(x.col)}</td><td>${esc(x.v)}</td><td>${esc(x.r)}</td></tr>`).join('')}</table></div>` : ''}
+    <h3>Así quedarán (primeras ${plan.vista.length} filas)</h3>
+    <div class="scroll"><table id="prevtab"><tr><th>Nombre</th><th>RUT</th><th>Sector</th><th>Riesgo</th><th>Texto original de patologías</th><th>Patologías reconocidas</th></tr>${plan.vista.map(({ p, texto }) => { const v = view(p); return `<tr><td>${esc(v.nombre)}</td><td>${esc(fmtRut(v.rut))}</td><td>${esc(v.sector)}</td><td>${badge(v.estrat)}</td><td>${esc(texto)}</td><td class="cp">${patTags(p.pats, p.otras)}</td></tr>`; }).join('')}</table></div>
+    <h3>Resumen antes de guardar</h3><p><b>${plan.nuevos}</b> personas nuevas · <b>${plan.actualizados}</b> actualizadas · <b>${plan.iguales}</b> sin cambios · <b>${plan.omitidas}</b> filas omitidas</p>
+    ${plan.avisos.length ? `<details><summary>${plan.avisos.length} avisos</summary><ul>${plan.avisos.slice(0, 300).map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : ''}
+    <div class="row end"><button class="primary" id="go"${plan.cambios.length ? '' : ' disabled'}>Importar ${plan.cambios.length} personas</button></div></div>`;
+    $('#modo').value = modo;
+    if ($('#otros')) $('#otros').onchange = e => { guardarOtros = e.target.checked; draw(); };
+    $('#sh').onchange = e => { si = +e.target.value; reset(); draw(); };
+    if (!todas) $('#hr').onchange = e => { hr = Math.max(-1, Math.min(rows.length - 1, +e.target.value - 1)); ({ map, como } = mapear(rows, hr)); draw(); };
+    $('#modo').onchange = e => { modo = e.target.value; draw(); };
+    $$('.map', box).forEach(s => s.onchange = () => { const i = +s.dataset.i; if (s.value && !MULTI.includes(s.value)) map.forEach((k, j) => { if (k === s.value) map[j] = ''; }); map[i] = s.value; como[i] = ''; draw(); });
+    $$('.eq', box).forEach(s => s.onchange = () => { if (s.value !== '?') { ensenar(s.dataset.t, s.value); draw(); } });
+    $('#go').onclick = async () => { $('#go').disabled = true; try { await savePatients(plan.cambios); } catch { return draw(); } toast(`Importación lista: ${plan.nuevos} nuevas, ${plan.actualizados} actualizadas`); go('#pacientes'); };
+  };
+  reset(); draw();
+}
+
+
+/* ===== Asistentes del ingreso y control ===== */
+
+/* ----- Fármacos ----- */
+const FARMACOS_APS = 'losartan|valsartan|telmisartan|candesartan|irbesartan|enalapril|captopril|lisinopril|amlodipino|nifedipino|diltiazem|verapamilo|hidroclorotiazida|clortalidona|furosemida|espironolactona|atenolol|carvedilol|propranolol|bisoprolol|nebivolol|metformina|glibenclamida|gliclazida|empagliflozina|dapagliflozina|sitagliptina|vildagliptina|linagliptina|pioglitazona|insulina nph|insulina glargina|insulina cristalina|insulina lispro|insulina|atorvastatina|rosuvastatina|lovastatina|simvastatina|fenofibrato|gemfibrozilo|ezetimiba|aspirina|acido acetilsalicilico|aas|clopidogrel|acenocumarol|warfarina|rivaroxaban|apixaban|dabigatran|digoxina|amiodarona|nitroglicerina|isosorbide|levotiroxina|metimazol|propiltiouracilo|omeprazol|esomeprazol|famotidina|ranitidina|domperidona|lactulosa|paracetamol|ibuprofeno|naproxeno|diclofenaco|ketoprofeno|ketorolaco|celecoxib|meloxicam|metamizol|tramadol|ciclobenzaprina|pregabalina|gabapentina|amitriptilina|nortriptilina|imipramina|sertralina|fluoxetina|paroxetina|escitalopram|citalopram|venlafaxina|duloxetina|mirtazapina|trazodona|bupropion|vareniclina|clonazepam|alprazolam|lorazepam|diazepam|zopiclona|zolpidem|quetiapina|risperidona|olanzapina|haloperidol|aripiprazol|litio|memantina|donepezilo|levodopa|carbidopa|benserazida|pramipexol|acido valproico|carbamazepina|fenitoina|fenobarbital|levetiracetam|lamotrigina|salbutamol|budesonida|fluticasona|beclometasona|salmeterol|formoterol|vilanterol|ipratropio|tiotropio|umeclidinio|montelukast|loratadina|desloratadina|cetirizina|clorfenamina|prednisona|metotrexato|leflunomida|hidroxicloroquina|sulfasalazina|alopurinol|febuxostat|colchicina|tamsulosina|finasteride|oxibutinina|alendronato|sulfato ferroso|acido folico|vitamina b12|cianocobalamina|vitamina d|colecalciferol|calcio|latanoprost|timolol|dorzolamida|rifampicina|isoniazida'.split('|');
+const RE_FARMACO = new RegExp('(?<![a-z])(' + FARMACOS_APS.slice().sort((a, b) => b.length - a.length).join('|') + ')(?![a-z])', 'g');
+const RE_DOSIS = /\d+([.,]\d+)?(\s?\/\s?\d+([.,]\d+)?)?\s?(mg|mcg|µg|ug|gr?|ml|ui|u|meq|%)(\/(ml|dosis|puff))?(?![a-z])/;
+
+function leerFarmacos(texto) {
+  const lista = [], otras = [];
+  String(texto || '').split(/\r?\n|;|•/).forEach(bruta => {
+    const linea = bruta.replace(/^\s*(\d{1,2}[.)]\s+|[-*·–]\s*)/, '').replace(/\s+/g, ' ').trim();
+    if (!linea) return;
+    const plano = sinTildes(linea);
+    // posiciones donde empieza cada fármaco; "salmeterol/fluticasona" es uno solo
+    const ini = [];
+    let fin = -1;
+    for (const m of plano.matchAll(RE_FARMACO)) {
+      if (!(fin >= 0 && /^\s*(\/|\+|con|y?\s*\/)\s*$/.test(plano.slice(fin, m.index)))) ini.push(m.index);
+      fin = m.index + m[0].length;
+    }
+    if (!ini.length) { if (RE_DOSIS.test(plano)) ini.push(0); else { otras.push(linea); return; } }
+    ini.forEach((i, k) => {
+      // lo que va antes del primer fármaco (p. ej. "suspendido") se conserva con él
+      const desde = k ? i : 0, trozo = linea.slice(desde, ini[k + 1] ?? linea.length).replace(/^[\s,.\-+:]+|[\s,\-+:]+$/g, '');
+      const t = sinTildes(trozo), d = t.match(RE_DOSIS);
+      const nombres = [...t.matchAll(RE_FARMACO)];
+      let corte = nombres.length ? nombres[nombres.length - 1].index + nombres[nombres.length - 1][0].length : (d ? d.index : t.length);
+      const inicio = nombres.length ? nombres[0].index : 0;
+      let nombre = trozo.slice(inicio, corte).trim();
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+      nombre = nombre.replace(/\b(aas|nph)\b/gi, x => x.toUpperCase()).replace(/vitamina d\b/i, x => x.slice(0, -1) + 'D');
+      let dosis = d ? trozo.slice(d.index, d.index + d[0].length) : '';
+      let resto = trozo.slice(corte);
+      if (dosis) resto = resto.replace(dosis, ' ');
+      dosis = dosis.toLowerCase().replace(/\b(ui|u)$/, x => x.toUpperCase()).replace(/(\d)(ui|u)$/i, (x, n, u) => n + u.toUpperCase());
+      resto = resto.replace(/\b(clorhidrato|pot[aá]sico|s[oó]dico|maleato|besilato)\b/gi, ' ');
+      resto = [trozo.slice(0, inicio), resto].join(' ').replace(/\s+/g, ' ').replace(/^[\s,.:\-]+|[\s,.:\-]+$/g, '');
+      lista.push({ nombre, dosis, indicacion: resto, conocido: nombres.length > 0 });
+    });
+  });
+  return { lista, otras };
+}
+const textoFarmacos = l => l.map((f, i) => `${i + 1}. ${[f.nombre, f.dosis].filter(Boolean).join(' ')}${f.indicacion ? ' — ' + f.indicacion : ''}`).join('\n');
+
+/* ----- Lectura de PDF (en el propio navegador: el archivo no se envía a ningún lado) ----- */
+const PDFJS = 'https:/' + '/cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+let pdfjs = null;
+async function textoDePdf(file) {
+  if (!pdfjs) {
+    try {
+      globalThis.pdfjsWorker = await import(PDFJS + 'pdf.worker.min.mjs');
+      pdfjs = await import(PDFJS + 'pdf.min.mjs');
+    } catch { throw new Error('Esta versión no puede abrir PDF (o no hay internet). Abre el PDF, selecciona todo, copia y pega el texto.'); }
+  }
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+  let salida = '';
+  for (let n = 1; n <= Math.min(doc.numPages, 30); n++) {
+    const items = (await (await doc.getPage(n)).getTextContent()).items.filter(i => i.str && i.str.trim());
+    const filas = [];
+    items.forEach(i => { const y = i.transform[5]; let f = filas.find(f => Math.abs(f.y - y) < 3); if (!f) filas.push(f = { y, l: [] }); f.l.push(i); });
+    salida += filas.sort((a, b) => b.y - a.y).map(f => f.l.sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' ')).join('\n') + '\n';
+  }
+  if (!salida.trim()) throw new Error('El PDF no tiene texto (parece escaneado o una foto). Escribe o pega los datos.');
+  return salida;
+}
+
+/* ----- Diagnósticos y familiares ----- */
+const FAMILIARES = ['Madre', 'Padre', 'Hermano/a', 'Hijo/a', 'Abuelo/a', 'Tío/a', 'Pareja', 'Otro familiar'];
+// "cáncer de mama" no es la mamá
+const RE_FAMILIAR = /(?<![a-z]|de |en )(madre|mama|padre|papa|herman[oa]s?|hij[oa]s?|abuel[oa]s?( maternos?| paternos?)?|ti[oa]s?( maternos?| paternos?)?|conyuge|pareja|espos[oa])(?![a-z])/g;
+const DX_EXTRA = ['Cáncer de mama', 'Cáncer gástrico', 'Cáncer de colon', 'Cáncer de próstata', 'Cáncer cervicouterino', 'Cáncer de vesícula', 'Muerte súbita'];
+function dxDe(texto) {
+  const r = parsePats(texto), extra = DX_EXTRA.filter(d => sinTildes(texto).includes(sinTildes(d)));
+  const dx = [...r.found.filter(n => !(extra.some(e => e.startsWith('Cáncer')) && n.startsWith('Malignidad'))), ...extra];
+  return { dx, otros: r.other.filter(o => !extra.some(e => sinTildes(e).includes(sinTildes(o)) || sinTildes(o).includes(sinTildes(e)))) };
+}
+function leerFamiliares(texto) {
+  const lineas = [];
+  String(texto || '').split(/\r?\n|;|\.\s/).forEach(seg => {
+    const plano = sinTildes(seg), m = [...plano.matchAll(RE_FAMILIAR)];
+    const partes = m.length ? m.map((x, i) => ({ quien: seg.slice(x.index, x.index + x[0].length), t: seg.slice(x.index + x[0].length, m[i + 1]?.index ?? seg.length) })) : [{ quien: '', t: seg }];
+    // "madre y padre con HTA": ambos comparten el diagnóstico
+    partes.forEach((p, i) => { if (/^\s*(y|e|,)?\s*$/i.test(p.t) && partes[i + 1]) { partes[i + 1].quien = p.quien + ' y ' + partes[i + 1].quien; p.quien = ''; p.t = ''; } });
+    partes.forEach(p => {
+      const fallecido = /fallecid[oa]/i.test(p.t);
+      const t = p.t.replace(/[,(]?\s*fallecid[oa]\)?(\s+(por|de|a causa de))?/i, ' ').replace(/\s+/g, ' ').replace(/^[\s:,\-]+|[\s,\-y]+$/g, '').replace(/^(con|tiene|padece de|padece|antecedentes? de)\s+/i, '');
+      if (!t) return;
+      const { dx, otros } = dxDe(t), todo = [...dx, ...otros];
+      const q = p.quien ? p.quien.charAt(0).toUpperCase() + p.quien.slice(1).toLowerCase() : 'Familiar';
+      if (todo.length) lineas.push(`${q}${fallecido ? ' (fallecido/a)' : ''}: ${todo.join(', ')}`);
+    });
+  });
+  return lineas;
+}
+
+/* ----- Pautas ----- */
+const SI_NO = [['No', 0], ['Sí', 1]];
+const FREC = [['Nunca', 0], ['Varios días', 1], ['Más de la mitad de los días', 2], ['Casi todos los días', 3]];
+const por = (v, cortes) => cortes.find(([max]) => v <= max)[1];
+const pts = x => +(String(x || '').match(/\((\d+)\)$/)?.[1] || 0);
+// preguntas con alternativas; "calc" entrega la categoría, el texto y avisos
+const PAUTA = {
+  phq9: { t: 'PHQ-9 · síntomas depresivos', nota: 'Con qué frecuencia en las últimas 2 semanas. Los enunciados están resumidos: léelos desde el instrumento oficial.',
+    q: ['Poco interés o placer en las actividades', 'Ánimo bajo, tristeza o desesperanza', 'Problemas de sueño (poco o demasiado)', 'Cansancio o falta de energía', 'Cambios del apetito', 'Sentirse mal consigo mismo o culpable', 'Dificultad para concentrarse', 'Lentitud o inquietud notoria', 'Pensamientos de muerte o de hacerse daño'].map(x => [x, FREC]),
+    calc: (s, r) => ({ cat: por(s, [[4, 'Mínima o sin depresión'], [9, 'Leve'], [14, 'Moderada'], [19, 'Moderadamente grave'], [27, 'Grave']]), max: 27, aviso: r[8] > 0 ? 'La pregunta sobre pensamientos de muerte es positiva: evalúa el riesgo suicida AHORA y activa el protocolo.' : '' }) },
+  yesavage: { t: 'Yesavage abreviado (GDS-15)', nota: 'Marca la respuesta de la persona; la app asigna el punto.',
+    q: [['¿Satisfecho/a con su vida?', 0], ['¿Ha dejado actividades o intereses?', 1], ['¿Siente su vida vacía?', 1], ['¿Se aburre a menudo?', 1], ['¿De buen ánimo la mayor parte del tiempo?', 0], ['¿Teme que le pase algo malo?', 1], ['¿Feliz la mayor parte del tiempo?', 0], ['¿Se siente desamparado/a a menudo?', 1], ['¿Prefiere quedarse en casa antes que salir?', 1], ['¿Nota más fallas de memoria que otras personas?', 1], ['¿Encuentra agradable estar vivo/a?', 0], ['¿Se siente inútil?', 1], ['¿Con mucha energía?', 0], ['¿Siente su situación sin esperanza?', 1], ['¿Cree que los demás están mejor?', 1]].map(([x, si]) => [x, [['Sí', si], ['No', 1 - si]]]),
+    calc: s => ({ cat: por(s, [[5, 'Normal'], [9, 'Depresión leve'], [15, 'Depresión establecida']]), max: 15 }) },
+  barthel: { t: 'Índice de Barthel · actividades de la vida diaria',
+    q: [['Comer', [10, 5, 0]], ['Bañarse', [5, 0]], ['Aseo personal', [5, 0]], ['Vestirse', [10, 5, 0]], ['Control de deposiciones', [10, 5, 0]], ['Control de orina', [10, 5, 0]], ['Uso del baño', [10, 5, 0]], ['Traslado cama-sillón', [15, 10, 5, 0]], ['Caminar', [15, 10, 5, 0]], ['Subir escaleras', [10, 5, 0]]].map(([x, p]) => {
+      const nom = p.length === 4 ? ['Independiente', 'Ayuda leve', 'Mucha ayuda', 'Dependiente'] : p.length === 3 ? ['Independiente', 'Con ayuda', 'Dependiente'] : ['Independiente', 'Dependiente'];
+      return [x, p.map((v, i) => [`${nom[i]} (${v})`, v])];
+    }),
+    calc: s => ({ cat: s === 100 ? 'Independiente' : por(s, [[19, 'Dependencia total'], [39, 'Dependencia severa'], [59, 'Dependencia moderada'], [99, 'Dependencia leve']]), max: 100 }) },
+  asma: { t: 'Control de síntomas de asma (criterios GINA, últimas 4 semanas)',
+    q: ['Síntomas de día más de 2 veces por semana', 'Algún despertar nocturno por asma', 'Inhalador de rescate más de 2 veces por semana', 'Alguna limitación de actividades por asma'].map(x => [x, SI_NO]),
+    calc: s => ({ cat: por(s, [[0, 'Controlado'], [2, 'Parcialmente controlado'], [4, 'No controlado']]), max: 4, nivel: por(s, [[0, 'Controlado'], [2, 'Mal controlado'], [4, 'No controlado']]) }) },
+  epoc: { t: 'EPOC · disnea (mMRC) y grupo GOLD',
+    q: [['Falta de aire (mMRC)', [['0: solo con ejercicio intenso', 0], ['1: al caminar rápido o subir una pendiente', 1], ['2: camina más lento que otros de su edad o debe parar', 2], ['3: se detiene a los 100 metros o a los pocos minutos', 3], ['4: no sale de casa o se ahoga al vestirse', 4]]],
+      ['Exacerbaciones en los últimos 12 meses', [['Ninguna', 0], ['1 sin hospitalización', 1], ['2 o más', 2], ['1 o más con hospitalización', 3]]], ['Puntaje CAT, si se aplicó', [['No aplicado o menor de 10', 0], ['10 o más', 1]]]],
+    calc: (s, r) => { const g = r[1] >= 2 ? 'E' : r[0] >= 2 || r[2] === 1 ? 'B' : 'A'; return { cat: `Grupo GOLD ${g}`, texto: `mMRC ${r[0]} · Grupo GOLD ${g}` }; } },
+  pie: { t: 'Riesgo de ulceración del pie (orientativo)', nota: 'Resultado sugerido: confirma la categoría con la pauta MINSAL vigente.',
+    q: ['Úlcera actual o previa, o amputación', 'Enfermedad arterial (pulsos ausentes o diagnóstico)', 'Pie de Charcot', 'Pérdida de sensibilidad (monofilamento)', 'Deformidad del pie'].map(x => [x, SI_NO]),
+    calc: (s, r) => ({ cat: r[0] || r[1] || r[2] ? 'Riesgo máximo' : r[3] && r[4] ? 'Riesgo alto' : r[3] || r[4] ? 'Riesgo moderado' : 'Riesgo bajo' }) },
+  act: { t: 'ACT (asma) · registrar puntaje', total: 25, min: 5, nota: 'Aplica el formulario oficial y anota el total (5 a 25).', calc: s => ({ cat: por(s, [[15, 'No controlado'], [19, 'Parcialmente controlado'], [25, 'Controlado']]), max: 25, nivel: por(s, [[15, 'No controlado'], [19, 'Mal controlado'], [25, 'Controlado']]) }) },
+  mmse: { t: 'MMSE abreviado · registrar puntaje', total: 19, nota: 'Versión abreviada del EMPAM (0 a 19). Aplica el formulario oficial.', calc: s => ({ cat: s <= 13 ? 'Alterado' : 'Normal', max: 19 }) },
+  cat: { t: 'CAT (EPOC) · 8 ítems', nota: 'Lee los enunciados en el formulario oficial (catestonline.org) y marca aquí el valor de 0 a 5 de cada ítem.',
+    campos: () => Array.from({ length: 8 }, (_, i) => ({ id: 'c' + i, t: `Ítem ${i + 1} del formulario CAT`, o: ['0', '1', '2', '3', '4', '5'] })),
+    res: v => { const s = Object.values(v).reduce((a, b) => a + +b, 0); return { cat: por(s, [[9, 'Impacto bajo'], [20, 'Impacto medio'], [30, 'Impacto alto'], [40, 'Impacto muy alto']]), texto: `${s}/40 puntos` }; } },
+  columbia: { t: 'Columbia · pesquisa de riesgo suicida', nota: 'Preguntas resumidas: formula cada una con la redacción de la pauta oficial (versión para Chile). 1 a 5 se refieren al último mes.',
+    campos: v => [{ id: 'q1', t: '1. Deseo de estar muerto/a o de no despertar', o: ['No', 'Sí'] }, { id: 'q2', t: '2. Idea de suicidarse', o: ['No', 'Sí'] },
+      ...(v.q2 === 'Sí' ? [{ id: 'q3', t: '3. Ha pensado en cómo hacerlo', o: ['No', 'Sí'] }, { id: 'q4', t: '4. Alguna intención de llevarlo a cabo', o: ['No', 'Sí'] }, { id: 'q5', t: '5. Plan elaborado e intención de cumplirlo', o: ['No', 'Sí'] }] : []),
+      { id: 'q6', t: '6. Conducta suicida o preparativos, alguna vez en la vida', o: ['No', 'Sí, hace más de 3 meses', 'Sí, en los últimos 3 meses'] }],
+    res: v => { const alto = v.q4 === 'Sí' || v.q5 === 'Sí' || v.q6 === 'Sí, en los últimos 3 meses', medio = v.q3 === 'Sí' || v.q6 === 'Sí, hace más de 3 meses', bajo = v.q1 === 'Sí' || v.q2 === 'Sí';
+      const cat = alto ? 'Riesgo alto' : medio ? 'Riesgo medio' : bajo ? 'Riesgo bajo' : 'Sin riesgo';
+      const aviso = alto ? 'RIESGO ALTO: no dejes sola a la persona y activa AHORA el protocolo de derivación urgente.' : medio ? 'Evaluación y derivación prioritaria según el protocolo del establecimiento.' : bajo ? 'Evaluación y seguimiento en salud mental según el protocolo.' : '';
+      return { cat, aviso, texto: Object.entries(v).filter(([, x]) => x !== 'No').map(([k]) => k.slice(1)).join(', ').replace(/^(.+)$/, 'positivas: $1') }; },
+    // no espera a que estén todas: avisa apenas haya riesgo
+    parcial: v => v.q4 === 'Sí' || v.q5 === 'Sí' || v.q6 === 'Sí, en los últimos 3 meses' ? 'RIESGO ALTO: no dejes sola a la persona y activa el protocolo.' : '' },
+  calidad: { t: 'Calidad de vida · registrar resultado', libre: true, nota: 'EQ-5D requiere registro en EuroQol: aplica el formulario autorizado y anota aquí el resultado. Usa el mismo instrumento al ingreso y en las reevaluaciones.',
+    campos: v => [{ id: 'inst', t: 'Instrumento aplicado', o: ['EQ-5D', 'CAT', 'PedsQL', 'Saint George (SGRQ)', 'Otro'] },
+      ...(v.inst === 'EQ-5D' ? [{ id: 'perfil', t: 'Perfil de 5 dígitos (ej. 11223)', tipo: 'text', opc: true }, { id: 'eva', t: 'Escala visual (0 a 100)', tipo: 'num', min: 0, max: 100, opc: true }] : [{ id: 'punt', t: 'Puntaje o resultado', tipo: 'text', opc: true }])],
+    res: v => {
+      if (v.inst === 'EQ-5D' && v.perfil && !/^[1-5]{5}$/.test(v.perfil)) return { falta: 'El perfil debe tener 5 dígitos (del 1 al 5).' };
+      const partes = v.inst === 'EQ-5D' ? [v.perfil && 'perfil ' + v.perfil, v.eva && 'EVA ' + v.eva + '/100'] : [v.punt];
+      return partes.some(Boolean) ? { cat: v.inst, texto: partes.filter(Boolean).join(' · ') } : { falta: 'Anota el resultado.' };
+    } },
+  emp: { t: 'EMP · adulto de 15 a 64 años', libre: true, nota: 'Completa lo que corresponda por edad y sexo. Cortes de referencia: confírmalos con la ficha EMP vigente.',
+    campos: () => [
+      { id: 'sexo', t: 'Sexo', o: ['Mujer', 'Hombre'], opc: true },
+      { id: 'pas', t: 'Presión sistólica', tipo: 'num', opc: true }, { id: 'pad', t: 'Presión diastólica', tipo: 'num', opc: true },
+      { id: 'peso', t: 'Peso (kg)', tipo: 'num', opc: true }, { id: 'talla', t: 'Talla (cm)', tipo: 'num', opc: true }, { id: 'cc', t: 'Circunferencia de cintura (cm)', tipo: 'num', opc: true },
+      { id: 'tabaco', t: 'Tabaquismo', o: ['No fuma', 'Fuma'], opc: true },
+      { id: 'audit', t: 'Puntaje AUDIT (alcohol, 0 a 40)', tipo: 'num', min: 0, max: 40, opc: true },
+      { id: 'gli', t: 'Glicemia en ayunas (mg/dL) · 45 años y más o con riesgo', tipo: 'num', opc: true },
+      { id: 'col', t: 'Colesterol total (mg/dL) · según edad y riesgo', tipo: 'num', opc: true },
+      { id: 'vdrl', t: 'VDRL/RPR · conducta sexual de riesgo', o: ['No corresponde', 'No reactivo', 'Reactivo', 'Pendiente'], opc: true },
+      { id: 'bk', t: 'Baciloscopía · tos y expectoración por más de 15 días', o: ['No corresponde', 'Negativa', 'Positiva', 'Pendiente'], opc: true },
+      { id: 'pap', t: 'PAP · mujeres 25 a 64 (cada 3 años)', o: ['No corresponde', 'Vigente', 'Atrasado', 'Alterado'], opc: true },
+      { id: 'mamo', t: 'Mamografía · mujeres 50 a 69', o: ['No corresponde', 'Vigente', 'Atrasada', 'Alterada'], opc: true }],
+    res: v => {
+      if (!Object.entries(v).some(([k, x]) => x && k !== 'sexo')) return { falta: 'Completa al menos un dato.' };
+      const al = [], imc = v.peso && v.talla ? v.peso / (v.talla / 100) ** 2 : 0;
+      if (+v.pas >= 140 || +v.pad >= 90) al.push(`PA elevada ${v.pas || '?'}/${v.pad || '?'}`);
+      if (imc >= 30) al.push(`obesidad (IMC ${imc.toFixed(1)})`); else if (imc >= 25) al.push(`sobrepeso (IMC ${imc.toFixed(1)})`); else if (imc && imc < 18.5) al.push(`bajo peso (IMC ${imc.toFixed(1)})`);
+      if (v.cc && v.sexo && +v.cc >= (v.sexo === 'Mujer' ? 88 : 102)) al.push(`cintura de riesgo (${v.cc} cm)`);
+      if (v.tabaco === 'Fuma') al.push('tabaquismo');
+      if (+v.audit >= 8) al.push(`consumo de alcohol de riesgo (AUDIT ${v.audit})`);
+      if (+v.gli >= 126) al.push(`glicemia ${v.gli}: confirmar diabetes`); else if (+v.gli >= 100) al.push(`glicemia alterada ${v.gli}`);
+      if (+v.col >= 200) al.push(`colesterol ${v.col}`);
+      if (v.vdrl === 'Reactivo') al.push('VDRL reactivo'); if (v.bk === 'Positiva') al.push('baciloscopía positiva');
+      ['pap', 'mamo'].forEach(k => { const n = k === 'pap' ? 'PAP' : 'mamografía'; if (/Atrasad/.test(v[k])) al.push(n + ' atrasado/a'); if (/Alterad/.test(v[k])) al.push(n + ' alterado/a'); });
+      return { cat: al.length ? 'Con alteraciones' : 'Sin alteraciones', texto: al.join(', ') };
+    } },
+  empam: { t: 'EMPAM · EFAM-Chile y pruebas complementarias', nota: 'Según el manual MINSAL de aplicación. La parte B aparece si la parte A suma 43 o más.',
+    campos: v => {
+      const ayuda = ['Incapaz (0)', 'Con alguna ayuda (3)', 'Sin ayuda (6)'];
+      const A = [['a1', 'A1. Bañarse o ducharse', ayuda], ['a2', 'A2. Manejar su dinero', ayuda], ['a3', 'A3. Tomar sus medicamentos', ayuda], ['a4', 'A4. Preparar la comida', ayuda], ['a5', 'A5. Tareas de la casa', ayuda],
+        ['a6', 'A6. MMSE abreviado', ['Menos de 13 (0)', '13 a 14 (3)', '15 a 17 (4)', '18 a 19 (6)']], ['a7', 'A7. Años de escolaridad', ['0 a 1 (0)', '2 a 3 (1)', '4 a 5 (2)', '6 a 8 (3)', '9 a 10 (4)', '11 a 12 (5)', '13 o más (6)']],
+        ['a8', 'A8. Tomar un objeto sobre la cabeza', ['No lo logra (0)', 'Dificultad con ambas manos (2)', 'Sin dificultad con una mano (4)', 'Sin dificultad con ambas manos (6)']],
+        ['a9', 'A9. Ponerse en cuclillas y recoger un objeto', ['No logra agacharse (0)', 'Se agacha, le cuesta tomarlo y levantarse (2)', 'Lo toma, le cuesta levantarse (4)', 'Sin dificultad (6)']]].map(([id, t, o]) => ({ id, t, o }));
+      const completa = A.every(c => v[c.id]), sA = A.reduce((s, c) => s + pts(v[c.id]), 0);
+      const animo = ['Casi siempre (0)', 'A menudo (2)', 'Casi nunca (7)', 'Nunca (9)'];
+      const B = completa && sA >= 43 ? [['b1', 'B1. Presión arterial', ['Normal, sin HTA (13)', 'Normal, HTA en control y con fármacos (13)', 'Normal, HTA sin control pero con fármacos (9)', 'Normal, HTA sin fármacos (6)', 'Elevada, sin antecedente (3)', 'Elevada, con diagnóstico (0)']],
+        ['b2', 'B2. Diabetes', ['Sin diabetes (13)', 'En control y con fármacos (6)', 'Sin control o sin fármacos (3)', 'Sin control y sin fármacos (0)']],
+        ['b3', 'B3. Lee diario, revista o libro', ['Rara vez o nunca (0)', 'De vez en cuando (2)', 'Cada semana (5)', '2 a 3 veces por semana (7)', 'Todos los días (9)']],
+        ['b4', 'B4. MMSE abreviado (mismo puntaje)', ['Menos de 13 (0)', '13 a 14 (5)', '15 a 18 (7)', '19 (9)']],
+        ['b5', 'B5. Se ha sentido deprimido/a el último mes', animo], ['b6', 'B6. Se ha sentido nervioso/a o angustiado/a el último mes', animo]].map(([id, t, o]) => ({ id, t, o })) : [];
+      return [...A, ...B, { id: 'tug', t: 'Timed Up and Go (segundos)', tipo: 'num', opc: true }, { id: 'uni', t: 'Estación unipodal (segundos)', tipo: 'num', opc: true }];
+    },
+    res: v => {
+      const suma = l => Object.keys(v).filter(k => k[0] === l).reduce((s, k) => s + pts(v[k]), 0);
+      const A = suma('a'), conB = A >= 43, B = conB ? suma('b') : 0;
+      const cat = !conB ? 'Riesgo de dependencia' : B >= 46 ? 'Autovalente sin riesgo' : 'Autovalente con riesgo';
+      const extra = [v.tug && `TUG ${v.tug} s (${+v.tug <= 10 ? 'normal' : +v.tug <= 20 ? 'riesgo leve de caída' : 'alto riesgo de caída'})`, v.uni && `unipodal ${v.uni} s (${+v.uni >= 5 ? 'normal' : 'alterada'})`].filter(Boolean);
+      const avisos = [!conB && 'Derivar a médico y aplicar Barthel.', conB && B < 46 && 'Derivar a médico y/o reforzar adherencia.', conB && /\((0|2)\)/.test(v.b5 || '') && 'Sospecha de depresión: aplica Yesavage.', /\(0\)/.test(v.a6 || '') && 'MMSE bajo 13: aplica Pfeffer al acompañante.'].filter(Boolean);
+      return { cat, texto: [`EFAM A ${A}` + (conB ? `, B ${B}` : ''), ...extra].join(' · '), aviso: avisos.join(' ') };
+    } }
+};
+// campo del formulario -> pautas disponibles
+const PAUTAS_DE = { empPauta: ['emp'], empamPauta: ['empam'], calidadVida: ['calidad'], evPie: ['pie'], pieDM: ['pie'], barthel: ['barthel'], yesavage: ['yesavage'], mmse: ['mmse'], cat: ['cat'], phq9: ['phq9'], columbia: ['columbia'], scoreResp: ['asma', 'act', 'epoc'], calidadAsma: [] };
+const CORTO = { emp: 'Aplicar EMP', empam: 'Aplicar EMPAM', calidad: 'Registrar calidad de vida', pie: 'Aplicar pauta', barthel: 'Aplicar Barthel', yesavage: 'Aplicar Yesavage', mmse: 'Anotar puntaje', cat: 'Aplicar CAT', phq9: 'Aplicar PHQ-9', columbia: 'Aplicar Columbia', asma: 'Pauta asma', act: 'Puntaje ACT', epoc: 'Pauta EPOC' };
+
+function ponerCampo(form, k, cat, detalle) {
+  const el = form.elements[k], det = form.elements[k + '__d'];
+  if (!el) return;
+  if (det) { el.value = cat; det.value = detalle; }
+  else el.value = !cat && !detalle.includes(':') ? detalle : k === 'scoreResp' && el.value && !el.value.includes(detalle) ? el.value + ' · ' + detalle : [cat, detalle].filter(Boolean).join(' — ');
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function abrirPautaCampos(id, form, campo) {
+  const p = PAUTA[id], v = {};
+  const d = modal(`<h2>${esc(p.t)}</h2><p class="muted">${esc(p.nota)}</p><div id="campos"></div><div id="resp" class="warn"></div><div class="row end"><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="usar" disabled>Usar resultado</button></div>`, true);
+  // datos que ya están en el formulario
+  if (id === 'emp') ['pas', 'pad', 'peso', 'talla', 'cc'].forEach(k => { if (form.elements[k]?.value) v[k] = form.elements[k].value; });
+  if (id === 'emp') { const s = norm(form.elements.d_sexo?.value || ''); if (/^f|mujer/.test(s)) v.sexo = 'Mujer'; else if (/^m|hombre/.test(s)) v.sexo = 'Hombre'; }
+  let res = null, firma = '';
+  const pintar = () => {
+    const campos = p.campos(v), nueva = campos.map(c => c.id).join();
+    if (nueva !== firma) {
+      firma = nueva;
+      Object.keys(v).forEach(k => { if (!campos.some(c => c.id === k)) delete v[k]; });
+      const activo = document.activeElement?.dataset?.c;
+      $('#campos', d).innerHTML = campos.map(c => `<label class="preg"><span>${esc(c.t)}</span>${c.o ? `<select data-c="${c.id}"><option value="">—</option>${c.o.map(o => `<option${v[c.id] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>` : `<input data-c="${c.id}" type="${c.tipo === 'num' ? 'number' : 'text'}" step="any" value="${esc(v[c.id] || '')}">`}</label>`).join('');
+      $$('[data-c]', d).forEach(e => e.oninput = e.onchange = () => { v[e.dataset.c] = e.value.trim(); pintar(); });
+      if (activo) $(`[data-c="${activo}"]`, d)?.focus();
+    }
+    const faltan = campos.filter(c => !c.opc && !v[c.id]).length;
+    const fuera = campos.find(c => c.tipo === 'num' && v[c.id] && (+v[c.id] < (c.min ?? 0) || (c.max !== undefined && +v[c.id] > c.max)));
+    const datos = Object.fromEntries(campos.map(c => [c.id, v[c.id] || '']));
+    const r = faltan ? { falta: `Faltan ${faltan} respuestas.` } : fuera ? { falta: `Revisa el valor de: ${fuera.t}` } : p.res(datos);
+    res = r.falta ? null : r;
+    const urgente = !res && p.parcial?.(datos);
+    $('#resp', d).innerHTML = res ? `<b>${esc(res.cat)}</b> ${esc(res.texto || '')}${res.aviso ? `<br><b class="late">⚠ ${esc(res.aviso)}</b>` : ''}` : `${esc(r.falta)}${urgente ? `<br><b class="late">⚠ ${esc(urgente)}</b>` : ''}`;
+    $('#usar', d).disabled = !res;
+  };
+  pintar();
+  $('#usar', d).onclick = () => {
+    const fecha = fdate(form.elements.fecha.value || hoy());
+    if (form.elements[campo + '__d']) ponerCampo(form, campo, res.cat, res.texto ? `${res.texto} (${fecha})` : `(${fecha})`);
+    else ponerCampo(form, campo, '', `${res.cat}: ${res.texto} (${fecha})`);
+    d.close();
+  };
+}
+function abrirPauta(id, form, campo) {
+  const p = PAUTA[id];
+  if (p.campos) return abrirPautaCampos(id, form, campo);
+  const cuerpo = p.q ? p.q.map(([x, o], i) => `<label class="preg"><span>${i + 1}. ${esc(x)}</span><select data-q="${i}"><option value="">—</option>${o.map(([l], j) => `<option value="${j}">${esc(l)}</option>`).join('')}</select></label>`).join('')
+    : p.niveles ? `<label class="preg"><span>Nivel</span><select id="niv"><option value="">—</option>${p.niveles.map(n => `<option>${n}</option>`).join('')}</select></label>`
+    : `<label class="preg"><span>Puntaje total (${p.min || 0} a ${p.total})</span><input type="number" id="tot" min="${p.min || 0}" max="${p.total}"></label>`;
+  const d = modal(`<h2>${esc(p.t)}</h2>${p.nota ? `<p class="muted">${esc(p.nota)}</p>` : ''}${cuerpo}<div id="resp" class="warn">Completa para ver el resultado.</div><div class="row end"><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="usar" disabled>Usar resultado</button></div>`, true);
+  let res = null;
+  const calcular = () => {
+    res = null;
+    if (p.q) {
+      const idx = $$('[data-q]', d).map(s => s.value);
+      if (idx.every(v => v !== '')) {
+        const r = idx.map((j, i) => p.q[i][1][+j][1]), s = r.reduce((a, b) => a + b, 0), c = p.calc(s, r);
+        res = { ...c, texto: c.texto || (c.max ? `${s}/${c.max} puntos` : '') };
+      } else $('#resp', d).textContent = `Faltan ${idx.filter(v => v === '').length} respuestas.`;
+    } else if (p.niveles) { const n = $('#niv', d).value; if (n) res = { cat: n, texto: '', aviso: n === 'Sin riesgo' ? '' : p.aviso }; }
+    else { const v = $('#tot', d).value; if (v !== '' && Number.isInteger(+v) && +v >= (p.min || 0) && +v <= p.total) { const c = p.calc(+v); res = { ...c, texto: `${v}/${c.max} puntos` }; } }
+    if (res) $('#resp', d).innerHTML = `<b>${esc(res.cat)}</b> ${esc(res.texto || '')}${res.aviso ? `<br><b class="late">⚠ ${esc(res.aviso)}</b>` : ''}`;
+    $('#usar', d).disabled = !res;
+  };
+  $$('select,input', d).forEach(e => e.oninput = calcular);
+  $('#usar', d).onclick = () => {
+    const nombre = { asma: 'Asma (GINA)', act: 'ACT', epoc: 'EPOC' }[id];
+    const detalle = res.texto ? `${res.texto} (${fdate(form.elements.fecha.value || hoy())})` : '';
+    if (campo === 'scoreResp') ponerCampo(form, campo, '', `${nombre}: ${res.cat}${id === 'epoc' ? '' : ' ' + res.texto} ${id === 'epoc' ? res.texto.split(' · ')[0] : ''}`.trim() + ` (${fdate(form.elements.fecha.value || hoy())})`);
+    else ponerCampo(form, campo, res.cat, detalle);
+    if (res.nivel && form.elements.nivelControl) form.elements.nivelControl.value = res.nivel;
+    d.close();
+  };
+}
+
+/* ----- Objetivos SMART ----- */
+// [problema, patologías relacionadas, objetivos]  — los "___" se completan con la persona
+const SMART = [
+  ['Presión arterial', ['Hipertensión arterial'], ['Medir la presión arterial ___ veces por semana, en casa o en el CESFAM, con registro escrito durante 1 mes.', 'Lograr una presión arterial bajo la meta acordada (___/___ mmHg) en 3 meses, con uso de fármacos según indicación y menos sal.', 'Reemplazar ___ alimentos procesados por opciones con menos sodio, al menos 5 días por semana durante 1 mes, sin sal en la mesa.']],
+  ['Diabetes', ['Diabetes Mellitus'], ['Alcanzar una HbA1c bajo la meta individual (___ %) en 6 meses.', 'Revisar los pies cada noche, con uso de calzado adecuado, todos los días durante los próximos 3 meses.', 'Reemplazar las bebidas azucaradas por agua al menos 6 días por semana durante 1 mes.', 'Completar el fondo de ojo y la evaluación de pie pendientes antes del ___.']],
+  ['Colesterol y triglicéridos', ['Dislipidemias'], ['Tomar la estatina indicada al menos 6 de 7 noches durante 3 meses, con control de perfil lipídico al final.', 'Disminuir las frituras a un máximo de ___ veces por semana durante 2 meses.']],
+  ['Peso y alimentación', ['Obesidad'], ['Bajar ___ kg (cerca de un 5 % del peso inicial) en 6 meses, con control de peso mensual.', 'Comer verduras en almuerzo y cena al menos 5 días por semana durante 1 mes.']],
+  ['Actividad física', ['Obesidad', 'Diabetes Mellitus', 'Hipertensión arterial'], ['Caminar ___ minutos, ___ días por semana, durante el próximo mes, con aumento gradual.', 'Asistir al menos a 6 de 8 sesiones de un taller de actividad física en 2 meses.']],
+  ['Tabaquismo', ['Tabaquismo'], ['Reducir el consumo de ___ a ___ cigarrillos diarios en 1 mes.', 'Definir una fecha de abandono del tabaco dentro de los próximos 30 días, con 3 situaciones gatillantes identificadas.']],
+  ['Consumo de alcohol', ['Consumo perjudicial o dependiente de alcohol'], ['Completar al menos ___ días sin alcohol por semana durante 1 mes, con registro escrito.', 'Asistir a una consejería o intervención breve antes del ___.']],
+  ['Asma', ['Asma'], ['Demostrar la técnica inhalatoria correcta en el próximo control (en ___ semanas).', 'Lograr el control del asma (sin despertares y con rescate 2 o menos veces por semana) en 3 meses.']],
+  ['EPOC', ['Enfermedad pulmonar obstructiva crónica (EPOC)'], ['Usar el inhalador de mantención todos los días, con demostración de la técnica en el próximo control.', 'Caminar ___ minutos, ___ veces por semana, durante 2 meses, o como alternativa un ingreso a rehabilitación respiratoria.', 'Reconocer 3 signos de exacerbación y el lugar de consulta antes del término de esta atención.']],
+  ['Función renal', ['Enfermedad renal crónica', 'Enfermedad renal crónica avanzada'], ['Realizar los exámenes de creatinina, VFG y RAC antes del ___, con revisión en control.', 'Evitar los antiinflamatorios sin indicación médica durante todo el periodo.']],
+  ['Ánimo y salud mental', ['Depresión leve o moderada', 'Depresión grave, grave con ideación suicida, refractaria y con psicosis', 'Trastorno Ansioso', 'Otros trastornos de salud mental'], ['Realizar ___ actividad(es) agradable(s) por semana durante 1 mes, con comentarios en control.', 'Asistir a los controles de salud mental agendados en los próximos 3 meses.', 'Acordar un contacto y un lugar de ayuda en caso de crisis antes del término de esta atención.']],
+  ['Sueño', ['Trastornos del sueño'], ['Mantener un horario fijo de acostada y levantada al menos 5 días por semana durante 3 semanas.']],
+  ['Dolor y artrosis', ['Artrosis de cadera, rodilla u otro tipo', 'Dolor neuropático/fibromialgia', 'Artritis reumatoidea'], ['Hacer los ejercicios indicados por kinesiología ___ veces por semana durante 6 semanas.', 'Disminuir el dolor de ___ a ___ (escala 0 a 10) en 2 meses.']],
+  ['Memoria y cuidador', ['Demencia'], ['Usar un pastillero o registro diario de fármacos desde esta semana, con apoyo de la familia y revisión en 1 mes.', 'Evaluar la sobrecarga de la persona cuidadora antes del ___, con coordinación de apoyo.']],
+  ['Caídas y dependencia', ['Función limitada/ discapacidad/ dependencia', 'Parkinsonismo', 'Ceguera'], ['Corregir ___ riesgos de caída en el hogar antes de 1 mes.', 'Mantener 3 meses sin caídas, con uso de la ayuda técnica indicada.', 'Realizar ejercicios de equilibrio y fuerza ___ veces por semana durante 2 meses.']],
+  ['Adherencia a fármacos', [], ['Tomar los fármacos según indicación al menos 6 de 7 días durante 1 mes, con pastillero o alarma.', 'Traer todos los medicamentos al próximo control para su revisión.', 'Retirar la receta en la fecha correspondiente durante los próximos 3 meses.']],
+  ['Redes de apoyo', ['Dificultades socioeconómicas o psicosociales'], ['Participar en al menos 1 organización o taller comunitario en los próximos 2 meses.', 'Asistir a una entrevista con trabajo social antes del ___.']],
+  ['Preventivos y vacunas', [], ['Realizar el examen preventivo pendiente (___) antes del ___.', 'Recibir la vacuna pendiente (___) en los próximos 30 días.', 'Asistir a control dental antes del ___.']]
+];
+/* Complementos biopsicosociales: [vida diaria, familia, calidad de vida] por problema */
+const BPS = {
+  'Presión arterial': ['Con la medición y los fármacos como parte de una rutina fija (___).', 'Con apoyo de ___ en comidas con menos sal y en el recordatorio de controles.', 'Para una vida activa y la continuidad de ___ sin molestias.'],
+  'Diabetes': ['Con horarios ordenados de comida, fármacos y revisión de pies en la rutina diaria.', 'Con participación de ___ en la preparación de comidas y acompañamiento a controles.', 'Para la conservación de la visión, los pies, la autonomía y la actividad de ___.'],
+  'Colesterol y triglicéridos': ['Con el fármaco asociado a una actividad de cada noche (___).', 'Con acuerdos en casa sobre las compras y preparaciones.', 'Para un menor riesgo de infarto o ACV y la continuidad de ___.'],
+  'Peso y alimentación': ['Con planificación de compras y comidas de la semana el día ___.', 'Con cambios de alimentación compartidos con ___, sin juicios.', 'Para un movimiento con menos cansancio y el retorno a ___.'],
+  'Actividad física': ['En días y horarios compatibles con el trabajo y la casa (___).', 'En compañía de ___.', 'Para una mejora del ánimo, el sueño, la energía y la práctica de ___.'],
+  'Tabaquismo': ['Con ___ como reemplazo en los momentos habituales de consumo.', 'Con apoyo de ___ y un hogar libre de humo.', 'Para una mejor respiración, ahorro de dinero y momentos sin humo con ___.'],
+  'Consumo de alcohol': ['Con actividades sin alcohol en los momentos de mayor riesgo (___).', 'Con apoyo de ___ sin recriminaciones.', 'Para un mejor sueño, una mejor convivencia y el cumplimiento de ___.'],
+  'Asma': ['Con reducción de desencadenantes en casa o trabajo (___).', 'Con ___ en conocimiento del plan de crisis y de las señales de ayuda.', 'Para noches sin interrupciones y la actividad de ___ sin ahogo.'],
+  'EPOC': ['Con pausas entre las tareas del día contra el agotamiento.', 'Con apoyo de ___ en tareas pesadas y en la detección de signos de alarma.', 'Para la actividad de ___ con menos falta de aire.'],
+  'Función renal': ['Con la hidratación y alimentación indicadas dentro de la rutina.', 'Con ___ en conocimiento de los medicamentos prohibidos.', 'Para un avance más lento del daño y la continuidad de la vida habitual.'],
+  'Ánimo y salud mental': ['Con horarios de sueño, alimentación y aseo, y una salida al día.', 'Con una conversación semanal con ___ sobre su estado de ánimo.', 'Para la recuperación del interés y del disfrute de ___.'],
+  'Sueño': ['Con una rutina de noche sin pantallas ni café.', 'Con acuerdos en casa para un ambiente tranquilo durante la noche.', 'Para una mañana con descanso y un mejor rendimiento durante el día.'],
+  'Dolor y artrosis': ['Con adaptación de las tareas del hogar o trabajo que aumentan el dolor (___).', 'Con ayuda de ___ en las tareas hoy imposibles.', 'Para el retorno a ___ con menos dolor.'],
+  'Memoria y cuidador': ['Con rutinas, calendario visible y objetos siempre en el mismo sitio.', 'Con reparto del cuidado entre ___ contra la sobrecarga.', 'Para la participación de la persona en ___ y el descanso de quien cuida.'],
+  'Caídas y dependencia': ['Con la mayor autonomía posible en vestuario, baño y desplazamiento.', 'Con ayuda de ___ en el orden y la adaptación de la casa, sin reemplazo de las capacidades de la persona.', 'Para un desplazamiento con seguridad, confianza y acceso a ___.'],
+  'Adherencia a fármacos': ['Con los medicamentos en un sitio visible y asociados a una actividad diaria.', 'Con ayuda de ___ en el armado del pastillero semanal.', 'Para una vida sin descompensaciones que interrumpan sus actividades.'],
+  'Redes de apoyo': ['Con un momento reservado cada semana para actividades fuera de casa.', 'Con ___ como persona de apoyo y un acuerdo sobre su ayuda.', 'Para una vida con compañía y una persona de confianza cercana.'],
+  'Preventivos y vacunas': ['Con las citas anotadas en un calendario y el traslado previsto.', 'Con compañía o apoyo de ___ en el traslado.', 'Para la detección oportuna de problemas y el cuidado de ___.']
+};
+const BPS_NOMBRE = ['Vida diaria', 'Familia y apoyo', 'Calidad de vida', 'Bienestar emocional', 'Social y comunitario'];
+const BPS_COMUN = ['Con atención a las emociones que provoca el problema y con ___ como apoyo en momentos difíciles.', 'Con participación en ___ (junta de vecinos, club, taller o grupo) como red para la meta.'];
+function abrirSmart(form, pats) {
+  const orden = SMART.map((s, i) => ({ s, i, sug: s[1].some(x => pats.includes(x)) })).sort((a, b) => b.sug - a.sug);
+  const fila = (cls, attrs, texto, on, titulo) => `<div class="${cls}"><input type="checkbox" ${attrs}${on ? ' checked' : ''} aria-label="${titulo || 'Elegir objetivo'}"><div>${titulo ? `<b>${titulo}</b>` : ''}<textarea rows="2">${esc(texto)}</textarea></div></div>`;
+  const d = modal(`<h2>Objetivos SMART con enfoque biopsicosocial</h2><p class="muted">Marca el objetivo y ajusta sus complementos. Vida diaria, familia y calidad de vida vienen incluidos: quita lo que no corresponda y completa los espacios (___) junto a la persona.</p>
+  ${orden.map(({ s, i, sug }) => `<details class="smart" data-p="${i}"${sug ? ' open' : ''}><summary>${esc(s[0])}${sug ? ' <span class="g G1">según sus patologías</span>' : ''}</summary>
+    ${s[2].map(o => fila('obj', '', o)).join('')}
+    <p class="bpst">Complementos biopsicosociales</p>
+    ${[...BPS[s[0]], ...BPS_COMUN].map((t, k) => fila('comp', `data-k="${k}"`, t, k < 3, BPS_NOMBRE[k])).join('')}</details>`).join('')}
+  <div class="row end"><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="usar">Agregar al plan</button></div>`, true);
+  $('#usar', d).onclick = () => {
+    const marcados = (caja, sel) => $$(sel + ' input:checked', caja).map(c => ({ k: +c.dataset.k, t: c.parentElement.querySelector('textarea').value.trim() })).filter(x => x.t);
+    const sel = $$('.smart', d).map(caja => ({ p: SMART[+caja.dataset.p][0], obj: marcados(caja, '.obj'), comp: marcados(caja, '.comp') })).filter(x => x.obj.length);
+    if (!sel.length) return toast('Marca al menos un objetivo');
+    const falta = sel.find(x => !x.comp.length);
+    if (falta) return toast(`${falta.p}: deja al menos un complemento biopsicosocial`);
+    const bloques = sel.map(x => [`• ${x.p}`, ...x.obj.map(o => `  Objetivo: ${o.t}`), ...x.comp.map(c => `  - ${BPS_NOMBRE[c.k]}: ${c.t}`)].join('\n'));
+    const plan = form.elements.planDet, probs = form.elements.problemas;
+    plan.value = [plan.value.trim(), ...bloques.filter(b => !plan.value.includes(b))].filter(Boolean).join('\n\n');
+    plan.dispatchEvent(new Event('input', { bubbles: true }));
+    if (probs) { const hay = probs.value.split('\n').map(t => t.trim()); probs.value = [probs.value.trim(), ...sel.map(x => x.p).filter(p => !hay.includes(p))].filter(Boolean).join('\n'); probs.dispatchEvent(new Event('input', { bubbles: true })); }
+    plan.rows = Math.min(20, plan.value.split('\n').length + 2);
+    d.close();
+    if (bloques.join().includes('___')) toast('Quedan espacios ___ por completar en el plan');
+  };
+}
+
+/* ----- Botones dentro del formulario ----- */
+function revisarExtraido(form, tipo, texto, p) {
+  const el = form.elements[tipo === 'farm' ? 'farmacos' : 'laboratorio'];
+  const esFarm = tipo === 'farm';
+  const r = esFarm ? leerFarmacos(texto) : leerExamenes(texto);
+  const rutPersona = cleanRut(form.elements.d_rut?.value || p.d.rut);
+  const ruts = (texto.match(/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/g) || []).map(cleanRut);
+  const otroRut = rutPersona && ruts.length && !ruts.includes(rutPersona);
+  if (!r.lista.length) return toast(esFarm ? 'No se identificaron fármacos en el texto' : 'No se identificaron exámenes en el texto');
+  const filas = esFarm ? r.lista.map((f, i) => `<tr><td><input type="checkbox" data-i="${i}" checked aria-label="Incluir"></td><td>${esc(f.nombre)}${f.conocido ? '' : ' <span class="g px">revisar</span>'}</td><td>${esc(f.dosis)}</td><td>${esc(f.indicacion)}</td></tr>`)
+    : r.lista.map((e, i) => `<tr><td><input type="checkbox" data-i="${i}" checked aria-label="Incluir"></td><td>${esc(e.nombre)}</td><td><b>${esc(e.valor)}</b></td><td>${esc(e.unidad)}</td></tr>`);
+  const d = modal(`<h2>${esFarm ? 'Fármacos' : 'Exámenes'} identificados (${r.lista.length})</h2>
+  ${otroRut ? '<p class="warn"><b>⚠ El RUT que aparece en el documento no es el de esta persona.</b> Verifica que sea el archivo correcto.</p>' : ''}
+  <p class="muted">Compara con el original antes de usar.${r.fecha ? ` Fecha detectada: ${esc(fdate(r.fecha))}.` : ''}</p>
+  <div class="scroll"><table><tr><th></th><th>${esFarm ? 'Fármaco' : 'Examen'}</th><th>${esFarm ? 'Dosis' : 'Resultado'}</th><th>${esFarm ? 'Indicación' : 'Unidad'}</th></tr>${filas.join('')}</table></div>
+  ${esFarm && r.otras.length ? `<details><summary>${r.otras.length} líneas que no parecen fármacos (no se agregan)</summary><ul>${r.otras.slice(0, 60).map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+  <label class="row"><input type="checkbox" id="reemp" checked> Reemplazar el texto del campo</label>
+  <div class="row end"><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="usar">Usar</button></div>`, true);
+  $('#usar', d).onclick = () => {
+    const l = $$('[data-i]', d).filter(c => c.checked).map(c => r.lista[+c.dataset.i]);
+    const nuevo = esFarm ? textoFarmacos(l) : textoExamenes(l, r.fecha);
+    el.value = $('#reemp', d).checked || !el.value.trim() ? nuevo : el.value.trim() + '\n' + nuevo;
+    // en el control, los resultados pasan también al tarjetón
+    if (!esFarm) l.forEach(e => { const c = e.campo && form.elements[e.campo]; if (c && !c.value) c.value = e.valor; });
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    d.close();
+  };
+}
+function elegirDx(form, k, familiar) {
+  const lista = [...new Set([...PAT.map(x => x.n), ...DX_EXTRA, 'Sobrepeso', 'Resistencia a la insulina', 'Reflujo gastroesofágico', 'Colelitiasis', 'Litiasis renal', 'Osteoporosis', 'Incontinencia urinaria', 'Várices'])];
+  const d = modal(`<h2>${familiar ? 'Diagnósticos de familiares' : 'Antecedentes mórbidos'}</h2>
+  ${familiar ? `<label class="field"><span>Familiar</span><select id="quien">${FAMILIARES.map(f => `<option>${f}</option>`).join('')}</select></label>` : ''}
+  <input id="bq" placeholder="Buscar diagnóstico…"><div class="checks pats">${lista.map(n => `<label><input type="checkbox" value="${esc(n)}"> ${esc(n)}</label>`).join('')}</div>
+  <label class="field"><span>Otros</span><input id="otros" placeholder="Escribe lo que no esté en la lista"></label>
+  ${familiar ? '' : '<label class="row"><input type="checkbox" id="marcar"> Marcar también en Patologías (suman puntaje)</label>'}
+  <div class="row end"><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="usar">Agregar</button></div>`, true);
+  $('#bq', d).oninput = e => $$('.pats label', d).forEach(l => l.hidden = !norm(l.textContent).includes(norm(e.target.value)));
+  $('#usar', d).onclick = () => {
+    const sel = $$('.pats input:checked', d).map(i => i.value), otros = $('#otros', d).value.trim();
+    const todo = [...sel, otros].filter(Boolean);
+    if (!todo.length) return toast('No elegiste ningún diagnóstico');
+    const el = form.elements[k];
+    el.value = [el.value.trim(), familiar ? `${$('#quien', d).value}: ${todo.join(', ')}` : todo.join('\n')].filter(Boolean).join('\n');
+    if ($('#marcar', d)?.checked) $$('.pat', form).forEach(c => { if (sel.includes(c.value) && !c.checked) { c.checked = true; c.dispatchEvent(new Event('change')); } });
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    d.close();
+  };
+}
+function activarAsistentes(form, p) {
+  const barra = (k, botones) => {
+    const el = form.elements[k]; if (!el) return;
+    const caja = document.createElement('div'); caja.className = 'row herr';
+    botones.forEach(([texto, fn, id]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = texto; if (id) b.dataset.herr = id; b.onclick = fn; caja.appendChild(b); });
+    el.closest('.field').appendChild(caja);
+  };
+  const pdf = (k, tipo) => async () => {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.pdf,application/pdf'; i.id = 'pdf_' + k; i.hidden = true; form.appendChild(i);
+    i.onchange = async () => {
+      if (!i.files[0]) return;
+      toast('Leyendo PDF…');
+      try { revisarExtraido(form, tipo, await textoDePdf(i.files[0]), p); } catch (e) { modal(`<h2>No se pudo leer el PDF</h2><p>${esc(e.message)}</p><div class="row end"><button data-close>Cerrar</button></div>`); }
+      i.remove();
+    };
+    i.click();
+  };
+  const pegado = (k, tipo) => () => { const t = form.elements[k].value; if (!t.trim()) return toast('Pega primero el texto en el campo'); revisarExtraido(form, tipo, t, p); };
+  barra('farmacos', [['Ordenar texto pegado', pegado('farmacos', 'farm'), 'farm'], ['Subir PDF', pdf('farmacos', 'farm'), 'farmpdf']]);
+  barra('laboratorio', [['Ordenar resultados pegados', pegado('laboratorio', 'lab'), 'lab'], ['Subir PDF de exámenes', pdf('laboratorio', 'lab'), 'labpdf']]);
+  barra('dxFam', [['Identificar texto pegado', () => { const el = form.elements.dxFam, l = leerFamiliares(el.value); if (!l.length) return toast('No se identificaron diagnósticos'); el.value = l.join('\n'); el.dispatchEvent(new Event('input', { bubbles: true })); toast('Revisa que quede igual a lo que informó la persona'); }, 'fam'], ['Elegir diagnósticos', () => elegirDx(form, 'dxFam', true), 'famsel']]);
+  barra('morbidos', [['Elegir diagnósticos', () => elegirDx(form, 'morbidos', false), 'morb'], ['Identificar texto pegado', () => { const el = form.elements.morbidos, r = dxDe(el.value); if (!r.dx.length) return toast('No se identificaron diagnósticos'); el.value = [...r.dx, ...r.otros].join('\n'); el.dispatchEvent(new Event('input', { bubbles: true })); }, 'morbid']]);
+  barra('planDet', [['Elegir objetivos SMART', () => abrirSmart(form, $$('.pat:checked', form).map(i => i.value)), 'smart']]);
+  Object.entries(PAUTAS_DE).forEach(([k, ids]) => { if (ids.length) barra(k, ids.map(id => [CORTO[id], () => abrirPauta(id, form, k), id])); });
+}
+
+
+/* ===== Datos compartidos en Google Drive (a través de Apps Script) ===== */
+let P = [], meta = {}, rev = null, vers = {};
+/* ----- Acceso con código al correo (la hoja se consulta por la API de Apps Script) ----- */
+const API = window.ECICEP_API;
+async function api(cuerpo) {
+  let r, j;
+  try { r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) }); }
+  catch { throw new Error('Sin conexión. Revisa tu internet e inténtalo de nuevo.'); }
+  try { j = await r.json(); }
+  catch { throw new Error('El servidor no respondió como se esperaba. La implementación de Apps Script debe tener acceso «Cualquier usuario».'); }
+  if (!j.ok) { const e = new Error(j.error || 'Error'); e.sesion = !!j.sesion; throw e; }
+  return j;
+}
+let sesion = null;
+try { sesion = JSON.parse(localStorage.getItem('ecicep-ses')); } catch { /* sin sesión guardada */ }
+if (sesion && !(sesion.exp > Date.now())) sesion = null;
+const guardarSesion = s => { sesion = s; try { s ? localStorage.setItem('ecicep-ses', JSON.stringify(s)) : localStorage.removeItem('ecicep-ses'); } catch { /* sin almacenamiento */ } };
+let accediendo = null;
+function ingresar() {
+  return accediendo ||= new Promise(listo => {
+    let correo = '';
+    try { correo = localStorage.getItem('ecicep-correo') || ''; } catch { /* sin preferencia */ }
+    const d = document.createElement('dialog'); d.id = 'acceso';
+    d.innerHTML = `<h2>Seguimiento ECICEP</h2><p class="muted">Ingresa con tu correo institucional de Coltauco. Te enviaremos un código de acceso.</p>
+      <form id="f1"><label class="field"><span>Correo</span><input type="email" name="correo" required autocomplete="email" placeholder="nombre@coltauco.cl" value="${esc(correo)}"></label><button class="primary">Enviar código</button></form>
+      <form id="f2" hidden><label class="field"><span>Código de 6 dígitos</span><input name="codigo" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><div class="row"><button class="primary">Entrar</button><button type="button" id="otro">Usar otro correo o pedir código nuevo</button></div></form>
+      <p id="msg" role="status"></p>`;
+    document.body.appendChild(d);
+    d.oncancel = e => e.preventDefault();
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') e.preventDefault(); });
+    d.onclose = () => { if (accediendo && d.isConnected) d.showModal(); };
+    d.showModal();
+    const msg = t => $('#msg', d).textContent = t;
+    const ocupado = async (form, texto, fn) => { const b = $('button', form); b.disabled = true; msg(texto); try { await fn(); } catch (e) { msg('⚠ ' + e.message); } b.disabled = false; };
+    $('#f1', d).onsubmit = e => {
+      e.preventDefault();
+      correo = e.target.elements.correo.value.trim().toLowerCase();
+      if (!correo.endsWith('@coltauco.cl')) return msg('⚠ Usa tu correo @coltauco.cl.');
+      ocupado(e.target, 'Enviando…', async () => {
+        await api({ accion: 'pedirCodigo', email: correo });
+        $('#f1', d).hidden = true; $('#f2', d).hidden = false; $('[name=codigo]', d).value = ''; $('[name=codigo]', d).focus();
+        msg(`Te enviamos un código a ${correo}. Vence en 10 minutos; revisa también la carpeta de spam.`);
+      });
+    };
+    $('#otro', d).onclick = () => { $('#f2', d).hidden = true; $('#f1', d).hidden = false; msg(''); };
+    $('#f2', d).onsubmit = e => {
+      e.preventDefault();
+      ocupado(e.target, 'Comprobando…', async () => {
+        const j = await api({ accion: 'verificarCodigo', email: correo, codigo: e.target.elements.codigo.value });
+        guardarSesion({ token: j.token, email: j.email, exp: j.exp });
+        try { localStorage.setItem('ecicep-correo', correo); } catch { /* sin preferencia */ }
+        const q = $('#quien'); if (q) q.textContent = correo;
+        accediendo = null; d.close(); d.remove(); listo();
+      });
+    };
+  });
+}
+// si la sesión venció, pide el código y repite la operación sin perder lo escrito
+async function srv(fn, ...args) {
+  if (!sesion) await ingresar();
+  const llamar = async () => (await api({ accion: 'llamar', token: sesion.token, fn, args })).resultado;
+  try { return await llamar(); }
+  catch (e) {
+    if (!e.sesion) throw e;
+    guardarSesion(null); await ingresar();
+    return llamar();
+  }
+}
+// al salir se recarga la página, así no queda ninguna ficha en memoria
+async function salir() {
+  try { await api({ accion: 'llamar', token: sesion.token, fn: 'apiSalir', args: [] }); } catch { /* se borra igual en este equipo */ }
+  guardarSesion(null); dirty = false; location.hash = ''; location.reload();
+}
+function estado(t, clase = '', detalle = '') { const el = $('#drive'); el.textContent = t; el.className = clase; el.title = detalle; }
+const ahora = () => new Date().toTimeString().slice(0, 5);
+async function cargar() {
+  const r = JSON.parse(await srv('apiCargar'));
+  P = r.pacientes.map(x => x.p); vers = Object.fromEntries(r.pacientes.map(x => [x.p.id, x.ver])); rev = r.rev;
+  $('#quien').textContent = r.usuario;
+  estado(`✓ Guardado en Drive ${ahora()}`);
+}
+async function openDB() {
+  try { meta.cols = JSON.parse(localStorage.getItem('ecicep-cols')) || undefined; } catch { /* sin preferencia */ }
+  await cargar();
+}
+async function saveMeta() { try { localStorage.setItem('ecicep-cols', JSON.stringify(meta.cols || null)); } catch { /* sin preferencia */ } }
+// las escrituras se hacen de a una
+let cola = Promise.resolve();
+const enCola = fn => { const r = cola.then(fn); cola = r.catch(() => {}); return r; };
+const savePatients = list => enCola(async () => {
+  if (!list.length) return;
+  estado('Guardando…');
+  list.forEach(p => p.mod = new Date().toISOString());
+  let r;
+  try { r = JSON.parse(await srv('apiGuardar', JSON.stringify(list.map(p => ({ p, ver: vers[p.id] || 0 }))))); }
+  catch (e) { estado('⚠ No se guardó', 'error', e.message); toast('⚠ No se guardó: ' + e.message); throw e; }
+  r.guardados.forEach(g => { vers[g.id] = g.ver; const p = list.find(x => x.id === g.id), i = P.findIndex(x => x.id === g.id); if (i < 0) P.push(p); else P[i] = p; });
+  if (r.conflictos.length) {
+    await cargar();
+    const m = `Otra persona cambió ${r.conflictos.length === 1 ? 'esta ficha' : r.conflictos.length + ' fichas'} mientras trabajabas. Se cargó la versión nueva: revisa y guarda otra vez.`;
+    toast('⚠ ' + m); throw new Error(m);
+  }
+  rev = r.rev; estado(`✓ Guardado en Drive ${ahora()}`);
+});
+const removePatients = ids => enCola(async () => {
+  try { await srv('apiEliminar', JSON.stringify(ids.map(id => ({ id, ver: vers[id] || 0 })))); }
+  catch (e) { toast('⚠ ' + e.message); await cargar(); throw e; }
+  await cargar();
+});
+// trae lo que registraron los demás
+const actualizar = () => enCola(async () => {
+  try {
+    if (accediendo) return;
+    if (await srv('apiRevision') === rev) return;
+    await cargar();
+    const r = ruta.split('/')[0];
+    $('#cntList').textContent = P.length;
+    if (dirty || $('#dlg').open) return;
+    if (r === 'pacientes') tabla(); else if (['', 'panel', 'revision', 'persona'].includes(r)) render();
+  } catch (e) { estado('⚠ Sin conexión', 'error', e.message); }
+});
+const tarjetaDrive = () => '<div class="card"><h2>Datos en Google Drive</h2><p>Cada registro se guarda automáticamente en la hoja de cálculo del equipo. La pestaña <b>Planilla</b> de esa hoja muestra los datos en columnas y <b>Bitácora</b> registra quién cambió cada ficha.</p></div>';
+const activarDrive = () => {};
+async function iniciarDrive() {
+  $('#drive').onclick = actualizar;
+  const b = document.createElement('button'); b.id = 'salir'; b.textContent = 'Salir'; b.onclick = salir; $('#drive').after(b);
+  setInterval(actualizar, 60000);
+  window.addEventListener('focus', actualizar);
+}
+
+const newPatient = () => ({ id: uid(), d: { activo: 'Sí' }, pats: [], otras: [], ingreso: null, controles: [] });
+/* ===== Interfaz general ===== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let dirty = false;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 4000); }
+function modal(html, wide) { const d = $('#dlg'); d.className = wide ? 'wide' : ''; d.innerHTML = html; if (!d.open) d.showModal(); $$('[data-close]', d).forEach(b => b.onclick = () => d.close()); return d; }
+function confirmar(msg, label, fn) { const d = modal(`<p>${esc(msg)}</p><div class="row end"><button data-close>Cancelar</button><button class="danger" id="ok">${esc(label)}</button></div>`); $('#ok', d).onclick = () => { d.close(); fn(); }; }
+const EN_CLAUDE = typeof window.claude?.use === 'function';
+async function download(blob, name) {
+  if (EN_CLAUDE) {
+    const dl = await window.claude.use('downloads');
+    if (!dl) { toast('Las descargas no están disponibles en esta vista.'); return false; }
+    try { await dl.save({ filename: name, data: blob }); return true; } catch { toast('No se descargó el archivo.'); return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true;
+}
+const badge = g => g ? `<span class="g ${esc(g)}">${esc(g)}</span>` : '';
+// patologías con color según su puntaje: 1 punto como G1, 2 puntos como G2
+const patTag = n => `<span class="g ${PESO[n] === 2 ? 'G2' : 'G1'}" title="${PESO[n]} punto${PESO[n] > 1 ? 's' : ''}">${esc(n)}</span>`;
+const patTags = (pats, otras) => (pats || []).length || (otras || []).length ? `<span class="pchips">${(pats || []).map(patTag).join('')}${(otras || []).map(n => `<span class="g px" title="No reconocida: no suma puntaje">${esc(n)}</span>`).join('')}</span>` : '';
+const leyendaPats = `<span class="g G1">1 punto</span> <span class="g G2">2 puntos</span> <span class="g px">no reconocida</span>`;
+const opts = (list, sel, blank) => (blank !== undefined ? `<option value="">${esc(blank)}</option>` : '') + list.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
+const uniq = k => [...new Set(P.map(p => String(view(p)[k] ?? '')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+
+let ruta = location.hash.slice(1) || 'panel';
+function go(h) {
+  h = h.replace(/^#/, '');
+  if (dirty && h !== ruta) return confirmar('Hay cambios sin guardar. ¿Salir sin guardar?', 'Salir sin guardar', () => { dirty = false; go(h); });
+  ruta = h; $('#dlg').close(); render();
+}
+function render() {
+  const [r, a, b] = ruta.split('/');
+  const m = $('#main'); m.innerHTML = '';
+  const tab = r === 'persona' ? 'pacientes' : r === 'form' ? (b === 'control' ? 'control' : 'ingreso') : r;
+  $$('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + tab));
+  $('#cntList').textContent = P.length;
+  ({ panel: vPanel, pacientes: vLista, persona: vPersona, form: vForm, ingreso: vNuevoIngreso, control: vBuscarControl, importar: vImportar, revision: vRevision, reglas: vReglas, datos: vDatos }[r] || vPanel)(m, a, b);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const x = e.target.closest('a[href^="#"]'); if (x) { e.preventDefault(); go(x.getAttribute('href')); } });
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ===== Panel ===== */
+let F0 = () => ({ q: '', sector: '', estrat: '', sexo: '', activo: '', pat: '', prof: '', emin: '', emax: '', desde: '', hasta: '', control: '', rec: '', vig: '', adv: [] });
+let filtro = F0(), orden = { k: 'nombre', dir: 1 }, pagina = 0, sel = new Set();
+const filtrarPor = o => { filtro = { ...F0(), ...o }; pagina = 0; go('#pacientes'); };
+
+let alcance = 'act';
+const COLOR = { 'Vencido': 'var(--atr)', 'Por vencer': 'var(--rep)', 'Al día': 'var(--vig)', 'Sin receta': 'var(--sin)' };
+function vPanel(m) {
+  if (!P.length) {
+    m.innerHTML = `<div class="card empty"><p style="font-size:16px"><strong>Aún no hay datos cargados</strong></p><p>Sube tu planilla ECICEP o registra el primer ingreso.</p>
+    <div class="row" style="justify-content:center"><a class="btn primary" href="#importar">Cargar datos</a><a class="btn" href="#ingreso">Nuevo ingreso</a><button id="demo">Probar con ejemplos ficticios</button></div></div>`;
+    $('#demo').onclick = cargarEjemplos; return;
+  }
+  const todos = P.map(p => ({ p, v: view(p) }));
+  const base = alcance === 'act' ? todos.filter(x => x.v.activo !== 'No') : todos;
+  const gs = ['G0', 'G1', 'G2', 'G3'];
+  const n = fn => base.filter(fn).length;
+  const pct = x => base.length ? Math.round(x / base.length * 100) + '%' : '';
+  const f = o => esc(JSON.stringify(alcance === 'act' ? { activo: 'Sí', ...o } : o));
+  const num = (x, o) => x ? `<button class="link" data-f='${f(o)}'>${x}</button>` : '<span class="muted">0</span>';
+  const kpi = (lab, x, o, color, sub = pct(x)) => `<button class="card kpi" data-f='${f(o)}'><span class="lab">${color ? `<i class="dot" style="background:${color}"></i>` : ''}${lab}</span><span class="num">${x}</span><span class="pct">${sub}</span></button>`;
+  const sectores = [...new Set(base.map(x => x.v.sector || ''))].sort();
+  const porSector = s => ({ adv: [{ k: 'sector', op: s ? 'igual' : 'vacio', v: s }] });
+  const tabla = (titulo, enc, filas) => `<div class="card"><h2>${titulo}</h2><div class="scroll"><table><tr>${enc.map((e, i) => `<th${i ? ' class="num"' : ''}>${e}</th>`).join('')}</tr>${filas.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+  const tramos = [['Menor de 15', 0, 14], ['15 a 19', 15, 19], ['20 a 44', 20, 44], ['45 a 64', 45, 64], ['65 a 79', 65, 79], ['80 y más', 80, 150]];
+  const enTramo = (x, a, b) => x.v.edad !== '' && +x.v.edad >= a && +x.v.edad <= b;
+  const pats = {}; base.forEach(x => (x.p.pats || []).forEach(p => pats[p] = (pats[p] || 0) + 1));
+  const atras = n(x => x.v.activo !== 'No' && x.v.proxControl && x.v.proxControl < corte());
+  m.innerHTML = `<div class="row between" style="margin-bottom:10px"><div class="muted">${base.length} personas · haz clic en un número para ver el listado</div>
+    <label class="row muted">Ver resumen de <select id="alc"><option value="act">Usuarios activos</option><option value="all">Todos (activos e inactivos)</option></select></label></div>
+  <div class="tiles">${kpi('Usuarios activos', todos.filter(x => x.v.activo !== 'No').length, { activo: 'Sí' }, '', todos.length + ' registrados')}${ESTADOS.map(e => kpi(e === 'Vencido' ? 'Control vencido' : e, n(x => x.v.estadoRec === e), { rec: e }, COLOR[e])).join('')}
+    ${kpi('Próximo control ECICEP atrasado', atras, { control: 'atrasado' }, '')}</div>
+  <div class="tiles">${['G1', 'G2', 'G3'].map(g => kpi('Riesgo ' + g, n(x => x.v.estrat === g), { estrat: g }, '')).join('')}<button class="card kpi" id="rev"><span class="lab">Con datos por revisar</span><span class="num">${base.filter(x => alertas(x.p, x.v).length).length}</span><span class="pct">ver detalle</span></button></div>
+  <div class="card"><h2>Control según receta, por sector</h2><div class="legend">${ESTADOS.map(e => `<span><i class="dot" style="background:${COLOR[e]}"></i>${e}</span>`).join('')}</div>
+    ${sectores.map(s => { const l = base.filter(x => (x.v.sector || '') === s); return `<div class="barrow"><span>${esc(s || 'Sin sector')}</span><span class="stack">${ESTADOS.map(e => { const c = l.filter(x => x.v.estadoRec === e).length; return c ? `<button style="flex:${c};background:${COLOR[e]}" title="${e}: ${c}" aria-label="${esc(s)} ${e}: ${c}" data-f='${f({ ...porSector(s), rec: e })}'></button>` : ''; }).join('')}</span><b>${l.length}</b></div>`; }).join('')}</div>
+  <div class="grid2">
+  ${tabla('Control vencido según vigencia de la receta', ['Receta', 'Vencido', 'Por vencer', 'Al día'], ['3 meses', '6 meses', '1 año'].map(g => [g, ...ESTADOS.slice(0, 3).map(e => num(n(x => x.v.vigencia === g && x.v.estadoRec === e), { vig: g, rec: e }))]))}
+  ${tabla('Categorización de riesgo', ['Grupo', 'Personas', '%', 'Vencidos'], [...gs, ''].map(g => { const c = n(x => (x.v.estrat || '') === g), o = g ? { estrat: g } : { adv: [{ k: 'estrat', op: 'vacio' }] }; return [g ? badge(g) : 'Sin categorizar', num(c, o), pct(c), num(n(x => (x.v.estrat || '') === g && x.v.estadoRec === 'Vencido'), { ...o, rec: 'Vencido' })]; }))}
+  ${tabla('Edad y riesgo', ['Tramo', ...gs, 'Total'], [...tramos.map(([t, a, b]) => [t, ...gs.map(g => num(n(x => enTramo(x, a, b) && x.v.estrat === g), { emin: a, emax: b, estrat: g })), num(n(x => enTramo(x, a, b)), { emin: a, emax: b })]), ['Sin edad', ...gs.map(() => ''), num(n(x => x.v.edad === ''), { adv: [{ k: 'edad', op: 'vacio' }] })]])}
+  ${tabla('Sector y riesgo', ['Sector', ...gs, 'Total'], sectores.map(s => [esc(s || 'Sin sector'), ...gs.map(g => num(n(x => (x.v.sector || '') === s && x.v.estrat === g), { ...porSector(s), estrat: g })), num(n(x => (x.v.sector || '') === s), porSector(s))]))}
+  ${tabla('Ingresos por mes', ['Mes de ingreso', 'Personas'], [...new Map(base.slice().sort((a, b) => (b.v.fingreso || '').localeCompare(a.v.fingreso || '')).map(x => [x.v.mesIngreso || '', 0])).keys()].map(mes => [esc(mes || 'Sin fecha'), num(n(x => (x.v.mesIngreso || '') === mes), { adv: [{ k: 'mesIngreso', op: mes ? 'igual' : 'vacio', v: mes }] })]))}
+  ${tabla('Sexo', ['Sexo', 'Personas', '%'], ['F', 'M', 'Otro'].map(s => [s, num(n(x => x.v.sexo === s), { sexo: s }), pct(n(x => x.v.sexo === s))]))}
+  ${tabla('Patologías más frecuentes', ['Patología', 'Personas', '%'], Object.entries(pats).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([p, c]) => [patTag(p), num(c, { pat: p }), pct(c)]))}
+  </div>${respaldoAviso()}`;
+  $('#alc').value = alcance;
+  $('#alc').onchange = e => { alcance = e.target.value; render(); };
+  $('#rev').onclick = () => go('#revision');
+  $$('[data-f]', m).forEach(b => b.onclick = () => filtrarPor(JSON.parse(b.dataset.f)));
+}
+const respaldoAviso = () => meta.cambios ? `<p class="warn">Hay cambios sin respaldar${meta.respaldo ? ' (último respaldo: ' + fdate(meta.respaldo) + ')' : ''}. <a href="#datos">Ir a respaldo</a></p>` : '';
+
+function vBuscarControl(m) {
+  m.innerHTML = `<div class="card"><h2>Registrar un control</h2><label class="field"><span>Busca por RUT o nombre</span><input id="bq" autocomplete="off"></label><div id="br"></div></div>`;
+  $('#bq').oninput = e => {
+    const q = norm(e.target.value), r = cleanRut(e.target.value);
+    const hits = q.length < 2 ? [] : P.filter(p => norm(p.d.nombre).includes(q) || (r.length > 3 && cleanRut(p.d.rut).startsWith(r))).slice(0, 20);
+    $('#br').innerHTML = hits.map(p => { const v = view(p); return `<p class="row"><a class="btn" href="#form/${p.id}/control">Registrar control</a> <b>${esc(v.nombre)}</b> ${esc(fmtRut(v.rut))} ${estadoBadge(v.estadoRec)}</p>`; }).join('') || (q.length < 2 ? '' : '<p class="muted">Sin coincidencias. Si es una persona nueva, regístrala en <a href="#ingreso">Nuevo ingreso</a>.</p>');
+  };
+}
+function vReglas(m) {
+  m.innerHTML = `<div class="card"><h2>Control vencido según receta</h2><p>Vencimiento = fecha de la última receta + su vigencia (3 meses, 6 meses o 1 año), comparado con la fecha de corte.</p>
+    <p>${estadoBadge('Vencido')} la fecha ya pasó. ${estadoBadge('Por vencer')} faltan 30 días o menos. ${estadoBadge('Al día')} falta más. ${estadoBadge('Sin receta')} falta la fecha o la vigencia.</p></div>
+  <div class="card"><h2>Estratificación de riesgo</h2><p>Se suma el puntaje de las patologías: 0 = G0, 1 = G1, 2 a 4 = G2, 5 o más = G3. Una estratificación escrita en la planilla se respeta y se marca en Revisión si difiere.</p>
+    <div class="scroll"><table><tr><th>Patología o condición</th><th class="num">Puntaje</th></tr>${PAT.map(p => `<tr><td>${esc(p.n)}</td><td class="num">${p.p}</td></tr>`).join('')}</table></div></div>`;
+}
+
+/* ===== Lista y filtros ===== */
+const BASE_COLS = ['nombre', 'rut', 'edad', 'sector', 'mesIngreso', 'estrat', 'estadoRec', 'vence', 'vigencia', 'telefono', 'patologias'];
+const visibles = () => meta.cols?.length ? meta.cols : BASE_COLS;
+const OPS = { contiene: 'contiene', igual: 'es igual a', distinto: 'es distinto de', vacio: 'está vacío', dato: 'tiene dato', mayor: 'mayor o posterior a', menor: 'menor o anterior a' };
+function cumple(v, c) {
+  const x = String(v[c.k] ?? ''), a = norm(x), b = norm(c.v);
+  if (c.op === 'vacio') return x === '';
+  if (c.op === 'dato') return x !== '';
+  if (c.v === undefined || c.v === '') return true;
+  if (c.op === 'contiene') return a.includes(b);
+  if (c.op === 'igual') return a === b;
+  if (c.op === 'distinto') return a !== b;
+  if (x === '') return false;
+  let l, r;
+  if (COL[c.k].t === 'date') { l = x; r = parseDate(c.v); if (!r || !isISO(l)) return false; }
+  else { l = parseFloat(x.replace(',', '.')); r = parseFloat(String(c.v).replace(',', '.')); if (isNaN(l) || isNaN(r)) return false; }
+  return c.op === 'mayor' ? l > r : l < r;
+}
+function filtrados() {
+  const f = filtro, q = norm(f.q), qr = cleanRut(f.q);
+  let rows = P.map(p => ({ p, v: view(p) })).filter(({ p, v }) => {
+    if (q && !(norm([v.nombre, v.ficha, v.rut, v.telefono].join(' ')).includes(q) || (qr.length > 3 && cleanRut(v.rut).includes(qr)))) return false;
+    if (f.rec && v.estadoRec !== f.rec) return false;
+    if (f.vig && v.vigencia !== f.vig) return false;
+    for (const k of ['sector', 'estrat', 'sexo', 'activo']) if (f[k] && v[k] !== f[k]) return false;
+    if (f.pat && !(p.pats || []).includes(f.pat)) return false;
+    if (f.prof && v.profIngreso !== f.prof) return false;
+    if (f.emin !== '' && !(v.edad !== '' && +v.edad >= +f.emin)) return false;
+    if (f.emax !== '' && !(v.edad !== '' && +v.edad <= +f.emax)) return false;
+    if (f.desde && !(v.fingreso && v.fingreso >= f.desde)) return false;
+    if (f.hasta && !(v.fingreso && v.fingreso <= f.hasta)) return false;
+    if (f.control === 'atrasado' && !(v.proxControl && v.proxControl < corte())) return false;
+    if (f.control === 'proximo') { const lim = sumaDias(corte(), 30); if (!(v.proxControl >= corte() && v.proxControl <= lim)) return false; }
+    if (f.control === 'sin' && v.proxControl) return false;
+    return f.adv.every(c => cumple(v, c));
+  });
+  const k = orden.k === 'mesIngreso' ? 'fingreso' : orden.k, t = COL[k].t;
+  rows.sort((a, b) => { const x = a.v[k] ?? '', y = b.v[k] ?? ''; if (x === '' || y === '') return (x === '') - (y === ''); return (t === 'num' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })) * orden.dir; });
+  return rows;
+}
+function vLista(m) {
+  const f = filtro;
+  const s = (k, label, list) => `<label>${label}<select data-k="${k}">${opts(list, f[k], 'Todos')}</select></label>`;
+  m.innerHTML = `<div class="row between"><h1>Personas</h1><div class="row"><a class="btn primary" href="#ingreso">+ Nuevo ingreso</a><button id="exp">Exportar a Excel</button><button id="cols">Columnas</button></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="card filtros">
+   <label class="grow">Buscar<input data-k="q" value="${esc(f.q)}" placeholder="Nombre, RUT, ficha o teléfono"></label>
+   ${s('sector', 'Sector', uniq('sector'))}${s('estrat', 'Estratificación', ['G0', 'G1', 'G2', 'G3'])}${s('sexo', 'Sexo', COL.sexo.o)}${s('activo', 'Usuario activo', SINO)}
+   ${s('pat', 'Patología', PAT.map(x => x.n))}${s('prof', 'Profesional ingreso', uniq('profIngreso'))}
+   <label>Edad desde<input type="number" data-k="emin" value="${esc(f.emin)}" min="0"></label><label>Edad hasta<input type="number" data-k="emax" value="${esc(f.emax)}" min="0"></label>
+   <label>Ingreso desde<input type="date" data-k="desde" value="${esc(f.desde)}"></label><label>Ingreso hasta<input type="date" data-k="hasta" value="${esc(f.hasta)}"></label>
+   ${s('vig', 'Vigencia receta', ['3 meses', '6 meses', '1 año'])}
+   <label>Próximo control ECICEP<select data-k="control"><option value="">Todos</option><option value="atrasado">Atrasado</option><option value="proximo">En los próximos 30 días</option><option value="sin">Sin fecha</option></select></label>
+   <div id="adv"></div><div class="row"><button id="addAdv">+ Filtrar por cualquier columna</button><button id="clear">Limpiar filtros</button></div>
+  </div><div id="res"></div>`;
+  $('[data-k=control]', m).value = f.control;
+  $$('.filtros [data-k]', m).forEach(el => el.oninput = () => { filtro[el.dataset.k] = el.value; pagina = 0; tabla(); });
+  const adv = () => {
+    $('#adv', m).innerHTML = filtro.adv.map((c, i) => `<div class="row cond" data-i="${i}"><select class="ck">${ALLCOLS.map(x => `<option value="${x.k}"${x.k === c.k ? ' selected' : ''}>${esc(x.l)}</option>`).join('')}</select><select class="cop">${Object.entries(OPS).map(([k, l]) => `<option value="${k}"${k === c.op ? ' selected' : ''}>${l}</option>`).join('')}</select><input class="cv" value="${esc(c.v || '')}" placeholder="valor"${['vacio', 'dato'].includes(c.op) ? ' hidden' : ''}><button class="del" aria-label="Quitar filtro">✕</button></div>`).join('');
+    $$('.cond', m).forEach(row => {
+      const c = filtro.adv[row.dataset.i];
+      $('.ck', row).onchange = e => { c.k = e.target.value; tabla(); };
+      $('.cop', row).onchange = e => { c.op = e.target.value; adv(); tabla(); };
+      $('.cv', row).oninput = e => { c.v = e.target.value; tabla(); };
+      $('.del', row).onclick = () => { filtro.adv.splice(row.dataset.i, 1); adv(); tabla(); };
+    });
+  };
+  $('#addAdv', m).onclick = () => { filtro.adv.push({ k: 'fondoOjo', op: 'vacio', v: '' }); adv(); tabla(); };
+  $('#clear', m).onclick = () => { filtro = F0(); pagina = 0; render(); };
+  $('#exp', m).onclick = () => exportar(filtrados().filter(x => !sel.size || sel.has(x.p.id)).map(x => x.p));
+  $('#cols', m).onclick = () => {
+    const d = modal(`<h2>Columnas visibles</h2><div class="checks cols">${ALLCOLS.map(c => `<label><input type="checkbox" value="${c.k}"${visibles().includes(c.k) ? ' checked' : ''}> ${esc(c.l)}</label>`).join('')}</div><div class="row end"><button id="all">Todas</button><button id="base">Básicas</button><button class="primary" id="ok">Aplicar</button></div>`, true);
+    const apply = async cols => { meta.cols = cols; await saveMeta(); d.close(); tabla(); };
+    $('#ok', d).onclick = () => apply($$('input:checked', d).map(i => i.value));
+    $('#all', d).onclick = () => apply(ALLCOLS.map(c => c.k));
+    $('#base', d).onclick = () => apply(BASE_COLS);
+  };
+  const chips = () => {
+    $('#chips', m).innerHTML = ['', ...ESTADOS].map(e => `<button class="chip${filtro.rec === e ? ' on' : ''}" data-e="${e}">${e || 'Todos'} <b>${e ? P.filter(p => view(p).estadoRec === e).length : P.length}</b></button>`).join('');
+    $$('.chip', m).forEach(b => b.onclick = () => { filtro.rec = b.dataset.e; pagina = 0; chips(); tabla(); });
+  };
+  chips(); adv(); tabla();
+}
+const ECLASE = { 'Vencido': 'b-atr', 'Por vencer': 'b-rep', 'Al día': 'b-vig', 'Sin receta': 'b-sin', 'Inactivo': '' };
+const estadoBadge = e => `<span class="badge ${ECLASE[e] || ''}">${esc(e)}</span>`;
+const celda = (v, k) => k === 'estadoRec' ? estadoBadge(v[k]) : k === 'estrat' ? badge(v[k]) : k === 'rut' ? esc(fmtRut(v[k])) : esc(fdate(v[k]));
+function tabla() {
+  const box = $('#res'); if (!box) return;
+  const rows = filtrados(), per = 100, pages = Math.max(1, Math.ceil(rows.length / per));
+  pagina = Math.min(pagina, pages - 1);
+  sel = new Set([...sel].filter(id => rows.some(x => x.p.id === id)));
+  const cols = visibles().filter(k => COL[k]);
+  box.innerHTML = `${cols.includes('patologias') ? `<p class="muted">Patologías: ${leyendaPats}</p>` : ''}<p class="muted"><b>${rows.length}</b> de ${P.length} personas${sel.size ? ` · ${sel.size} seleccionadas (se exportan solo estas) <button class="link" id="delSel">Eliminar seleccionadas</button>` : ''}</p>
+  <div class="scroll tall"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Seleccionar todo"></th>${cols.map(k => `<th data-s="${k}">${esc(COL[k].l)}${orden.k === k ? (orden.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
+  <tbody>${rows.slice(pagina * per, (pagina + 1) * per).map(({ p, v }) => `<tr data-id="${esc(p.id)}"><td><input type="checkbox" class="s"${sel.has(p.id) ? ' checked' : ''} aria-label="Seleccionar"></td>${cols.map(k => `<td title="${k === 'patologias' ? '' : esc(fdate(v[k]))}" class="${k === 'patologias' ? 'cp' : k === 'proxControl' && v[k] && v[k] < hoy() ? 'late' : ''}">${k === 'patologias' ? patTags(p.pats, p.otras) : k === 'nombre' ? `<a href="#persona/${esc(p.id)}">${esc(v.nombre || '(sin nombre)')}</a>` : celda(v, k)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length + 1}">Ninguna persona cumple estos filtros.</td></tr>`}</tbody></table></div>
+  ${pages > 1 ? `<div class="row"><button id="prev">‹ Anterior</button><span>Página ${pagina + 1} de ${pages}</span><button id="next">Siguiente ›</button></div>` : ''}`;
+  $$('th[data-s]', box).forEach(th => th.onclick = () => { const k = th.dataset.s; orden = { k, dir: orden.k === k ? -orden.dir : 1 }; tabla(); });
+  $$('.s', box).forEach(c => c.onchange = () => { const id = c.closest('tr').dataset.id; c.checked ? sel.add(id) : sel.delete(id); tabla(); });
+  $('#all', box).checked = rows.length > 0 && sel.size === rows.length;
+  $('#all', box).onchange = e => { sel = new Set(e.target.checked ? rows.map(x => x.p.id) : []); tabla(); };
+  if ($('#delSel', box)) $('#delSel', box).onclick = () => confirmar(`Se eliminarán ${sel.size} personas con su ingreso y controles. No se puede deshacer.`, 'Eliminar', async () => { await removePatients([...sel]); sel.clear(); tabla(); });
+  if (pages > 1) { $('#prev', box).onclick = () => { pagina = Math.max(0, pagina - 1); tabla(); }; $('#next', box).onclick = () => { pagina++; tabla(); }; }
+}
+
+/* ===== Exportar (todo cruzado por RUT) ===== */
+async function exportar(list) {
+  const planilla = [COLS.concat(EXTRA).map(c => c.l)];
+  list.forEach(p => { const v = view(p); planilla.push(ALLCOLS.map(c => c.k === 'rut' ? fmtRut(v.rut) : c.t === 'num' && v[c.k] !== '' && v[c.k] != null && !isNaN(v[c.k]) ? +v[c.k] : v[c.k] ?? '')); });
+  const hojaReg = (secs, items) => {
+    const seen = new Set(), fields = secs.flatMap(s => s.g.flatMap(g => g[1])).filter(f => !seen.has(f.k) && seen.add(f.k));
+    return [['RUT', 'Nombre', 'Fecha de atención', 'Profesional', ...fields.map(f => f.l)], ...items.map(([p, r]) => [fmtRut(p.d.rut), p.d.nombre || '', r.fecha || '', r.profesional || '', ...fields.map(f => Array.isArray(r[f.k]) ? r[f.k].join('; ') : r[f.k] || '')])];
+  };
+  if (await download(writeXlsx([
+    { name: 'Planilla ECICEP', rows: planilla },
+    { name: 'Ingresos', rows: hojaReg(INGRESO, list.filter(p => p.ingreso).map(p => [p, p.ingreso])) },
+    { name: 'Controles', rows: hojaReg(CONTROL, list.flatMap(p => sortCtrls(p).map(c => [p, c]))) },
+    { name: 'Patologías', rows: [['RUT', 'Nombre', 'Patología', 'Puntaje'], ...list.flatMap(p => (p.pats || []).map(n => [fmtRut(p.d.rut), p.d.nombre || '', n, PESO[n]]))] }
+  ]), `ECICEP_${hoy()}.xlsx`)) toast(`Exportadas ${list.length} personas`);
+}
+
+/* ===== Ficha de la persona ===== */
+function vPersona(m, id) {
+  const p = P.find(x => x.id === id);
+  if (!p) { m.innerHTML = '<p>No se encontró la persona. <a href="#pacientes">Volver</a></p>'; return; }
+  const v = view(p), al = alertas(p, v), cs = sortCtrls(p);
+  const filas = TARJETON.filter(f => cs.some(c => c[f.k]));
+  m.innerHTML = `<p><a href="#pacientes">‹ Volver a la lista</a></p>
+  <div class="row between"><h1>${esc(v.nombre || '(sin nombre)')} ${badge(v.estrat)} ${estadoBadge(v.estadoRec)}</h1><div class="row noprint">
+    <a class="btn" href="#form/${p.id}/ingreso">${p.ingreso ? 'Ver / editar ingreso' : 'Registrar ingreso'}</a><a class="btn primary" href="#form/${p.id}/control">+ Nuevo control</a><button id="edit">Editar datos</button>${EN_CLAUDE ? '' : '<button id="print">Imprimir</button>'}</div></div>
+  <p class="muted">${esc([fmtRut(v.rut), v.edad !== '' ? v.edad + ' años' : '', v.sector && 'Sector ' + v.sector, v.telefono, v.ficha && 'Ficha ' + v.ficha].filter(Boolean).join(' · '))}</p>
+  ${al.length ? `<div class="warn"><b>Por revisar:</b> ${al.map(esc).join(' · ')}</div>` : ''}
+  <div class="card"><h2>Patologías <small>puntaje ${v.puntaje} → ${v.calc || 'sin calcular'}</small></h2>
+    <p>${patTags(p.pats, p.otras) || '<span class="muted">Sin patologías registradas.</span>'}</p><p class="muted">${leyendaPats}</p></div>
+  <div class="card"><h2>Datos de la planilla</h2><dl>${COLS.filter(c => c.k !== 'patologias').map(c => `<div><dt>${esc(c.l)}</dt><dd>${celda(v, c.k) || '<span class="muted">—</span>'}</dd></div>`).join('')}</dl></div>
+  <div class="card"><h2>Atenciones</h2>${!p.ingreso && !cs.length ? '<p class="muted">Sin ingreso ni controles registrados.</p>' : ''}<ul class="hist">
+    ${cs.slice().reverse().map(c => `<li><b>Control</b> ${esc(fdate(c.fecha))} — ${esc(c.profesional || '')} <a href="#form/${p.id}/control/${c.id}">Abrir</a></li>`).join('')}
+    ${p.ingreso ? `<li><b>Ingreso integral</b> ${esc(fdate(p.ingreso.fecha))} — ${esc(p.ingreso.profesional || '')} <a href="#form/${p.id}/ingreso">Abrir</a></li>` : ''}</ul></div>
+  ${filas.length ? `<div class="card"><h2>Tarjetón</h2><div class="scroll"><table class="tarj"><tr><th>Fecha control</th>${cs.map(c => `<th>${esc(fdate(c.fecha))}</th>`).join('')}</tr><tr><th>Profesional</th>${cs.map(c => `<td>${esc(c.profesional)}</td>`).join('')}</tr>${filas.map(f => `<tr><th>${esc(f.l)}</th>${cs.map(c => `<td>${esc(c[f.k])}</td>`).join('')}</tr>`).join('')}</table></div></div>` : ''}
+  <div class="row noprint"><button class="danger" id="del">Eliminar persona</button></div>`;
+  $('#edit', m).onclick = () => editarDatos(p);
+  if ($('#print', m)) $('#print', m).onclick = () => print();
+  $('#del', m).onclick = () => confirmar(`Se eliminará a ${v.nombre || 'esta persona'} con su ingreso y controles. No se puede deshacer. Si solo dejó la estrategia, cambia "Usuario activo" a No.`, 'Eliminar', async () => { await removePatients([p.id]); go('#pacientes'); });
+}
+
+/* ===== Edición de datos de la planilla ===== */
+const duplicado = (rut, id) => cleanRut(rut) && P.find(x => x.id !== id && cleanRut(x.d.rut) === cleanRut(rut));
+function campoCol(c, val) {
+  if (c.k === 'cartola') return `<input name="cartola" list="cartolas" value="${esc(val)}"><datalist id="cartolas">${CARTOLAS.map(x => `<option value="${x}">`).join('')}</datalist>`;
+  if (c.t === 'sel') return `<select name="${c.k}">${opts(val && !c.o.includes(val) ? [...c.o, val] : c.o, val, c.k === 'estrat' ? 'Automática según patologías' : '—')}</select>`;
+  if (c.t === 'date') return `<input type="date" name="${c.k}" value="${esc(val)}">`;
+  if (c.t === 'long') return `<textarea name="${c.k}" rows="2">${esc(val)}</textarea>`;
+  return `<input name="${c.k}" value="${esc(val)}"${c.t === 'num' ? ' type="number" min="0"' : ''}>`;
+}
+const selectorPats = sel => `<div class="field full"><span>Patologías o condiciones <b class="score"></b></span><input class="patq" placeholder="Buscar patología…"><div class="checks pats">${PAT.map(x => `<label><input type="checkbox" class="pat" value="${esc(x.n)}"${sel.includes(x.n) ? ' checked' : ''}> ${esc(x.n)} <em>${x.p} pt</em></label>`).join('')}</div></div>`;
+function activarPats(root) {
+  const upd = () => { const s = $$('.pat:checked', root).map(i => i.value); $('.score', root).textContent = `— puntaje ${puntaje(s)} → ${grupo(puntaje(s))}`; };
+  $$('.pat', root).forEach(i => i.onchange = upd);
+  $('.patq', root).oninput = e => $$('.pats label', root).forEach(l => l.hidden = !norm(l.textContent).includes(norm(e.target.value)));
+  upd();
+}
+function editarDatos(p) {
+  const v = view(p);
+  const cols = COLS.filter(c => !['patologias', 'edad', 'mesIngreso'].includes(c.k));
+  const d = modal(`<h2>Editar datos</h2><form id="fd" novalidate><div class="fields">${cols.map(c => `<label class="field"><span>${esc(c.l)}</span>${campoCol(c, p.d[c.k] ?? '')}</label>`).join('')}
+    ${!isISO(v.fnac) ? `<label class="field"><span>Edad (si no hay fecha de nacimiento)</span><input type="number" name="edad" value="${esc(p.d.edad || '')}"></label>` : ''}
+    ${selectorPats(p.pats || [])}<label class="field full"><span>Patologías no reconocidas (de planillas importadas)</span><input name="_otras" value="${esc((p.otras || []).join('; '))}"></label></div>
+    <p class="error" id="err"></p><div class="row end"><button type="button" data-close>Cancelar</button><button class="primary">Guardar</button></div></form>`, true);
+  activarPats(d);
+  const antes = new FormData($('#fd', d)), patsAntes = $$('.pat:checked', d).map(i => i.value).join();
+  $('#fd', d).onsubmit = async e => {
+    e.preventDefault();
+    const q = structuredClone(P.find(x => x.id === p.id) || p);
+    new FormData(e.target).forEach((val, k) => { if (k !== '_otras' && val !== antes.get(k)) q.d[k] = String(val).trim(); });
+    if (!q.d.nombre) return $('#err', d).textContent = 'El nombre es obligatorio.';
+    if (duplicado(q.d.rut, p.id)) return $('#err', d).textContent = 'Ya existe otra persona con ese RUT.';
+    q.d.rut = fmtRut(q.d.rut);
+    const marcadas = $$('.pat:checked', d).map(i => i.value);
+    if (marcadas.join() !== patsAntes) q.pats = marcadas;
+    const otras = $('[name=_otras]', d).value;
+    if (otras !== antes.get('_otras')) q.otras = otras.split(';').map(s => s.trim()).filter(Boolean);
+    try { await savePatients([q]); } catch (x) { $('#err', d).textContent = x.message; return; }
+    d.close(); render(); toast('Datos guardados');
+  };
+}
+
+/* ===== Formularios de ingreso y control ===== */
+function vNuevoIngreso(m) { vForm(m, 'nuevo', 'ingreso'); }
+function campo(f, val) {
+  if (f.t === 'checks') return `<div class="field full"><span>${esc(f.l)}</span><div class="checks">${f.o.map(o => `<label><input type="checkbox" name="${f.k}" value="${esc(o)}"${(val || []).includes(o) ? ' checked' : ''}> ${esc(o)}</label>`).join('')}</div></div>`;
+  let h;
+  if (f.t === 'opc') {
+    const s = String(val || ''), x = f.o.find(o => s === o || s.startsWith(o + ' — ')) || '';
+    return `<div class="field"><span>${esc(f.l)}</span><select name="${f.k}" aria-label="${esc(f.l)}">${opts(f.o, x, '—')}</select><input name="${f.k}__d" value="${esc(x ? s.slice(x.length + 3) : s)}" placeholder="Detalle, fecha o valor" aria-label="Detalle de ${esc(f.l)}"></div>`;
+  }
+  if (f.t === 'long') h = `<textarea name="${f.k}" rows="3">${esc(val)}</textarea>`;
+  else if (f.t === 'sel') h = `<select name="${f.k}">${opts(f.o, val, '—')}</select>`;
+  else h = `<input name="${f.k}" type="${f.t === 'date' ? 'date' : 'text'}"${f.t === 'num' ? ' inputmode="decimal"' : ''} value="${esc(val)}">`;
+  return `<label class="field${f.t === 'long' ? ' full' : ''}"><span>${esc(f.l)}</span>${h}</label>`;
+}
+function vForm(m, pid, tipo, cid) {
+  const esNuevo = pid === 'nuevo';
+  const p = esNuevo ? newPatient() : P.find(x => x.id === pid);
+  if (!p) return go('#pacientes');
+  const esIng = tipo === 'ingreso', secs = esIng ? INGRESO : CONTROL;
+  const prev = esIng ? p.ingreso : (p.controles || []).find(c => c.id === cid);
+  const r = prev || { fecha: hoy() };
+  const ident = ['nombre', 'rut', 'ficha', 'sexo', 'fnac', 'sector', 'telefono'];
+  m.innerHTML = `<p><a href="${esNuevo ? '#panel' : '#persona/' + p.id}">‹ Volver</a></p>
+  <h1>${esIng ? 'Ingreso integral' : 'Control integral'}${esNuevo ? '' : ' — ' + esc(p.d.nombre)}</h1>
+  <form id="f" novalidate>
+  <div class="card"><h2>Identificación y atención</h2><div class="fields">
+    ${esIng ? ident.map(k => `<label class="field"><span>${esc(COL[k].l)}${k === 'nombre' || k === 'rut' ? ' *' : ''}</span>${campoCol(COL[k], p.d[k] ?? '').replace('name="', k === 'sector' ? 'list="sects" name="d_' : 'name="d_')}</label>`).join('') : ''}
+    <label class="field"><span>Fecha de ${esIng ? 'ingreso' : 'control'} *</span><input type="date" name="fecha" value="${esc(r.fecha)}"></label>
+    <label class="field"><span>Profesional *</span><input name="profesional" value="${esc(r.profesional || '')}" list="profs"></label>
+    <datalist id="sects">${uniq('sector').map(x => `<option value="${esc(x)}">`).join('')}</datalist><datalist id="profs">${uniq('profIngreso').map(x => `<option value="${esc(x)}">`).join('')}</datalist></div><p class="muted" id="exist"></p></div>
+  <div class="card">${selectorPats(p.pats || [])}</div>
+  ${secs.map((s, i) => `<details class="card"${i < 2 ? ' open' : ''}><summary>${i + 1}. ${esc(s.t)}</summary>${s.g.map(([t, fs]) => `${t ? `<h3>${esc(t)}</h3>` : ''}<div class="fields">${fs.map(f => campo(f, r[f.k] ?? '')).join('')}</div>`).join('')}</details>`).join('')}
+  <p class="error" id="err"></p>
+  <div class="row end sticky"><button type="button" id="fonendo">Texto para FONENDO</button>${prev && !esIng ? '<button type="button" class="danger" id="delc">Eliminar control</button>' : ''}<button class="primary">Guardar ${esIng ? 'ingreso' : 'control'}</button></div></form>`;
+  const form = $('#f', m);
+  activarPats(form);
+  const antes = new FormData(form), patsAntes = $$('.pat:checked', form).map(i => i.value).sort().join();
+  form.addEventListener('input', e => { if (!e.target.classList.contains('patq')) dirty = true; });
+  const imc = () => { const n = k => parseFloat((form.elements[k]?.value || '').replace(',', '.')), w = n('peso'); let h = n('talla'); if (h > 3) h /= 100; if (w && h) form.elements.imc.value = (w / (h * h)).toFixed(1); };
+  ['peso', 'talla'].forEach(k => form.elements[k]?.addEventListener('input', imc));
+  activarAsistentes(form, p);
+  if (esNuevo) form.elements.d_rut.addEventListener('change', e => {
+    const x = duplicado(e.target.value);
+    $('#exist').innerHTML = x ? `Este RUT ya existe (${esc(x.d.nombre)}). <a href="#form/${x.id}/ingreso">Abrir su ficha de ingreso</a>` : '';
+  });
+  const leer = () => {
+    const rec = { ...prev, id: prev?.id || uid() };
+    secs.flatMap(s => s.g.flatMap(g => g[1])).concat([F('fecha'), F('profesional')]).forEach(f => {
+      if (f.t === 'checks') rec[f.k] = $$(`[name="${f.k}"]:checked`, form).map(i => i.value);
+      else if (f.t === 'opc') rec[f.k] = [form.elements[f.k]?.value, (form.elements[f.k + '__d']?.value || '').trim()].filter(Boolean).join(' — ');
+      else rec[f.k] = (form.elements[f.k]?.value || '').trim();
+    });
+    return rec;
+  };
+  $('#fonendo', m).onclick = () => textoFonendo(secs, leer(), esIng);
+  if ($('#delc', m)) $('#delc', m).onclick = () => confirmar('Se eliminará este control. Los valores que ya pasaron a la planilla se mantienen; revísalos en "Editar datos".', 'Eliminar', async () => { const q = structuredClone(P.find(x => x.id === p.id) || p); q.controles = q.controles.filter(c => c.id !== cid); q.delc = [...(q.delc || []), cid]; await savePatients([q]); dirty = false; go('#persona/' + p.id); });
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const rec = leer(), q = structuredClone(P.find(x => x.id === p.id) || p), err = t => { $('#err').textContent = t; };
+    if (esIng) ident.forEach(k => { const x = form.elements['d_' + k].value; if (esNuevo || x !== antes.get('d_' + k)) q.d[k] = x.trim(); });
+    if (esIng && (!q.d.nombre || !q.d.rut)) return err('Completa nombre y RUT.');
+    if (esIng && !rutOK(q.d.rut)) return err('El RUT no es válido (revisa el dígito verificador).');
+    if (!rec.fecha || !rec.profesional) return err('Completa fecha y profesional.');
+    if (esIng && duplicado(q.d.rut, p.id)) return err('Ya existe otra persona con ese RUT. Abre su ficha desde la lista.');
+    const pats = $$('.pat:checked', form).map(i => i.value);
+    // si cambian las patologías, la estratificación vuelve a calcularse
+    if (esIng || pats.slice().sort().join() !== (p.pats || []).slice().sort().join()) { if (pats.length) delete q.d.estrat; }
+    if (esNuevo || pats.slice().sort().join() !== patsAntes) q.pats = pats;
+    if (esIng) {
+      q.d.rut = fmtRut(q.d.rut); q.d.fingreso = rec.fecha; q.d.profIngreso = rec.profesional;
+      q.ingreso = rec;
+      if (!q.controles.length) aplicarRegistro(q, rec);
+    } else {
+      q.controles = q.controles.filter(c => c.id !== rec.id).concat(rec);
+      if (sortCtrls(q).pop().id === rec.id) aplicarRegistro(q, rec);
+    }
+    try { await savePatients([q]); } catch (x) { return err(x.message); }
+    err(''); dirty = false; toast('Guardado'); go('#persona/' + q.id);
+  };
+}
+function textoFonendo(secs, rec, esIng) {
+  const bloques = secs.map(s => {
+    const txt = s.g.flatMap(g => g[1]).map(f => { const v = rec[f.k]; if (!v || !v.length) return ''; return Array.isArray(v) ? `${f.l}:\n${v.map(x => '  - ' + x).join('\n')}` : `${f.l}: ${fdate(v)}`; }).filter(Boolean).join('\n');
+    return { t: s.t, txt };
+  }).filter(b => b.txt);
+  const d = modal(`<h2>${esIng ? 'Ingreso' : 'Control'} — texto para ficha FONENDO</h2>${bloques.map((b, i) => `<div class="row between"><h3>${esc(b.t)}</h3><button data-c="${i}">Copiar</button></div><textarea readonly rows="6">${esc(b.txt)}</textarea>`).join('') || '<p>Aún no hay datos escritos en el formulario.</p>'}<div class="row end"><button data-close>Cerrar</button></div>`, true);
+  $$('[data-c]', d).forEach(btn => btn.onclick = async () => {
+    const ta = $$('textarea', d)[btn.dataset.c];
+    try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+    btn.textContent = 'Copiado ✓';
+  });
+}
+
+function readXls(buf) {
+  if (!window.XLSX) throw new Error('Para archivos .xls antiguos, ábrelo en Excel y guárdalo como .xlsx.');
+  const wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellDates: true });
+  return wb.SheetNames.map(name => ({ name, rows: XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' }).map(r => r.map(v => v instanceof Date ? new Date(v.getTime() + 43200000).toISOString().slice(0, 10) : String(v).trim())) }));
+}
+// listado de inscritos de Fonendo: encabezados RUN y apellido paterno
+function leerFonendo(sheet) {
+  const h = sheet.rows.slice(0, 30).findIndex(r => { const k = r.map(norm); return k.some(x => x === 'run' || x === 'rut') && k.includes('apellido paterno'); });
+  if (h < 0) return null;
+  const k = sheet.rows[h].map(norm), col = (...n) => k.findIndex(x => n.some(y => x === y || x.startsWith(y)));
+  const c = { rut: col('run', 'rut'), nom: col('nombre'), ap: col('apellido paterno'), am: col('apellido materno'), fnac: col('fecha nac'), fall: col('fecha fallecimiento'), sexo: col('sexo'), t1: col('telefono 1', 'telefono'), t2: col('telefono 2') };
+  const g = (r, i) => i >= 0 ? String(r[i] ?? '').trim() : '';
+  return sheet.rows.slice(h + 1).filter(r => cleanRut(g(r, c.rut))).map(r => ({
+    rut: cleanRut(g(r, c.rut)), nombre: [g(r, c.nom), g(r, c.ap), g(r, c.am)].filter(x => x && !/^-+$/.test(x)).join(' '),
+    fnac: parseDate(g(r, c.fnac)) || '', fallecido: !!parseDate(g(r, c.fall)), sexo: /^f/i.test(g(r, c.sexo)) ? 'F' : /^m/i.test(g(r, c.sexo)) ? 'M' : '',
+    telefono: [g(r, c.t1), g(r, c.t2)].filter(x => x && x !== '0' && x !== '--').join(' / ')
+  }));
+}
+function cruzarFonendo(lista) {
+  const porRut = new Map(lista.map(x => [x.rut, x])), cambios = []; let fallecidos = 0, hallados = 0;
+  P.forEach(p => {
+    const f = porRut.get(cleanRut(p.d.rut)); if (!f) return;
+    hallados++;
+    const q = structuredClone(p); let hay = false;
+    ['nombre', 'fnac', 'sexo', 'telefono'].forEach(k => { if (f[k] && !q.d[k]) { q.d[k] = f[k]; hay = true; } });
+    if (f.fallecido && q.d.activo !== 'No') { q.d.activo = 'No'; hay = true; fallecidos++; }
+    if (hay) cambios.push(q);
+  });
+  $('#imp').innerHTML = `<div class="card"><h2>Cruce con Fonendo</h2><p>${lista.length} inscritos en el archivo · <b>${hallados}</b> de tus ${P.length} personas ECICEP aparecen · <b>${P.length - hallados}</b> no aparecen.</p>
+  <p>Se completarán campos vacíos de <b>${cambios.length}</b> personas; <b>${fallecidos}</b> quedarán inactivas por fecha de fallecimiento. No se agregan personas nuevas.</p>
+  <div class="row end"><button class="primary" id="goF"${cambios.length ? '' : ' disabled'}>Aplicar</button></div></div>`;
+  $('#goF').onclick = async () => { await savePatients(cambios); toast('Cruce aplicado'); go('#pacientes'); };
+}
+
+/* ===== Revisión de datos ===== */
+function vRevision(m) {
+  const g = new Map();
+  P.forEach(p => alertas(p).forEach(a => { const k = a.startsWith('Patologías no') ? 'Patologías no reconocidas' : a.startsWith('Estratificación') ? 'Estratificación registrada distinta de la calculada' : a; if (!g.has(k)) g.set(k, []); g.get(k).push([p, a]); }));
+  const ruts = {}; P.forEach(p => { const r = cleanRut(p.d.rut); if (r) (ruts[r] ||= []).push(p); });
+  Object.values(ruts).filter(l => l.length > 1).forEach(l => g.set('RUT duplicado', (g.get('RUT duplicado') || []).concat(l.map(p => [p, 'RUT duplicado']))));
+  m.innerHTML = `<h1>Revisión de datos</h1><p class="muted">Cruce automático entre planilla, patologías, ingresos y controles.</p>
+  ${[...g].sort((a, b) => b[1].length - a[1].length).map(([k, l]) => `<details class="card"><summary>${esc(k)} <b>(${l.length})</b></summary><ul>${l.map(([p, a]) => `<li><a href="#persona/${p.id}">${esc(p.d.nombre || '(sin nombre)')}</a> ${esc(fmtRut(p.d.rut))}${a !== k ? ' — ' + esc(a) : ''}</li>`).join('')}</ul></details>`).join('') || '<div class="card">No hay observaciones.</div>'}`;
+}
+
+/* ===== Respaldo ===== */
+function vDatos(m) {
+  m.innerHTML = `<h1>Drive y respaldo</h1>${respaldoAviso()}${tarjetaDrive()}
+  <div class="card"><h2>Respaldar</h2><p>Copia adicional de toda la base. El respaldo contiene datos sensibles de salud <b>sin cifrar</b>: guárdalo en un lugar protegido.</p><button class="primary" id="bk">Descargar respaldo</button></div>
+  <div class="card"><h2>Restaurar o traspasar desde otro equipo</h2><p>Se combina con lo existente: por cada persona se juntan los controles y se conservan los datos modificados más recientemente.</p><input type="file" id="rs" accept=".json"></div>
+  ${P.some(p => p.demo) ? '<div class="card"><button id="rmDemo">Quitar ejemplos ficticios</button></div>' : ''}`;
+  $('#bk').onclick = async () => { if (!await download(new Blob([JSON.stringify({ app: 'ecicep', v: 1, pacientes: P })], { type: 'application/json' }), `Respaldo_ECICEP_${hoy()}.json`)) return; toast('Respaldo descargado'); };
+  $('#rs').onchange = async e => {
+    try {
+      const j = JSON.parse(await e.target.files[0].text());
+      if (j.app !== 'ecicep' || !Array.isArray(j.pacientes)) throw new Error('no es un respaldo de esta aplicación');
+      const out = combinar(j.pacientes);
+      confirmar(`El respaldo tiene ${j.pacientes.length} personas. Se agregarán o actualizarán ${out.length}.`, 'Restaurar', async () => { await savePatients(out); render(); toast('Respaldo restaurado'); });
+    } catch (err) { toast('No se pudo leer: ' + err.message); }
+  };
+  activarDrive();
+  if ($('#rmDemo')) $('#rmDemo').onclick = async () => { await removePatients(P.filter(p => p.demo).map(p => p.id)); render(); };
+}
+function combinar(list) {
+  return list.filter(x => x && x.id && x.d).map(x => {
+    x.id = String(x.id).replace(/[^a-z0-9]/gi, '');
+    (x.controles ||= []).forEach(c => c.id = String(c.id).replace(/[^a-z0-9]/gi, ''));
+    x.pats ||= []; x.otras ||= [];
+    const mine = P.find(p => p.id === x.id) || (cleanRut(x.d.rut) && P.find(p => cleanRut(p.d.rut) === cleanRut(x.d.rut)));
+    if (!mine) return { ...x, controles: x.controles.filter(c => !(x.delc || []).includes(c.id)) };
+    const [nue, vie] = (x.mod || '') > (mine.mod || '') ? [x, mine] : [mine, x];
+    const ctr = new Map([...(vie.controles || []), ...(nue.controles || [])].map(c => [c.id, c]));
+    const delc = [...new Set([...(mine.delc || []), ...(x.delc || [])])];
+    return { ...structuredClone(nue), id: mine.id, ingreso: nue.ingreso || vie.ingreso, delc, controles: [...ctr.values()].filter(c => !delc.includes(c.id)) };
+  });
+}
+
+/* ===== Ejemplos ficticios ===== */
+async function cargarEjemplos() {
+  const base = [['Uno', 'F', '1952-04-10', 'Azul', ['Hipertensión arterial', 'Diabetes Mellitus', 'Dislipidemias', 'Obesidad']], ['Dos', 'M', '1967-09-22', 'Verde', ['Hipertensión arterial']], ['Tres', 'F', '1984-01-05', 'Azul', ['Asma', 'Trastorno Ansioso']], ['Cuatro', 'M', '1945-12-30', 'Verde', ['Enfermedad pulmonar obstructiva crónica (EPOC)', 'Demencia', 'Hipertensión arterial', 'Insuficiencia cardíaca']]];
+  const list = base.map(([n, sexo, fnac, sector, pats], i) => {
+    const p = newPatient(); p.demo = true; p.pats = pats;
+    const body = String(1111111 * (i + 1));
+    p.d = { nombre: 'EJEMPLO ' + n, sexo, fnac, sector, rut: fmtRut(body + rutDV(body)), activo: 'Sí', fingreso: `2026-0${i + 3}-15`, profIngreso: 'Profesional de ejemplo', vigencia: ['3 meses', '6 meses', '1 año', '6 meses'][i], freceta: sumaDias(hoy(), [-150, -170, -100, -40][i]) };
+    return p;
+  });
+  await savePatients(list); render();
+}
+
+$('#corte').value = hoy();
+$('#corte').onchange = e => { CORTE = e.target.value; if (!CORTE) e.target.value = hoy(); if (!dirty) render(); };
+$('#btnHoy').onclick = () => { CORTE = ''; $('#corte').value = hoy(); if (!dirty) render(); };
+
+openDB().then(() => { navigator.storage?.persist?.(); iniciarDrive().then(render); }).catch(e => { $('#main').innerHTML = `<p class="error">Este navegador no permite guardar datos (${esc(e?.message)}). Usa Google Chrome o Microsoft Edge, fuera del modo incógnito.</p>`; });
+
+</script></body></html>
